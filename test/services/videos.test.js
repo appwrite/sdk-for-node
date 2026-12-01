@@ -52,6 +52,7 @@ describe('Videos', () => {
             timelineStatus: 'ready',
             timelineError:
                 'The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)',
+            renditions: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await videos.create(
@@ -106,6 +107,7 @@ describe('Videos', () => {
             timelineStatus: 'ready',
             timelineError:
                 'The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)',
+            renditions: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await videos.get('<VIDEO_ID>');
@@ -143,6 +145,7 @@ describe('Videos', () => {
             timelineStatus: 'ready',
             timelineError:
                 'The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)',
+            renditions: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await videos.update('<VIDEO_ID>');
