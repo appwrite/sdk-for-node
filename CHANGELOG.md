@@ -1,6 +1,6 @@
 # Change Log
 
-## 33.0.0
+## 32.6.0
 
 * Breaking: Removed `ProjectKeyScopes.VideosPlay`; video playback is covered by the `videos.read` scope
 * Added: `renditions` to the `Video` model, listing the video's ready renditions
