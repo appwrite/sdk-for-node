@@ -113,7 +113,6 @@ export enum ProjectKeyScopes {
     ReviewsWrite = 'reviews.write',
     PresencesRead = 'presences.read',
     PresencesWrite = 'presences.write',
-    VideosPlay = 'videos.play',
     VideosRead = 'videos.read',
     VideosWrite = 'videos.write',
     DedicatedDatabasesExecute = 'dedicatedDatabases.execute',
