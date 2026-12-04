@@ -9,7 +9,7 @@ const client = new sdk.Client()
 const account = new sdk.Account(client);
 
 const result = await account.updateRecoveryOTP({
-    userId: '<USER_ID>',
+    tokenId: '<TOKEN_ID>',
     secret: '<SECRET>',
     password: 'password',
 });

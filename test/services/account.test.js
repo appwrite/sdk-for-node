@@ -948,7 +948,7 @@ describe('Account', () => {
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await account.updateRecoveryOTP(
-            '<USER_ID>',
+            '<TOKEN_ID>',
             '<SECRET>',
             'password',
         );
@@ -1276,7 +1276,7 @@ describe('Account', () => {
             mfaUpdatedAt: '2020-10-15T06:38:00.000+00:00',
         };
         mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await account.createSession('<USER_ID>', '<SECRET>');
+        const response = await account.createSession('<TOKEN_ID>', '<SECRET>');
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;
