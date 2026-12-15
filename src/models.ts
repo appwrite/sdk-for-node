@@ -9286,6 +9286,48 @@ export namespace Models {
     };
 
     /**
+     * RuntimeLog
+     */
+    export type RuntimeLog = {
+        /**
+         * Log ID.
+         */
+        $id: string;
+        /**
+         * Resource type: functions, sites or databases.
+         */
+        resourceType: string;
+        /**
+         * Resource ID.
+         */
+        resourceId: string;
+        /**
+         * Resource internal ID.
+         */
+        resourceInternalId: string;
+        /**
+         * Deployment ID. Empty for databases, which have no deployments.
+         */
+        deploymentId: string;
+        /**
+         * Region the runtime ran in when it wrote the log.
+         */
+        region: string;
+        /**
+         * Log timestamp.
+         */
+        timestamp: string;
+        /**
+         * Log stream.
+         */
+        stream: string;
+        /**
+         * Log message.
+         */
+        message: string;
+    };
+
+    /**
      * AdditionalResource
      */
     export type AdditionalResource = {
@@ -12787,6 +12829,20 @@ export namespace Models {
          * List of events.
          */
         events: ActivityEvent[];
+    };
+
+    /**
+     * Runtime log list
+     */
+    export type RuntimeLogList = {
+        /**
+         * Total number of logs that matched your query.
+         */
+        total: number;
+        /**
+         * List of logs.
+         */
+        logs: RuntimeLog[];
     };
 
     /**
