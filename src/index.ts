@@ -19,6 +19,7 @@ export { Embeddings } from './services/embeddings';
 export { Functions } from './services/functions';
 export { Graphql } from './services/graphql';
 export { Locale } from './services/locale';
+export { Logs } from './services/logs';
 export { Messaging } from './services/messaging';
 export { Migrations } from './services/migrations';
 export { Mongo } from './services/mongo';
