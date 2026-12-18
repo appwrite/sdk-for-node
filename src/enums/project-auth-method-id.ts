@@ -7,5 +7,6 @@ export enum ProjectAuthMethodId {
     Jwt = 'jwt',
     Phone = 'phone',
     Passkey = 'passkey',
+    Qr = 'qr',
     Ldap = 'ldap',
 }

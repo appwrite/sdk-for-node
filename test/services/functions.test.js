@@ -50,6 +50,7 @@ describe('Functions', () => {
             timeout: 300,
             entrypoint: 'index.js',
             commands: 'npm install',
+            framework: 'express',
             version: 'v2',
             installationId: '6m40at4ejk5h2u9s1hboo',
             providerRepositoryId: 'appwrite',
@@ -71,6 +72,19 @@ describe('Functions', () => {
             '<NAME>',
             'node-14.5',
         );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method listFrameworks()', async () => {
+        const data = {
+            total: 5,
+            frameworks: [],
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await functions.listFrameworks();
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;
@@ -128,6 +142,7 @@ describe('Functions', () => {
             timeout: 300,
             entrypoint: 'index.js',
             commands: 'npm install',
+            framework: 'express',
             version: 'v2',
             installationId: '6m40at4ejk5h2u9s1hboo',
             providerRepositoryId: 'appwrite',
@@ -176,6 +191,7 @@ describe('Functions', () => {
             timeout: 300,
             entrypoint: 'index.js',
             commands: 'npm install',
+            framework: 'express',
             version: 'v2',
             installationId: '6m40at4ejk5h2u9s1hboo',
             providerRepositoryId: 'appwrite',
@@ -234,6 +250,7 @@ describe('Functions', () => {
             timeout: 300,
             entrypoint: 'index.js',
             commands: 'npm install',
+            framework: 'express',
             version: 'v2',
             installationId: '6m40at4ejk5h2u9s1hboo',
             providerRepositoryId: 'appwrite',

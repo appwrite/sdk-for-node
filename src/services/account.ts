@@ -11,6 +11,7 @@ import { AuthenticatorType } from '../enums/authenticator-type';
 import { AuthenticationFactor } from '../enums/authentication-factor';
 import { IdTokenProvider } from '../enums/id-token-provider';
 import { OAuthProvider } from '../enums/o-auth-provider';
+import { QRTokenStatus } from '../enums/qr-token-status';
 export class Account {
     client: Client;
 
@@ -2622,7 +2623,7 @@ export class Account {
     }
 
     /**
-     * Generate recovery codes as backup for MFA flow. It's recommended to generate and show then immediately after user successfully adds their authehticator. Recovery codes can be used as a MFA verification type in [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge) method.
+     * Generate recovery codes as backup for MFA flow. It's recommended to generate and show them immediately after the user successfully adds their authenticator. Once MFA is enabled on the account, a recent MFA challenge is required to generate them. Recovery codes can be used as a MFA verification type in [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge) method.
      *
      * @throws {AppwriteException}
      * @returns {Promise<Models.MfaRecoveryCodes>}
@@ -2655,7 +2656,7 @@ export class Account {
     }
 
     /**
-     * Generate recovery codes as backup for MFA flow. It's recommended to generate and show then immediately after user successfully adds their authehticator. Recovery codes can be used as a MFA verification type in [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge) method.
+     * Generate recovery codes as backup for MFA flow. It's recommended to generate and show them immediately after the user successfully adds their authenticator. Once MFA is enabled on the account, a recent MFA challenge is required to generate them. Recovery codes can be used as a MFA verification type in [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge) method.
      *
      * @throws {AppwriteException}
      * @returns {Promise<Models.MfaRecoveryCodes>}
@@ -5708,7 +5709,7 @@ export class Account {
      *
      * A user is limited to 10 active sessions at a time by default. [Learn more about session limits](https://appwrite.io/docs/authentication-security#limits).
      *
-     * @param {OAuthProvider} params.provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bitbucket, bitly, box, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
+     * @param {OAuthProvider} params.provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bird, bitbucket, bitly, box, clerk, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, supabase, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
      * @param {string} params.success - URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string} params.failure - URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string[]} params.scopes - A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes. Maximum of 100 scopes are allowed, each 4096 characters long.
@@ -5732,7 +5733,7 @@ export class Account {
      *
      * A user is limited to 10 active sessions at a time by default. [Learn more about session limits](https://appwrite.io/docs/authentication-security#limits).
      *
-     * @param {OAuthProvider} provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bitbucket, bitly, box, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
+     * @param {OAuthProvider} provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bird, bitbucket, bitly, box, clerk, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, supabase, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
      * @param {string} success - URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string} failure - URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string[]} scopes - A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes. Maximum of 100 scopes are allowed, each 4096 characters long.
@@ -6053,7 +6054,391 @@ export class Account {
     }
 
     /**
-     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 7 days.
+     * Start signing in on this device by approving the sign-in from another device where the user is already signed in. Show the returned `url` as a QR code, for example with the [QR code avatar](/docs/references/cloud/client-web/avatars#getQR), and keep the returned `secret` on this device. The signed-in device scans the code, reads the request with [Get QR token](/docs/references/cloud/client-web/account#getQRToken) and approves or rejects it with [Update QR token status](/docs/references/cloud/client-web/account#updateQRTokenStatus). Meanwhile, poll [Get QR token status](/docs/references/cloud/client-web/account#getQRTokenStatus) with the token ID and secret, or subscribe to the `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel. Once the status is `approved`, exchange the token ID and secret for a session with [Create session](/docs/references/cloud/client-web/account#createSession). The token expires after 5 minutes.
+     *
+     * @param {string} params.url - URL the QR code opens on the signed-in device. The token ID is added to it as the `tokenId` query parameter. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
+     * @param {boolean} params.phrase - Toggle for security phrase. If enabled, a randomly generated phrase is included in the response and shown to the user who approves the sign-in. Confirming phrases match increases the security of your authentication flow.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrToken>}
+     */
+    createQRToken(params: {
+        url: string;
+        phrase?: boolean;
+    }): Promise<Models.QrToken>;
+    /**
+     * Start signing in on this device by approving the sign-in from another device where the user is already signed in. Show the returned `url` as a QR code, for example with the [QR code avatar](/docs/references/cloud/client-web/avatars#getQR), and keep the returned `secret` on this device. The signed-in device scans the code, reads the request with [Get QR token](/docs/references/cloud/client-web/account#getQRToken) and approves or rejects it with [Update QR token status](/docs/references/cloud/client-web/account#updateQRTokenStatus). Meanwhile, poll [Get QR token status](/docs/references/cloud/client-web/account#getQRTokenStatus) with the token ID and secret, or subscribe to the `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel. Once the status is `approved`, exchange the token ID and secret for a session with [Create session](/docs/references/cloud/client-web/account#createSession). The token expires after 5 minutes.
+     *
+     * @param {string} url - URL the QR code opens on the signed-in device. The token ID is added to it as the `tokenId` query parameter. Only URLs from hostnames in your project platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
+     * @param {boolean} phrase - Toggle for security phrase. If enabled, a randomly generated phrase is included in the response and shown to the user who approves the sign-in. Confirming phrases match increases the security of your authentication flow.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrToken>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    createQRToken(url: string, phrase?: boolean): Promise<Models.QrToken>;
+    createQRToken(
+        paramsOrFirst: { url: string; phrase?: boolean } | string,
+        ...rest: [boolean?]
+    ): Promise<Models.QrToken> {
+        let params: { url: string; phrase?: boolean };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as { url: string; phrase?: boolean };
+        } else {
+            params = {
+                url: paramsOrFirst as string,
+                phrase: rest[0] as boolean,
+            };
+        }
+
+        const url = params.url;
+        const phrase = params.phrase;
+        if (typeof url === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "url"');
+        }
+        const apiPath = '/account/tokens/qr';
+        const apiPayload: Payload = {};
+        if (typeof url !== 'undefined') {
+            apiPayload['url'] = url;
+        }
+        if (typeof phrase !== 'undefined') {
+            apiPayload['phrase'] = phrase;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('post', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'qrToken',
+            models: {
+                qrToken: {
+                    defaults: {
+                        $id: '',
+                        $createdAt: '',
+                        secret: '',
+                        url: '',
+                        phrase: '',
+                        status: 'pending',
+                        expire: '',
+                        ip: '',
+                        osCode: '',
+                        osName: '',
+                        osVersion: '',
+                        clientType: '',
+                        clientCode: '',
+                        clientName: '',
+                        clientVersion: '',
+                        clientEngine: '',
+                        clientEngineVersion: '',
+                        deviceName: '',
+                        deviceBrand: '',
+                        deviceModel: '',
+                        countryCode: '',
+                        countryName: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Get a QR token by its unique ID, as the signed-in user who scanned its QR code. The response describes the device asking to be signed in, its IP, country, browser and operating system, and the security phrase if one was requested. Show these to the user before they approve or reject the sign-in with [Update QR token status](/docs/references/cloud/client-web/account#updateQRTokenStatus). The secret is never included.
+     *
+     * @param {string} params.tokenId - QR token ID, the `tokenId` query parameter of the scanned URL.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrToken>}
+     */
+    getQRToken(params: { tokenId: string }): Promise<Models.QrToken>;
+    /**
+     * Get a QR token by its unique ID, as the signed-in user who scanned its QR code. The response describes the device asking to be signed in, its IP, country, browser and operating system, and the security phrase if one was requested. Show these to the user before they approve or reject the sign-in with [Update QR token status](/docs/references/cloud/client-web/account#updateQRTokenStatus). The secret is never included.
+     *
+     * @param {string} tokenId - QR token ID, the `tokenId` query parameter of the scanned URL.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrToken>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    getQRToken(tokenId: string): Promise<Models.QrToken>;
+    getQRToken(
+        paramsOrFirst: { tokenId: string } | string,
+    ): Promise<Models.QrToken> {
+        let params: { tokenId: string };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as { tokenId: string };
+        } else {
+            params = {
+                tokenId: paramsOrFirst as string,
+            };
+        }
+
+        const tokenId = params.tokenId;
+        if (typeof tokenId === 'undefined' || tokenId === '') {
+            throw new AppwriteException(
+                'Missing required parameter: "tokenId"',
+            );
+        }
+        const apiPath = '/account/tokens/qr/{tokenId}'.replace(
+            '{tokenId}',
+            encodePath(tokenId),
+        );
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('get', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'qrToken',
+            models: {
+                qrToken: {
+                    defaults: {
+                        $id: '',
+                        $createdAt: '',
+                        secret: '',
+                        url: '',
+                        phrase: '',
+                        status: 'pending',
+                        expire: '',
+                        ip: '',
+                        osCode: '',
+                        osName: '',
+                        osVersion: '',
+                        clientType: '',
+                        clientCode: '',
+                        clientName: '',
+                        clientVersion: '',
+                        clientEngine: '',
+                        clientEngineVersion: '',
+                        deviceName: '',
+                        deviceBrand: '',
+                        deviceModel: '',
+                        countryCode: '',
+                        countryName: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Get the status of a QR token from the device that created it, using the token ID and the secret returned by [Create QR token](/docs/references/cloud/client-web/account#createQRToken). Poll this endpoint every few seconds while the QR code is shown, or subscribe to the `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel and call it once after each time you connect, to catch a decision made before you were listening. The status is `pending` until the signed-in user decides, then `approved` or `rejected`, and `expired` if nobody decided in time. Once it is `approved`, the response includes the ID of the user who approved, and the token ID and secret can be exchanged for a session with [Create session](/docs/references/cloud/client-web/account#createSession).
+     *
+     * @param {string} params.tokenId - QR token ID.
+     * @param {string} params.secret - QR token secret, returned when the token was created.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrTokenApproval>}
+     */
+    getQRTokenStatus(params: {
+        tokenId: string;
+        secret: string;
+    }): Promise<Models.QrTokenApproval>;
+    /**
+     * Get the status of a QR token from the device that created it, using the token ID and the secret returned by [Create QR token](/docs/references/cloud/client-web/account#createQRToken). Poll this endpoint every few seconds while the QR code is shown, or subscribe to the `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel and call it once after each time you connect, to catch a decision made before you were listening. The status is `pending` until the signed-in user decides, then `approved` or `rejected`, and `expired` if nobody decided in time. Once it is `approved`, the response includes the ID of the user who approved, and the token ID and secret can be exchanged for a session with [Create session](/docs/references/cloud/client-web/account#createSession).
+     *
+     * @param {string} tokenId - QR token ID.
+     * @param {string} secret - QR token secret, returned when the token was created.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrTokenApproval>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    getQRTokenStatus(
+        tokenId: string,
+        secret: string,
+    ): Promise<Models.QrTokenApproval>;
+    getQRTokenStatus(
+        paramsOrFirst: { tokenId: string; secret: string } | string,
+        ...rest: [string?]
+    ): Promise<Models.QrTokenApproval> {
+        let params: { tokenId: string; secret: string };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as {
+                tokenId: string;
+                secret: string;
+            };
+        } else {
+            params = {
+                tokenId: paramsOrFirst as string,
+                secret: rest[0] as string,
+            };
+        }
+
+        const tokenId = params.tokenId;
+        const secret = params.secret;
+        if (typeof tokenId === 'undefined' || tokenId === '') {
+            throw new AppwriteException(
+                'Missing required parameter: "tokenId"',
+            );
+        }
+        if (typeof secret === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "secret"');
+        }
+        const apiPath = '/account/tokens/qr/{tokenId}/status'.replace(
+            '{tokenId}',
+            encodePath(tokenId),
+        );
+        const apiPayload: Payload = {};
+        if (typeof secret !== 'undefined') {
+            apiPayload['secret'] = secret;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('get', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'qrTokenApproval',
+            models: {
+                qrTokenApproval: {
+                    defaults: {
+                        tokenId: '',
+                        status: 'pending',
+                        userId: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Approve or reject a QR token as the signed-in user. Approving lets the device that created the token sign in as this user: it exchanges the token ID and its secret for a session with [Create session](/docs/references/cloud/client-web/account#createSession). If the user has MFA enabled, they can only approve from a session that completed it, and the new session does not ask for a second factor again. Only a pending token that has not expired can be updated, and the first decision is final. Before approving, show the user the device details from [Get QR token](/docs/references/cloud/client-web/account#getQRToken).
+     *
+     * @param {string} params.tokenId - QR token ID, the `tokenId` query parameter of the scanned URL.
+     * @param {QRTokenStatus} params.status - New status of the QR token. Can be one of: approved, rejected.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrToken>}
+     */
+    updateQRTokenStatus(params: {
+        tokenId: string;
+        status: QRTokenStatus;
+    }): Promise<Models.QrToken>;
+    /**
+     * Approve or reject a QR token as the signed-in user. Approving lets the device that created the token sign in as this user: it exchanges the token ID and its secret for a session with [Create session](/docs/references/cloud/client-web/account#createSession). If the user has MFA enabled, they can only approve from a session that completed it, and the new session does not ask for a second factor again. Only a pending token that has not expired can be updated, and the first decision is final. Before approving, show the user the device details from [Get QR token](/docs/references/cloud/client-web/account#getQRToken).
+     *
+     * @param {string} tokenId - QR token ID, the `tokenId` query parameter of the scanned URL.
+     * @param {QRTokenStatus} status - New status of the QR token. Can be one of: approved, rejected.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.QrToken>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    updateQRTokenStatus(
+        tokenId: string,
+        status: QRTokenStatus,
+    ): Promise<Models.QrToken>;
+    updateQRTokenStatus(
+        paramsOrFirst: { tokenId: string; status: QRTokenStatus } | string,
+        ...rest: [QRTokenStatus?]
+    ): Promise<Models.QrToken> {
+        let params: { tokenId: string; status: QRTokenStatus };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as {
+                tokenId: string;
+                status: QRTokenStatus;
+            };
+        } else {
+            params = {
+                tokenId: paramsOrFirst as string,
+                status: rest[0] as QRTokenStatus,
+            };
+        }
+
+        const tokenId = params.tokenId;
+        const status = params.status;
+        if (typeof tokenId === 'undefined' || tokenId === '') {
+            throw new AppwriteException(
+                'Missing required parameter: "tokenId"',
+            );
+        }
+        if (typeof status === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "status"');
+        }
+        const apiPath = '/account/tokens/qr/{tokenId}/status'.replace(
+            '{tokenId}',
+            encodePath(tokenId),
+        );
+        const apiPayload: Payload = {};
+        if (typeof status !== 'undefined') {
+            apiPayload['status'] = status;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'qrToken',
+            models: {
+                qrToken: {
+                    defaults: {
+                        $id: '',
+                        $createdAt: '',
+                        secret: '',
+                        url: '',
+                        phrase: '',
+                        status: 'pending',
+                        expire: '',
+                        ip: '',
+                        osCode: '',
+                        osName: '',
+                        osVersion: '',
+                        clientType: '',
+                        clientCode: '',
+                        clientName: '',
+                        clientVersion: '',
+                        clientEngine: '',
+                        clientEngineVersion: '',
+                        deviceName: '',
+                        deviceBrand: '',
+                        deviceModel: '',
+                        countryCode: '',
+                        countryName: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 1 hour.
      *
      * Please note that in order to avoid a [Redirect Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md), the only valid redirect URLs are the ones from domains you have set when adding your platforms in the console interface.
      *
@@ -6064,7 +6449,7 @@ export class Account {
      */
     createEmailVerification(params: { url: string }): Promise<Models.Token>;
     /**
-     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 7 days.
+     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 1 hour.
      *
      * Please note that in order to avoid a [Redirect Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md), the only valid redirect URLs are the ones from domains you have set when adding your platforms in the console interface.
      *
@@ -6130,7 +6515,7 @@ export class Account {
     }
 
     /**
-     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 7 days.
+     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 1 hour.
      *
      * Please note that in order to avoid a [Redirect Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md), the only valid redirect URLs are the ones from domains you have set when adding your platforms in the console interface.
      *
@@ -6142,7 +6527,7 @@ export class Account {
      */
     createVerification(params: { url: string }): Promise<Models.Token>;
     /**
-     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 7 days.
+     * Use this endpoint to send a verification message to your user email address to confirm they are the valid owners of that address. Both the **userId** and **secret** arguments will be passed as query parameters to the URL you have provided to be attached to the verification email. The provided URL should redirect the user back to your app and allow you to complete the verification process by verifying both the **userId** and **secret** parameters. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification). The verification link sent to the user's email address is valid for 1 hour.
      *
      * Please note that in order to avoid a [Redirect Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md), the only valid redirect URLs are the ones from domains you have set when adding your platforms in the console interface.
      *
@@ -6558,7 +6943,7 @@ export class Account {
     }
 
     /**
-     * Use this endpoint to send a verification SMS to the currently logged in user. This endpoint is meant for use after updating a user's phone number using the [accountUpdatePhone](https://appwrite.io/docs/references/cloud/client-web/account#updatePhone) endpoint. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updatePhoneVerification). The verification code sent to the user's phone number is valid for 15 minutes.
+     * Use this endpoint to send a verification SMS to the currently logged in user. This endpoint is meant for use after updating a user's phone number using the [accountUpdatePhone](https://appwrite.io/docs/references/cloud/client-web/account#updatePhone) endpoint. Learn more about how to [complete the verification process](https://appwrite.io/docs/references/cloud/client-web/account#updatePhoneVerification). The verification code sent to the user's phone number is valid for 1 hour.
      *
      * @throws {AppwriteException}
      * @returns {Promise<Models.Token>}

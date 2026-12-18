@@ -170,7 +170,7 @@ export class Project {
     /**
      * Update properties of a specific auth method. Use this endpoint to enable or disable a method in your project.
      *
-     * @param {ProjectAuthMethodId} params.methodId - Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,ldap
+     * @param {ProjectAuthMethodId} params.methodId - Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,qr,ldap
      * @param {boolean} params.enabled - Auth method status.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Project<Preferences>>}
@@ -184,7 +184,7 @@ export class Project {
     /**
      * Update properties of a specific auth method. Use this endpoint to enable or disable a method in your project.
      *
-     * @param {ProjectAuthMethodId} methodId - Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,ldap
+     * @param {ProjectAuthMethodId} methodId - Auth Method ID. Possible values: email-password,magic-url,email-otp,anonymous,invites,jwt,phone,passkey,qr,ldap
      * @param {boolean} enabled - Auth method status.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Project<Preferences>>}
@@ -2205,7 +2205,7 @@ export class Project {
     /**
      * Get a list of all OAuth2 providers supported by the server, along with the project's configuration for each. Credential fields are write-only and always returned empty.
      *
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
+     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id, enabled
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
      * @throws {AppwriteException}
      * @returns {Promise<Models.OAuth2ProviderList>}
@@ -2217,7 +2217,7 @@ export class Project {
     /**
      * Get a list of all OAuth2 providers supported by the server, along with the project's configuration for each. Credential fields are write-only and always returned empty.
      *
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
+     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id, enabled
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
      * @throws {AppwriteException}
      * @returns {Promise<Models.OAuth2ProviderList>}
@@ -3491,6 +3491,111 @@ export class Project {
     }
 
     /**
+     * Update the project OAuth2 Bird configuration.
+     *
+     * @param {string | null} params.clientId - 'Client ID' of Bird OAuth2 app. For example: oac_01m7sv000000000000008r9qt6
+     * @param {string | null} params.clientSecret - 'Client Secret' of Bird OAuth2 app. For example: D6XGgt0000000000000000000000000000000l7JvQ8
+     * @param {boolean | null} params.enabled - OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.OAuth2Bird>}
+     */
+    updateOAuth2Bird(params?: {
+        clientId?: string | null;
+        clientSecret?: string | null;
+        enabled?: boolean | null;
+    }): Promise<Models.OAuth2Bird>;
+    /**
+     * Update the project OAuth2 Bird configuration.
+     *
+     * @param {string | null} clientId - 'Client ID' of Bird OAuth2 app. For example: oac_01m7sv000000000000008r9qt6
+     * @param {string | null} clientSecret - 'Client Secret' of Bird OAuth2 app. For example: D6XGgt0000000000000000000000000000000l7JvQ8
+     * @param {boolean | null} enabled - OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.OAuth2Bird>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    updateOAuth2Bird(
+        clientId?: string | null,
+        clientSecret?: string | null,
+        enabled?: boolean | null,
+    ): Promise<Models.OAuth2Bird>;
+    updateOAuth2Bird(
+        paramsOrFirst?:
+            | {
+                  clientId?: string | null;
+                  clientSecret?: string | null;
+                  enabled?: boolean | null;
+              }
+            | string
+            | null,
+        ...rest: [(string | null)?, (boolean | null)?]
+    ): Promise<Models.OAuth2Bird> {
+        let params: {
+            clientId?: string | null;
+            clientSecret?: string | null;
+            enabled?: boolean | null;
+        };
+
+        if (
+            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            (paramsOrFirst &&
+                typeof paramsOrFirst === 'object' &&
+                !Array.isArray(paramsOrFirst))
+        ) {
+            params = (paramsOrFirst || {}) as {
+                clientId?: string | null;
+                clientSecret?: string | null;
+                enabled?: boolean | null;
+            };
+        } else {
+            params = {
+                clientId: paramsOrFirst as string | null,
+                clientSecret: rest[0] as string | null,
+                enabled: rest[1] as boolean | null,
+            };
+        }
+
+        const clientId = params.clientId;
+        const clientSecret = params.clientSecret;
+        const enabled = params.enabled;
+        const apiPath = '/project/oauth2/bird';
+        const apiPayload: Payload = {};
+        if (typeof clientId !== 'undefined') {
+            apiPayload['clientId'] = clientId;
+        }
+        if (typeof clientSecret !== 'undefined') {
+            apiPayload['clientSecret'] = clientSecret;
+        }
+        if (typeof enabled !== 'undefined') {
+            apiPayload['enabled'] = enabled;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'oAuth2Bird',
+            models: {
+                oAuth2Bird: {
+                    defaults: {
+                        $id: '',
+                        enabled: false,
+                        clientId: '',
+                        clientSecret: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
      * Update the project OAuth2 Bitbucket configuration.
      *
      * @param {string | null} params.key - 'Key' of Bitbucket OAuth2 app. For example: Knt70000000000ByRc
@@ -3797,6 +3902,124 @@ export class Project {
                         enabled: false,
                         clientId: '',
                         clientSecret: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Update the project OAuth2 Clerk configuration.
+     *
+     * @param {string | null} params.clientId - 'Client ID' of Clerk OAuth2 app. For example: 0000000000000000
+     * @param {string | null} params.clientSecret - 'Client Secret' of Clerk OAuth2 app. For example: 00000000000000000000000000000000
+     * @param {string | null} params.endpoint - Frontend API domain of the Clerk instance. For example: clerk.example.com
+     * @param {boolean | null} params.enabled - OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.OAuth2Clerk>}
+     */
+    updateOAuth2Clerk(params?: {
+        clientId?: string | null;
+        clientSecret?: string | null;
+        endpoint?: string | null;
+        enabled?: boolean | null;
+    }): Promise<Models.OAuth2Clerk>;
+    /**
+     * Update the project OAuth2 Clerk configuration.
+     *
+     * @param {string | null} clientId - 'Client ID' of Clerk OAuth2 app. For example: 0000000000000000
+     * @param {string | null} clientSecret - 'Client Secret' of Clerk OAuth2 app. For example: 00000000000000000000000000000000
+     * @param {string | null} endpoint - Frontend API domain of the Clerk instance. For example: clerk.example.com
+     * @param {boolean | null} enabled - OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.OAuth2Clerk>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    updateOAuth2Clerk(
+        clientId?: string | null,
+        clientSecret?: string | null,
+        endpoint?: string | null,
+        enabled?: boolean | null,
+    ): Promise<Models.OAuth2Clerk>;
+    updateOAuth2Clerk(
+        paramsOrFirst?:
+            | {
+                  clientId?: string | null;
+                  clientSecret?: string | null;
+                  endpoint?: string | null;
+                  enabled?: boolean | null;
+              }
+            | string
+            | null,
+        ...rest: [(string | null)?, (string | null)?, (boolean | null)?]
+    ): Promise<Models.OAuth2Clerk> {
+        let params: {
+            clientId?: string | null;
+            clientSecret?: string | null;
+            endpoint?: string | null;
+            enabled?: boolean | null;
+        };
+
+        if (
+            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            (paramsOrFirst &&
+                typeof paramsOrFirst === 'object' &&
+                !Array.isArray(paramsOrFirst))
+        ) {
+            params = (paramsOrFirst || {}) as {
+                clientId?: string | null;
+                clientSecret?: string | null;
+                endpoint?: string | null;
+                enabled?: boolean | null;
+            };
+        } else {
+            params = {
+                clientId: paramsOrFirst as string | null,
+                clientSecret: rest[0] as string | null,
+                endpoint: rest[1] as string | null,
+                enabled: rest[2] as boolean | null,
+            };
+        }
+
+        const clientId = params.clientId;
+        const clientSecret = params.clientSecret;
+        const endpoint = params.endpoint;
+        const enabled = params.enabled;
+        const apiPath = '/project/oauth2/clerk';
+        const apiPayload: Payload = {};
+        if (typeof clientId !== 'undefined') {
+            apiPayload['clientId'] = clientId;
+        }
+        if (typeof clientSecret !== 'undefined') {
+            apiPayload['clientSecret'] = clientSecret;
+        }
+        if (typeof endpoint !== 'undefined') {
+            apiPayload['endpoint'] = endpoint;
+        }
+        if (typeof enabled !== 'undefined') {
+            apiPayload['enabled'] = enabled;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'oAuth2Clerk',
+            models: {
+                oAuth2Clerk: {
+                    defaults: {
+                        $id: '',
+                        enabled: false,
+                        clientId: '',
+                        clientSecret: '',
+                        endpoint: '',
                     },
                 },
             },
@@ -8233,6 +8456,111 @@ export class Project {
     }
 
     /**
+     * Update the project OAuth2 Supabase configuration.
+     *
+     * @param {string | null} params.clientId - 'Client ID' of Supabase OAuth2 app. For example: 00000000-0000-0000-0000-000000000000
+     * @param {string | null} params.clientSecret - 'Client Secret' of Supabase OAuth2 app. For example: 00000000000000000000000000000000
+     * @param {boolean | null} params.enabled - OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.OAuth2Supabase>}
+     */
+    updateOAuth2Supabase(params?: {
+        clientId?: string | null;
+        clientSecret?: string | null;
+        enabled?: boolean | null;
+    }): Promise<Models.OAuth2Supabase>;
+    /**
+     * Update the project OAuth2 Supabase configuration.
+     *
+     * @param {string | null} clientId - 'Client ID' of Supabase OAuth2 app. For example: 00000000-0000-0000-0000-000000000000
+     * @param {string | null} clientSecret - 'Client Secret' of Supabase OAuth2 app. For example: 00000000000000000000000000000000
+     * @param {boolean | null} enabled - OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.OAuth2Supabase>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    updateOAuth2Supabase(
+        clientId?: string | null,
+        clientSecret?: string | null,
+        enabled?: boolean | null,
+    ): Promise<Models.OAuth2Supabase>;
+    updateOAuth2Supabase(
+        paramsOrFirst?:
+            | {
+                  clientId?: string | null;
+                  clientSecret?: string | null;
+                  enabled?: boolean | null;
+              }
+            | string
+            | null,
+        ...rest: [(string | null)?, (boolean | null)?]
+    ): Promise<Models.OAuth2Supabase> {
+        let params: {
+            clientId?: string | null;
+            clientSecret?: string | null;
+            enabled?: boolean | null;
+        };
+
+        if (
+            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            (paramsOrFirst &&
+                typeof paramsOrFirst === 'object' &&
+                !Array.isArray(paramsOrFirst))
+        ) {
+            params = (paramsOrFirst || {}) as {
+                clientId?: string | null;
+                clientSecret?: string | null;
+                enabled?: boolean | null;
+            };
+        } else {
+            params = {
+                clientId: paramsOrFirst as string | null,
+                clientSecret: rest[0] as string | null,
+                enabled: rest[1] as boolean | null,
+            };
+        }
+
+        const clientId = params.clientId;
+        const clientSecret = params.clientSecret;
+        const enabled = params.enabled;
+        const apiPath = '/project/oauth2/supabase';
+        const apiPayload: Payload = {};
+        if (typeof clientId !== 'undefined') {
+            apiPayload['clientId'] = clientId;
+        }
+        if (typeof clientSecret !== 'undefined') {
+            apiPayload['clientSecret'] = clientSecret;
+        }
+        if (typeof enabled !== 'undefined') {
+            apiPayload['enabled'] = enabled;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'oAuth2Supabase',
+            models: {
+                oAuth2Supabase: {
+                    defaults: {
+                        $id: '',
+                        enabled: false,
+                        clientId: '',
+                        clientSecret: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
      * Update the project OAuth2 TikTok configuration.
      *
      * @param {string | null} params.clientId - 'Client key' of TikTok OAuth2 app. For example: awz000000000tyw0
@@ -9934,7 +10262,7 @@ export class Project {
      *
      * @param {ProjectOAuthProviderId} params.providerId - OAuth2 provider key. For example: github, google, apple.
      * @throws {AppwriteException}
-     * @returns {Promise<Models.OAuth2Github | Models.OAuth2Discord | Models.OAuth2Figma | Models.OAuth2Dropbox | Models.OAuth2Dailymotion | Models.OAuth2Bitbucket | Models.OAuth2Bitly | Models.OAuth2Box | Models.OAuth2Autodesk | Models.OAuth2Google | Models.OAuth2Zoom | Models.OAuth2Zoho | Models.OAuth2Yandex | Models.OAuth2X | Models.OAuth2WordPress | Models.OAuth2Webflow | Models.OAuth2Twitch | Models.OAuth2Stripe | Models.OAuth2Spotify | Models.OAuth2Slack | Models.OAuth2Podio | Models.OAuth2Notion | Models.OAuth2Salesforce | Models.OAuth2Yahoo | Models.OAuth2HuggingFace | Models.OAuth2Instagram | Models.OAuth2Patreon | Models.OAuth2Strava | Models.OAuth2VK | Models.OAuth2Netlify | Models.OAuth2Railway | Models.OAuth2Reddit | Models.OAuth2Vercel | Models.OAuth2Atlassian | Models.OAuth2Line | Models.OAuth2Linear | Models.OAuth2Roblox | Models.OAuth2WorkOS | Models.OAuth2Resend | Models.OAuth2Cloudflare | Models.OAuth2Linkedin | Models.OAuth2Disqus | Models.OAuth2Amazon | Models.OAuth2Etsy | Models.OAuth2Facebook | Models.OAuth2Tradeshift | Models.OAuth2Paypal | Models.OAuth2Gitlab | Models.OAuth2Authentik | Models.OAuth2Auth0 | Models.OAuth2FusionAuth | Models.OAuth2Keycloak | Models.OAuth2Oidc | Models.OAuth2Apple | Models.OAuth2Okta | Models.OAuth2Kick | Models.OAuth2Microsoft | Models.OAuth2TikTok | Models.OAuth2Kakao | Models.OAuth2Naver | Models.OAuth2Vipps>}
+     * @returns {Promise<Models.OAuth2Github | Models.OAuth2Discord | Models.OAuth2Figma | Models.OAuth2Dropbox | Models.OAuth2Dailymotion | Models.OAuth2Bitbucket | Models.OAuth2Bitly | Models.OAuth2Box | Models.OAuth2Autodesk | Models.OAuth2Google | Models.OAuth2Zoom | Models.OAuth2Zoho | Models.OAuth2Yandex | Models.OAuth2X | Models.OAuth2WordPress | Models.OAuth2Webflow | Models.OAuth2Twitch | Models.OAuth2Stripe | Models.OAuth2Spotify | Models.OAuth2Slack | Models.OAuth2Podio | Models.OAuth2Notion | Models.OAuth2Salesforce | Models.OAuth2Yahoo | Models.OAuth2HuggingFace | Models.OAuth2Instagram | Models.OAuth2Patreon | Models.OAuth2Strava | Models.OAuth2VK | Models.OAuth2Netlify | Models.OAuth2Clerk | Models.OAuth2Supabase | Models.OAuth2Railway | Models.OAuth2Reddit | Models.OAuth2Vercel | Models.OAuth2Atlassian | Models.OAuth2Line | Models.OAuth2Linear | Models.OAuth2Roblox | Models.OAuth2WorkOS | Models.OAuth2Resend | Models.OAuth2Bird | Models.OAuth2Cloudflare | Models.OAuth2Linkedin | Models.OAuth2Disqus | Models.OAuth2Amazon | Models.OAuth2Etsy | Models.OAuth2Facebook | Models.OAuth2Tradeshift | Models.OAuth2Paypal | Models.OAuth2Gitlab | Models.OAuth2Authentik | Models.OAuth2Auth0 | Models.OAuth2FusionAuth | Models.OAuth2Keycloak | Models.OAuth2Oidc | Models.OAuth2Apple | Models.OAuth2Okta | Models.OAuth2Kick | Models.OAuth2Microsoft | Models.OAuth2TikTok | Models.OAuth2Kakao | Models.OAuth2Naver | Models.OAuth2Vipps>}
      */
     getOAuth2Provider(params: {
         providerId: ProjectOAuthProviderId;
@@ -9969,6 +10297,8 @@ export class Project {
         | Models.OAuth2Strava
         | Models.OAuth2VK
         | Models.OAuth2Netlify
+        | Models.OAuth2Clerk
+        | Models.OAuth2Supabase
         | Models.OAuth2Railway
         | Models.OAuth2Reddit
         | Models.OAuth2Vercel
@@ -9978,6 +10308,7 @@ export class Project {
         | Models.OAuth2Roblox
         | Models.OAuth2WorkOS
         | Models.OAuth2Resend
+        | Models.OAuth2Bird
         | Models.OAuth2Cloudflare
         | Models.OAuth2Linkedin
         | Models.OAuth2Disqus
@@ -10006,7 +10337,7 @@ export class Project {
      *
      * @param {ProjectOAuthProviderId} providerId - OAuth2 provider key. For example: github, google, apple.
      * @throws {AppwriteException}
-     * @returns {Promise<Models.OAuth2Github | Models.OAuth2Discord | Models.OAuth2Figma | Models.OAuth2Dropbox | Models.OAuth2Dailymotion | Models.OAuth2Bitbucket | Models.OAuth2Bitly | Models.OAuth2Box | Models.OAuth2Autodesk | Models.OAuth2Google | Models.OAuth2Zoom | Models.OAuth2Zoho | Models.OAuth2Yandex | Models.OAuth2X | Models.OAuth2WordPress | Models.OAuth2Webflow | Models.OAuth2Twitch | Models.OAuth2Stripe | Models.OAuth2Spotify | Models.OAuth2Slack | Models.OAuth2Podio | Models.OAuth2Notion | Models.OAuth2Salesforce | Models.OAuth2Yahoo | Models.OAuth2HuggingFace | Models.OAuth2Instagram | Models.OAuth2Patreon | Models.OAuth2Strava | Models.OAuth2VK | Models.OAuth2Netlify | Models.OAuth2Railway | Models.OAuth2Reddit | Models.OAuth2Vercel | Models.OAuth2Atlassian | Models.OAuth2Line | Models.OAuth2Linear | Models.OAuth2Roblox | Models.OAuth2WorkOS | Models.OAuth2Resend | Models.OAuth2Cloudflare | Models.OAuth2Linkedin | Models.OAuth2Disqus | Models.OAuth2Amazon | Models.OAuth2Etsy | Models.OAuth2Facebook | Models.OAuth2Tradeshift | Models.OAuth2Paypal | Models.OAuth2Gitlab | Models.OAuth2Authentik | Models.OAuth2Auth0 | Models.OAuth2FusionAuth | Models.OAuth2Keycloak | Models.OAuth2Oidc | Models.OAuth2Apple | Models.OAuth2Okta | Models.OAuth2Kick | Models.OAuth2Microsoft | Models.OAuth2TikTok | Models.OAuth2Kakao | Models.OAuth2Naver | Models.OAuth2Vipps>}
+     * @returns {Promise<Models.OAuth2Github | Models.OAuth2Discord | Models.OAuth2Figma | Models.OAuth2Dropbox | Models.OAuth2Dailymotion | Models.OAuth2Bitbucket | Models.OAuth2Bitly | Models.OAuth2Box | Models.OAuth2Autodesk | Models.OAuth2Google | Models.OAuth2Zoom | Models.OAuth2Zoho | Models.OAuth2Yandex | Models.OAuth2X | Models.OAuth2WordPress | Models.OAuth2Webflow | Models.OAuth2Twitch | Models.OAuth2Stripe | Models.OAuth2Spotify | Models.OAuth2Slack | Models.OAuth2Podio | Models.OAuth2Notion | Models.OAuth2Salesforce | Models.OAuth2Yahoo | Models.OAuth2HuggingFace | Models.OAuth2Instagram | Models.OAuth2Patreon | Models.OAuth2Strava | Models.OAuth2VK | Models.OAuth2Netlify | Models.OAuth2Clerk | Models.OAuth2Supabase | Models.OAuth2Railway | Models.OAuth2Reddit | Models.OAuth2Vercel | Models.OAuth2Atlassian | Models.OAuth2Line | Models.OAuth2Linear | Models.OAuth2Roblox | Models.OAuth2WorkOS | Models.OAuth2Resend | Models.OAuth2Bird | Models.OAuth2Cloudflare | Models.OAuth2Linkedin | Models.OAuth2Disqus | Models.OAuth2Amazon | Models.OAuth2Etsy | Models.OAuth2Facebook | Models.OAuth2Tradeshift | Models.OAuth2Paypal | Models.OAuth2Gitlab | Models.OAuth2Authentik | Models.OAuth2Auth0 | Models.OAuth2FusionAuth | Models.OAuth2Keycloak | Models.OAuth2Oidc | Models.OAuth2Apple | Models.OAuth2Okta | Models.OAuth2Kick | Models.OAuth2Microsoft | Models.OAuth2TikTok | Models.OAuth2Kakao | Models.OAuth2Naver | Models.OAuth2Vipps>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
     getOAuth2Provider(
@@ -10042,6 +10373,8 @@ export class Project {
         | Models.OAuth2Strava
         | Models.OAuth2VK
         | Models.OAuth2Netlify
+        | Models.OAuth2Clerk
+        | Models.OAuth2Supabase
         | Models.OAuth2Railway
         | Models.OAuth2Reddit
         | Models.OAuth2Vercel
@@ -10051,6 +10384,7 @@ export class Project {
         | Models.OAuth2Roblox
         | Models.OAuth2WorkOS
         | Models.OAuth2Resend
+        | Models.OAuth2Bird
         | Models.OAuth2Cloudflare
         | Models.OAuth2Linkedin
         | Models.OAuth2Disqus
@@ -10108,6 +10442,8 @@ export class Project {
         | Models.OAuth2Strava
         | Models.OAuth2VK
         | Models.OAuth2Netlify
+        | Models.OAuth2Clerk
+        | Models.OAuth2Supabase
         | Models.OAuth2Railway
         | Models.OAuth2Reddit
         | Models.OAuth2Vercel
@@ -10117,6 +10453,7 @@ export class Project {
         | Models.OAuth2Roblox
         | Models.OAuth2WorkOS
         | Models.OAuth2Resend
+        | Models.OAuth2Bird
         | Models.OAuth2Cloudflare
         | Models.OAuth2Linkedin
         | Models.OAuth2Disqus
@@ -10199,7 +10536,7 @@ export class Project {
     }
 
     /**
-     * Get a list of all platforms in the project. This endpoint returns an array of all platforms and their configurations.
+     * List the platforms and their configurations for the current project. A platform ID missing from this list may still be in use by another project.
      *
      * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: type, name, hostname, bundleIdentifier, applicationId, packageIdentifierName, packageName
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
@@ -10211,7 +10548,7 @@ export class Project {
         total?: boolean;
     }): Promise<Models.PlatformList>;
     /**
-     * Get a list of all platforms in the project. This endpoint returns an array of all platforms and their configurations.
+     * List the platforms and their configurations for the current project. A platform ID missing from this list may still be in use by another project.
      *
      * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: type, name, hostname, bundleIdentifier, applicationId, packageIdentifierName, packageName
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
@@ -10282,7 +10619,7 @@ export class Project {
     /**
      * Create a new Android platform for your project. Use this endpoint to register a new Android platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} params.platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} params.platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Platform name. Max length: 128 chars.
      * @param {string} params.applicationId - Android application ID. Max length: 256 chars.
      * @param {string[]} params.fingerprints - SHA-256 fingerprints of the certificates your app is signed with, such as "14:6D:E9:...:2B:6A". Passkeys created in the app are accepted when its signature matches one. Find them under App signing in Play Console, or with `./gradlew signingReport`.
@@ -10298,7 +10635,7 @@ export class Project {
     /**
      * Create a new Android platform for your project. Use this endpoint to register a new Android platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Platform name. Max length: 128 chars.
      * @param {string} applicationId - Android application ID. Max length: 256 chars.
      * @param {string[]} fingerprints - SHA-256 fingerprints of the certificates your app is signed with, such as "14:6D:E9:...:2B:6A". Passkeys created in the app are accepted when its signature matches one. Find them under App signing in Play Console, or with `./gradlew signingReport`.
@@ -10542,7 +10879,7 @@ export class Project {
     /**
      * Create a new Apple platform for your project. Use this endpoint to register a new Apple platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} params.platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} params.platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Platform name. Max length: 128 chars.
      * @param {string} params.bundleIdentifier - Apple bundle identifier. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -10556,7 +10893,7 @@ export class Project {
     /**
      * Create a new Apple platform for your project. Use this endpoint to register a new Apple platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Platform name. Max length: 128 chars.
      * @param {string} bundleIdentifier - Apple bundle identifier. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -10768,7 +11105,7 @@ export class Project {
     /**
      * Create a new Linux platform for your project. Use this endpoint to register a new Linux platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} params.platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} params.platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Platform name. Max length: 128 chars.
      * @param {string} params.packageName - Linux package name. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -10782,7 +11119,7 @@ export class Project {
     /**
      * Create a new Linux platform for your project. Use this endpoint to register a new Linux platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Platform name. Max length: 128 chars.
      * @param {string} packageName - Linux package name. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -10984,7 +11321,7 @@ export class Project {
     /**
      * Create a new web platform for your project. Use this endpoint to register a new platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} params.platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} params.platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Platform name. Max length: 128 chars.
      * @param {string} params.hostname - Platform web hostname. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -10998,7 +11335,7 @@ export class Project {
     /**
      * Create a new web platform for your project. Use this endpoint to register a new platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Platform name. Max length: 128 chars.
      * @param {string} hostname - Platform web hostname. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -11200,7 +11537,7 @@ export class Project {
     /**
      * Create a new Windows platform for your project. Use this endpoint to register a new Windows platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} params.platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} params.platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Platform name. Max length: 128 chars.
      * @param {string} params.packageIdentifierName - Windows package identifier name. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -11214,7 +11551,7 @@ export class Project {
     /**
      * Create a new Windows platform for your project. Use this endpoint to register a new Windows platform where your users will run your application which will interact with the Appwrite API.
      *
-     * @param {string} platformId - Platform ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
+     * @param {string} platformId - Platform ID. Custom IDs must be unique across projects on the same Appwrite instance. To generate an ID, use `ID.unique()` in an SDK or pass `unique()` in a REST request. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Platform name. Max length: 128 chars.
      * @param {string} packageIdentifierName - Windows package identifier name. Max length: 256 chars.
      * @throws {AppwriteException}
@@ -11567,7 +11904,7 @@ export class Project {
     /**
      * Get a list of all project policies and their current configuration.
      *
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
+     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
      * @throws {AppwriteException}
      * @returns {Promise<Models.PolicyList>}
@@ -11579,7 +11916,7 @@ export class Project {
     /**
      * Get a list of all project policies and their current configuration.
      *
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Only supported methods are limit and offset
+     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: $id
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
      * @throws {AppwriteException}
      * @returns {Promise<Models.PolicyList>}
@@ -14857,9 +15194,9 @@ export class Project {
     /**
      * Get a policy by its unique ID. This endpoint returns the current configuration for the requested project policy.
      *
-     * @param {ProjectPolicyId} params.policyId - Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices.
+     * @param {ProjectPolicyId} params.policyId - Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices, ai-data.
      * @throws {AppwriteException}
-     * @returns {Promise<Models.PolicyPasswordDictionary | Models.PolicyPasswordHistory | Models.PolicyPasswordStrength | Models.PolicyPasswordPersonalData | Models.PolicyPasswordPwned | Models.PolicyPasswordRotation | Models.PolicySessionAlert | Models.PolicySessionDuration | Models.PolicySessionInvalidation | Models.PolicySessionLimit | Models.PolicyUserLimit | Models.PolicyMembershipPrivacy | Models.PolicyMfaFactors | Models.PolicyDenyAliasedEmail | Models.PolicyDenyDisposableEmail | Models.PolicyDenyFreeEmail | Models.PolicyDenyCorporateEmail | Models.PolicyDenyRealtimeGuests | Models.PolicyPasskey | Models.PolicyAccountDevices>}
+     * @returns {Promise<Models.PolicyPasswordDictionary | Models.PolicyPasswordHistory | Models.PolicyPasswordStrength | Models.PolicyPasswordPersonalData | Models.PolicyPasswordPwned | Models.PolicyPasswordRotation | Models.PolicySessionAlert | Models.PolicySessionDuration | Models.PolicySessionInvalidation | Models.PolicySessionLimit | Models.PolicyUserLimit | Models.PolicyMembershipPrivacy | Models.PolicyMfaFactors | Models.PolicyDenyAliasedEmail | Models.PolicyDenyDisposableEmail | Models.PolicyDenyFreeEmail | Models.PolicyDenyCorporateEmail | Models.PolicyDenyRealtimeGuests | Models.PolicyPasskey | Models.PolicyAccountDevices | Models.PolicyAiData>}
      */
     getPolicy(params: {
         policyId: ProjectPolicyId;
@@ -14884,13 +15221,14 @@ export class Project {
         | Models.PolicyDenyRealtimeGuests
         | Models.PolicyPasskey
         | Models.PolicyAccountDevices
+        | Models.PolicyAiData
     >;
     /**
      * Get a policy by its unique ID. This endpoint returns the current configuration for the requested project policy.
      *
-     * @param {ProjectPolicyId} policyId - Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices.
+     * @param {ProjectPolicyId} policyId - Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices, ai-data.
      * @throws {AppwriteException}
-     * @returns {Promise<Models.PolicyPasswordDictionary | Models.PolicyPasswordHistory | Models.PolicyPasswordStrength | Models.PolicyPasswordPersonalData | Models.PolicyPasswordPwned | Models.PolicyPasswordRotation | Models.PolicySessionAlert | Models.PolicySessionDuration | Models.PolicySessionInvalidation | Models.PolicySessionLimit | Models.PolicyUserLimit | Models.PolicyMembershipPrivacy | Models.PolicyMfaFactors | Models.PolicyDenyAliasedEmail | Models.PolicyDenyDisposableEmail | Models.PolicyDenyFreeEmail | Models.PolicyDenyCorporateEmail | Models.PolicyDenyRealtimeGuests | Models.PolicyPasskey | Models.PolicyAccountDevices>}
+     * @returns {Promise<Models.PolicyPasswordDictionary | Models.PolicyPasswordHistory | Models.PolicyPasswordStrength | Models.PolicyPasswordPersonalData | Models.PolicyPasswordPwned | Models.PolicyPasswordRotation | Models.PolicySessionAlert | Models.PolicySessionDuration | Models.PolicySessionInvalidation | Models.PolicySessionLimit | Models.PolicyUserLimit | Models.PolicyMembershipPrivacy | Models.PolicyMfaFactors | Models.PolicyDenyAliasedEmail | Models.PolicyDenyDisposableEmail | Models.PolicyDenyFreeEmail | Models.PolicyDenyCorporateEmail | Models.PolicyDenyRealtimeGuests | Models.PolicyPasskey | Models.PolicyAccountDevices | Models.PolicyAiData>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
     getPolicy(
@@ -14916,6 +15254,7 @@ export class Project {
         | Models.PolicyDenyRealtimeGuests
         | Models.PolicyPasskey
         | Models.PolicyAccountDevices
+        | Models.PolicyAiData
     >;
     getPolicy(
         paramsOrFirst: { policyId: ProjectPolicyId } | ProjectPolicyId,
@@ -14940,6 +15279,7 @@ export class Project {
         | Models.PolicyDenyRealtimeGuests
         | Models.PolicyPasskey
         | Models.PolicyAccountDevices
+        | Models.PolicyAiData
     > {
         let params: { policyId: ProjectPolicyId };
 

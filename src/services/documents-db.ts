@@ -1008,7 +1008,7 @@ export class DocumentsDB {
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.name - Database name. Max length: 128 chars.
-     * @param {boolean} params.enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled.
+     * @param {boolean | null} params.enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled. By default, the current setting is kept.
      * @param {string | null} params.description - Optional description for the database.
      * @param {string | null} params.specification - Database specification. Resizing between dedicated specifications changes cpu, memory, storage and the connection ceiling via a rolling cutover with zero downtime. Moving a `serverless` database onto a dedicated specification is a data migration, not a resize.
      * @param {number | null} params.replicas - Number of high availability replicas (0-5) for the dedicated database backing this database. Only valid when the database is backed by a dedicated specification. High availability is enabled when greater than 0.
@@ -1019,7 +1019,7 @@ export class DocumentsDB {
     update(params: {
         databaseId: string;
         name: string;
-        enabled?: boolean;
+        enabled?: boolean | null;
         description?: string | null;
         specification?: string | null;
         replicas?: number | null;
@@ -1030,7 +1030,7 @@ export class DocumentsDB {
      *
      * @param {string} databaseId - Database ID.
      * @param {string} name - Database name. Max length: 128 chars.
-     * @param {boolean} enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled.
+     * @param {boolean | null} enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled. By default, the current setting is kept.
      * @param {string | null} description - Optional description for the database.
      * @param {string | null} specification - Database specification. Resizing between dedicated specifications changes cpu, memory, storage and the connection ceiling via a rolling cutover with zero downtime. Moving a `serverless` database onto a dedicated specification is a data migration, not a resize.
      * @param {number | null} replicas - Number of high availability replicas (0-5) for the dedicated database backing this database. Only valid when the database is backed by a dedicated specification. High availability is enabled when greater than 0.
@@ -1042,7 +1042,7 @@ export class DocumentsDB {
     update(
         databaseId: string,
         name: string,
-        enabled?: boolean,
+        enabled?: boolean | null,
         description?: string | null,
         specification?: string | null,
         replicas?: number | null,
@@ -1053,7 +1053,7 @@ export class DocumentsDB {
             | {
                   databaseId: string;
                   name: string;
-                  enabled?: boolean;
+                  enabled?: boolean | null;
                   description?: string | null;
                   specification?: string | null;
                   replicas?: number | null;
@@ -1062,7 +1062,7 @@ export class DocumentsDB {
             | string,
         ...rest: [
             string?,
-            boolean?,
+            (boolean | null)?,
             (string | null)?,
             (string | null)?,
             (number | null)?,
@@ -1072,7 +1072,7 @@ export class DocumentsDB {
         let params: {
             databaseId: string;
             name: string;
-            enabled?: boolean;
+            enabled?: boolean | null;
             description?: string | null;
             specification?: string | null;
             replicas?: number | null;
@@ -1087,7 +1087,7 @@ export class DocumentsDB {
             params = (paramsOrFirst || {}) as {
                 databaseId: string;
                 name: string;
-                enabled?: boolean;
+                enabled?: boolean | null;
                 description?: string | null;
                 specification?: string | null;
                 replicas?: number | null;
@@ -1097,7 +1097,7 @@ export class DocumentsDB {
             params = {
                 databaseId: paramsOrFirst as string,
                 name: rest[0] as string,
-                enabled: rest[1] as boolean,
+                enabled: rest[1] as boolean | null,
                 description: rest[2] as string | null,
                 specification: rest[3] as string | null,
                 replicas: rest[4] as number | null,
@@ -1763,8 +1763,8 @@ export class DocumentsDB {
      * @param {string} params.collectionId - Collection ID.
      * @param {string} params.name - Collection name. Max length: 128 chars.
      * @param {string[]} params.permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} params.documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} params.enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
+     * @param {boolean | null} params.documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean | null} params.enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
      * @param {boolean} params.purge - When true, purge all cached list responses for this collection as part of the update. Use this to force readers to see fresh data immediately instead of waiting for the cache TTL to expire.
      * @param {string | null} params.description - Optional description for the collection.
      * @throws {AppwriteException}
@@ -1775,8 +1775,8 @@ export class DocumentsDB {
         collectionId: string;
         name: string;
         permissions?: string[];
-        documentSecurity?: boolean;
-        enabled?: boolean;
+        documentSecurity?: boolean | null;
+        enabled?: boolean | null;
         purge?: boolean;
         description?: string | null;
     }): Promise<Models.Collection>;
@@ -1787,8 +1787,8 @@ export class DocumentsDB {
      * @param {string} collectionId - Collection ID.
      * @param {string} name - Collection name. Max length: 128 chars.
      * @param {string[]} permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
+     * @param {boolean | null} documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean | null} enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
      * @param {boolean} purge - When true, purge all cached list responses for this collection as part of the update. Use this to force readers to see fresh data immediately instead of waiting for the cache TTL to expire.
      * @param {string | null} description - Optional description for the collection.
      * @throws {AppwriteException}
@@ -1800,8 +1800,8 @@ export class DocumentsDB {
         collectionId: string,
         name: string,
         permissions?: string[],
-        documentSecurity?: boolean,
-        enabled?: boolean,
+        documentSecurity?: boolean | null,
+        enabled?: boolean | null,
         purge?: boolean,
         description?: string | null,
     ): Promise<Models.Collection>;
@@ -1812,8 +1812,8 @@ export class DocumentsDB {
                   collectionId: string;
                   name: string;
                   permissions?: string[];
-                  documentSecurity?: boolean;
-                  enabled?: boolean;
+                  documentSecurity?: boolean | null;
+                  enabled?: boolean | null;
                   purge?: boolean;
                   description?: string | null;
               }
@@ -1822,8 +1822,8 @@ export class DocumentsDB {
             string?,
             string?,
             string[]?,
-            boolean?,
-            boolean?,
+            (boolean | null)?,
+            (boolean | null)?,
             boolean?,
             (string | null)?,
         ]
@@ -1833,8 +1833,8 @@ export class DocumentsDB {
             collectionId: string;
             name: string;
             permissions?: string[];
-            documentSecurity?: boolean;
-            enabled?: boolean;
+            documentSecurity?: boolean | null;
+            enabled?: boolean | null;
             purge?: boolean;
             description?: string | null;
         };
@@ -1849,8 +1849,8 @@ export class DocumentsDB {
                 collectionId: string;
                 name: string;
                 permissions?: string[];
-                documentSecurity?: boolean;
-                enabled?: boolean;
+                documentSecurity?: boolean | null;
+                enabled?: boolean | null;
                 purge?: boolean;
                 description?: string | null;
             };
@@ -1860,8 +1860,8 @@ export class DocumentsDB {
                 collectionId: rest[0] as string,
                 name: rest[1] as string,
                 permissions: rest[2] as string[],
-                documentSecurity: rest[3] as boolean,
-                enabled: rest[4] as boolean,
+                documentSecurity: rest[3] as boolean | null,
+                enabled: rest[4] as boolean | null,
                 purge: rest[5] as boolean,
                 description: rest[6] as string | null,
             };
@@ -2961,7 +2961,7 @@ export class DocumentsDB {
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.collectionId - Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/databases#databasesCreateCollection).
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long.
+     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed.
      * @param {string} params.transactionId - Transaction ID to read uncommitted changes within the transaction.
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
      * @param {number} params.ttl - TTL (seconds) for cached responses when caching is enabled for select queries. Must be between 0 and 86400 (24 hours).
@@ -2984,7 +2984,7 @@ export class DocumentsDB {
      *
      * @param {string} databaseId - Database ID.
      * @param {string} collectionId - Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/databases#databasesCreateCollection).
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long.
+     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed.
      * @param {string} transactionId - Transaction ID to read uncommitted changes within the transaction.
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
      * @param {number} ttl - TTL (seconds) for cached responses when caching is enabled for select queries. Must be between 0 and 86400 (24 hours).

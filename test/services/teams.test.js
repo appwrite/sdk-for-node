@@ -1,5 +1,4 @@
 const { Client } = require('../../dist/client');
-const { InputFile } = require('../../dist/inputFile');
 const { Teams } = require('../../dist/services/teams');
 
 const { fetch: mockedFetch, Response } = require('undici');
@@ -33,6 +32,7 @@ describe('Teams', () => {
             name: 'VIP',
             total: 7,
             prefs: {},
+            ssoRequired: true,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.create('<TEAM_ID>', '<NAME>');
@@ -50,6 +50,7 @@ describe('Teams', () => {
             name: 'VIP',
             total: 7,
             prefs: {},
+            ssoRequired: true,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.get('<TEAM_ID>');
@@ -67,6 +68,7 @@ describe('Teams', () => {
             name: 'VIP',
             total: 7,
             prefs: {},
+            ssoRequired: true,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.updateName('<TEAM_ID>', '<NAME>');
@@ -323,46 +325,6 @@ describe('Teams', () => {
 
         expect(response).toEqual(data);
     });
-    test('test method getPhoto()', async () => {
-        const data = new ArrayBuffer(0);
-        mockedFetch.mockImplementation(() => new Response(data));
-        const response = await teams.getPhoto('<TEAM_ID>');
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
-    test('test method updatePhoto()', async () => {
-        const data = {
-            $id: '5e5ea5c16897e',
-            $createdAt: '2020-10-15T06:38:00.000+00:00',
-            $updatedAt: '2020-10-15T06:38:00.000+00:00',
-            name: 'VIP',
-            total: 7,
-            prefs: {},
-        };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await teams.updatePhoto(
-            '<TEAM_ID>',
-            InputFile.fromBuffer(new Uint8Array(0), 'image.png'),
-        );
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
-    test('test method deletePhoto()', async () => {
-        const data = { message: '' };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await teams.deletePhoto('<TEAM_ID>');
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
     test('test method getPrefs()', async () => {
         const data = {};
         mockedFetch.mockImplementation(() => Response.json(data));
@@ -377,6 +339,232 @@ describe('Teams', () => {
         const data = {};
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.updatePrefs('<TEAM_ID>', {});
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method listSSODomains()', async () => {
+        const data = {
+            total: 5,
+            domains: [],
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.listSSODomains('<TEAM_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method createSSODomain()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            teamId: '5e5ea5c16897e',
+            domain: 'example.com',
+            status: 'verified',
+            recordName: '_5e5ea5c15117e.example.com',
+            recordValue: 'team:5e5ea5c16897e',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.createSSODomain(
+            '<TEAM_ID>',
+            'example.com',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method getSSODomain()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            teamId: '5e5ea5c16897e',
+            domain: 'example.com',
+            status: 'verified',
+            recordName: '_5e5ea5c15117e.example.com',
+            recordValue: 'team:5e5ea5c16897e',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.getSSODomain('<TEAM_ID>', '<DOMAIN_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method deleteSSODomain()', async () => {
+        const data = { message: '' };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.deleteSSODomain(
+            '<TEAM_ID>',
+            '<DOMAIN_ID>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateSSODomainStatus()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            teamId: '5e5ea5c16897e',
+            domain: 'example.com',
+            status: 'verified',
+            recordName: '_5e5ea5c15117e.example.com',
+            recordValue: 'team:5e5ea5c16897e',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.updateSSODomainStatus(
+            '<TEAM_ID>',
+            '<DOMAIN_ID>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method listSSOProviders()', async () => {
+        const data = {
+            total: 5,
+            providers: [],
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.listSSOProviders('<TEAM_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method createOidcSsoProvider()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            teamId: '5e5ea5c16897e',
+            type: 'oidc',
+            name: 'Okta',
+            roles: [],
+            enabled: true,
+            oidcClientId: '0oa8k2f9xQe1Vb3Zd5d7',
+            oidcClientSecretSet: true,
+            oidcWellKnownURL:
+                'https://example.okta.com/.well-known/openid-configuration',
+            oidcAuthorizationURL: '',
+            oidcTokenURL: '',
+            oidcUserInfoURL: '',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.createOidcSsoProvider(
+            '<TEAM_ID>',
+            '<NAME>',
+            [],
+            '<CLIENT_ID>',
+            '<CLIENT_SECRET>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateOidcSsoProvider()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            teamId: '5e5ea5c16897e',
+            type: 'oidc',
+            name: 'Okta',
+            roles: [],
+            enabled: true,
+            oidcClientId: '0oa8k2f9xQe1Vb3Zd5d7',
+            oidcClientSecretSet: true,
+            oidcWellKnownURL:
+                'https://example.okta.com/.well-known/openid-configuration',
+            oidcAuthorizationURL: '',
+            oidcTokenURL: '',
+            oidcUserInfoURL: '',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.updateOidcSsoProvider(
+            '<TEAM_ID>',
+            '<PROVIDER_ID>',
+            '<NAME>',
+            [],
+            '<CLIENT_ID>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method getSSOProvider()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            teamId: '5e5ea5c16897e',
+            type: 'oidc',
+            name: 'Okta',
+            roles: [],
+            enabled: true,
+            oidcClientId: '0oa8k2f9xQe1Vb3Zd5d7',
+            oidcClientSecretSet: true,
+            oidcWellKnownURL:
+                'https://example.okta.com/.well-known/openid-configuration',
+            oidcAuthorizationURL: '',
+            oidcTokenURL: '',
+            oidcUserInfoURL: '',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.getSSOProvider(
+            '<TEAM_ID>',
+            '<PROVIDER_ID>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method deleteSSOProvider()', async () => {
+        const data = { message: '' };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.deleteSSOProvider(
+            '<TEAM_ID>',
+            '<PROVIDER_ID>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateSSORequired()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            name: 'VIP',
+            total: 7,
+            prefs: {},
+            ssoRequired: true,
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await teams.updateSSORequired('<TEAM_ID>', true);
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;

@@ -874,6 +874,47 @@ describe('Messaging', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method createTelnyxProvider()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            name: 'Mailgun',
+            provider: 'mailgun',
+            enabled: true,
+            type: 'sms',
+            credentials: {},
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await messaging.createTelnyxProvider(
+            '<PROVIDER_ID>',
+            '<NAME>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateTelnyxProvider()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            name: 'Mailgun',
+            provider: 'mailgun',
+            enabled: true,
+            type: 'sms',
+            credentials: {},
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await messaging.updateTelnyxProvider('<PROVIDER_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method createTextmagicProvider()', async () => {
         const data = {
             $id: '5e5ea5c16897e',

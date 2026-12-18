@@ -8,5 +8,8 @@ const client = new sdk.Client()
 
 const videos = new sdk.Videos(client);
 
-const result = await videos.listCodecs();
+const result = await videos.listCodecs({
+    queries: [], // optional
+    total: false, // optional
+});
 ```

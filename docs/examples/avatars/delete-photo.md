@@ -8,5 +8,7 @@ const client = new sdk.Client()
 
 const avatars = new sdk.Avatars(client);
 
-const result = await avatars.deletePhoto();
+const result = await avatars.deletePhoto({
+    userId: '<USER_ID>', // optional
+});
 ```

@@ -10,5 +10,6 @@ const functions = new sdk.Functions(client);
 
 const result = await functions.listRuntimes({
     total: false, // optional
+    queries: [], // optional
 });
 ```

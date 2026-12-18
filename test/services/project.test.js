@@ -661,6 +661,21 @@ describe('Project', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method updateOAuth2Bird()', async () => {
+        const data = {
+            $id: 'github',
+            enabled: true,
+            clientId: 'oac_01m7sv000000000000008r9qt6',
+            clientSecret: 'D6XGgt0000000000000000000000000000000l7JvQ8',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await project.updateOAuth2Bird();
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method updateOAuth2Bitbucket()', async () => {
         const data = {
             $id: 'github',
@@ -700,6 +715,22 @@ describe('Project', () => {
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await project.updateOAuth2Box();
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateOAuth2Clerk()', async () => {
+        const data = {
+            $id: 'github',
+            enabled: true,
+            clientId: '0000000000000000',
+            clientSecret: '00000000000000000000000000000000',
+            endpoint: 'clerk.example.com',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await project.updateOAuth2Clerk();
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;
@@ -1325,6 +1356,21 @@ describe('Project', () => {
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await project.updateOAuth2Stripe();
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateOAuth2Supabase()', async () => {
+        const data = {
+            $id: 'github',
+            enabled: true,
+            clientId: '00000000-0000-0000-0000-000000000000',
+            clientSecret: '00000000000000000000000000000000',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await project.updateOAuth2Supabase();
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;
@@ -2894,7 +2940,9 @@ describe('Project', () => {
     test('test method getPolicy()', async () => {
         const data = {
             $id: 'password-dictionary',
-            enabled: true,
+            retention: true,
+            regions: [],
+            training: true,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await project.getPolicy('password-dictionary');

@@ -423,9 +423,9 @@ export class Webhooks {
      * @param {string} params.name - Webhook name. Max length: 128 chars.
      * @param {string} params.url - Webhook URL.
      * @param {string[]} params.events - Events list. Maximum of 100 events are allowed.
-     * @param {boolean} params.enabled - Enable or disable a webhook.
-     * @param {boolean} params.tls - Certificate verification, false for disabled or true for enabled.
-     * @param {string} params.authUsername - Webhook HTTP user. Max length: 255 chars.
+     * @param {boolean | null} params.enabled - Enable or disable a webhook. By default, the current setting is kept.
+     * @param {boolean | null} params.tls - Certificate verification, false for disabled or true for enabled. By default, the current setting is kept.
+     * @param {string | null} params.authUsername - Webhook HTTP user. Max length: 255 chars. By default, the current user is kept.
      * @param {string | null} params.authPassword - Webhook HTTP password. Max length: 2048 chars. Omit to keep the current password; it is cleared when the URL changes or TLS verification is disabled.
      * @param {string | null} params.description - Optional description for the webhook.
      * @throws {AppwriteException}
@@ -436,9 +436,9 @@ export class Webhooks {
         name: string;
         url: string;
         events: string[];
-        enabled?: boolean;
-        tls?: boolean;
-        authUsername?: string;
+        enabled?: boolean | null;
+        tls?: boolean | null;
+        authUsername?: string | null;
         authPassword?: string | null;
         description?: string | null;
     }): Promise<Models.Webhook>;
@@ -449,9 +449,9 @@ export class Webhooks {
      * @param {string} name - Webhook name. Max length: 128 chars.
      * @param {string} url - Webhook URL.
      * @param {string[]} events - Events list. Maximum of 100 events are allowed.
-     * @param {boolean} enabled - Enable or disable a webhook.
-     * @param {boolean} tls - Certificate verification, false for disabled or true for enabled.
-     * @param {string} authUsername - Webhook HTTP user. Max length: 255 chars.
+     * @param {boolean | null} enabled - Enable or disable a webhook. By default, the current setting is kept.
+     * @param {boolean | null} tls - Certificate verification, false for disabled or true for enabled. By default, the current setting is kept.
+     * @param {string | null} authUsername - Webhook HTTP user. Max length: 255 chars. By default, the current user is kept.
      * @param {string | null} authPassword - Webhook HTTP password. Max length: 2048 chars. Omit to keep the current password; it is cleared when the URL changes or TLS verification is disabled.
      * @param {string | null} description - Optional description for the webhook.
      * @throws {AppwriteException}
@@ -463,9 +463,9 @@ export class Webhooks {
         name: string,
         url: string,
         events: string[],
-        enabled?: boolean,
-        tls?: boolean,
-        authUsername?: string,
+        enabled?: boolean | null,
+        tls?: boolean | null,
+        authUsername?: string | null,
         authPassword?: string | null,
         description?: string | null,
     ): Promise<Models.Webhook>;
@@ -476,9 +476,9 @@ export class Webhooks {
                   name: string;
                   url: string;
                   events: string[];
-                  enabled?: boolean;
-                  tls?: boolean;
-                  authUsername?: string;
+                  enabled?: boolean | null;
+                  tls?: boolean | null;
+                  authUsername?: string | null;
                   authPassword?: string | null;
                   description?: string | null;
               }
@@ -487,9 +487,9 @@ export class Webhooks {
             string?,
             string?,
             string[]?,
-            boolean?,
-            boolean?,
-            string?,
+            (boolean | null)?,
+            (boolean | null)?,
+            (string | null)?,
             (string | null)?,
             (string | null)?,
         ]
@@ -499,9 +499,9 @@ export class Webhooks {
             name: string;
             url: string;
             events: string[];
-            enabled?: boolean;
-            tls?: boolean;
-            authUsername?: string;
+            enabled?: boolean | null;
+            tls?: boolean | null;
+            authUsername?: string | null;
             authPassword?: string | null;
             description?: string | null;
         };
@@ -516,9 +516,9 @@ export class Webhooks {
                 name: string;
                 url: string;
                 events: string[];
-                enabled?: boolean;
-                tls?: boolean;
-                authUsername?: string;
+                enabled?: boolean | null;
+                tls?: boolean | null;
+                authUsername?: string | null;
                 authPassword?: string | null;
                 description?: string | null;
             };
@@ -528,9 +528,9 @@ export class Webhooks {
                 name: rest[0] as string,
                 url: rest[1] as string,
                 events: rest[2] as string[],
-                enabled: rest[3] as boolean,
-                tls: rest[4] as boolean,
-                authUsername: rest[5] as string,
+                enabled: rest[3] as boolean | null,
+                tls: rest[4] as boolean | null,
+                authUsername: rest[5] as string | null,
                 authPassword: rest[6] as string | null,
                 description: rest[7] as string | null,
             };

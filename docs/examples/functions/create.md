@@ -36,5 +36,6 @@ const result = await functions.create({
     providerComments: false, // optional
     providerDeployments: false, // optional
     providerStatuses: false, // optional
+    framework: undefined, // optional
 });
 ```

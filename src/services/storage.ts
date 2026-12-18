@@ -144,7 +144,7 @@ export class Storage {
      * @param {string[] | null} params.permissions - An array of permission strings. By default, no user is granted with any permissions. [Learn more about permissions](https://appwrite.io/docs/permissions).
      * @param {boolean} params.fileSecurity - Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. [Learn more about permissions](https://appwrite.io/docs/permissions).
      * @param {boolean} params.enabled - Is bucket enabled? When set to 'disabled', users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled.
-     * @param {number} params.maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB.
+     * @param {number} params.maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB. Set to 0 to use the server or plan limit.
      * @param {string[]} params.allowedFileExtensions - Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long.
      * @param {Compression} params.compression - Compression algorithm chosen for compression. Can be one of none,  [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it's enabled
      * @param {boolean} params.encryption - Is encryption enabled? Files of any size are encrypted.
@@ -178,7 +178,7 @@ export class Storage {
      * @param {string[] | null} permissions - An array of permission strings. By default, no user is granted with any permissions. [Learn more about permissions](https://appwrite.io/docs/permissions).
      * @param {boolean} fileSecurity - Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. [Learn more about permissions](https://appwrite.io/docs/permissions).
      * @param {boolean} enabled - Is bucket enabled? When set to 'disabled', users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled.
-     * @param {number} maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB.
+     * @param {number} maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB. Set to 0 to use the server or plan limit.
      * @param {string[]} allowedFileExtensions - Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long.
      * @param {Compression} compression - Compression algorithm chosen for compression. Can be one of none,  [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it's enabled
      * @param {boolean} encryption - Is encryption enabled? Files of any size are encrypted.
@@ -480,14 +480,14 @@ export class Storage {
      * @param {string} params.bucketId - Bucket unique ID.
      * @param {string} params.name - Bucket name
      * @param {string[] | null} params.permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} params.fileSecurity - Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} params.enabled - Is bucket enabled? When set to 'disabled', users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled.
-     * @param {number | null} params.maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB.
-     * @param {string[]} params.allowedFileExtensions - Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long.
-     * @param {Compression | null} params.compression - Compression algorithm chosen for compression. Can be one of none, [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it's enabled
-     * @param {boolean | null} params.encryption - Is encryption enabled? Files of any size are encrypted.
-     * @param {boolean} params.antivirus - Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it's enabled
-     * @param {boolean} params.transformations - Are image transformations enabled?
+     * @param {boolean | null} params.fileSecurity - Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. By default, the current setting is kept. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean | null} params.enabled - Is bucket enabled? When set to 'disabled', users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled. By default, the current setting is kept.
+     * @param {number | null} params.maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB. Set to 0 to use the server or plan limit. By default, the current limit is kept.
+     * @param {string[] | null} params.allowedFileExtensions - Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long. By default, the current list is kept.
+     * @param {Compression | null} params.compression - Compression algorithm chosen for compression. Can be one of none, [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it's enabled. By default, the current setting is kept.
+     * @param {boolean | null} params.encryption - Is encryption enabled? Files of any size are encrypted. By default, the current setting is kept.
+     * @param {boolean | null} params.antivirus - Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it's enabled. By default, the current setting is kept.
+     * @param {boolean | null} params.transformations - Are image transformations enabled? By default, the current setting is kept.
      * @param {string | null} params.description - Optional description for the bucket.
      * @param {boolean | null} params.stripMetadata - Remove metadata such as location, device and capture time from uploaded images. The color profile and orientation are kept. For file size above 20MB metadata is not removed even if it's enabled. By default, the current setting is kept.
      * @throws {AppwriteException}
@@ -497,14 +497,14 @@ export class Storage {
         bucketId: string;
         name: string;
         permissions?: string[] | null;
-        fileSecurity?: boolean;
-        enabled?: boolean;
+        fileSecurity?: boolean | null;
+        enabled?: boolean | null;
         maximumFileSize?: number | null;
-        allowedFileExtensions?: string[];
+        allowedFileExtensions?: string[] | null;
         compression?: Compression | null;
         encryption?: boolean | null;
-        antivirus?: boolean;
-        transformations?: boolean;
+        antivirus?: boolean | null;
+        transformations?: boolean | null;
         description?: string | null;
         stripMetadata?: boolean | null;
     }): Promise<Models.Bucket>;
@@ -514,14 +514,14 @@ export class Storage {
      * @param {string} bucketId - Bucket unique ID.
      * @param {string} name - Bucket name
      * @param {string[] | null} permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} fileSecurity - Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean} enabled - Is bucket enabled? When set to 'disabled', users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled.
-     * @param {number | null} maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB.
-     * @param {string[]} allowedFileExtensions - Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long.
-     * @param {Compression | null} compression - Compression algorithm chosen for compression. Can be one of none, [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it's enabled
-     * @param {boolean | null} encryption - Is encryption enabled? Files of any size are encrypted.
-     * @param {boolean} antivirus - Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it's enabled
-     * @param {boolean} transformations - Are image transformations enabled?
+     * @param {boolean | null} fileSecurity - Enables configuring permissions for individual file. A user needs one of file or bucket level permissions to access a file. By default, the current setting is kept. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean | null} enabled - Is bucket enabled? When set to 'disabled', users cannot access the files in this bucket but Server SDKs with and API key can still access the bucket. No files are lost when this is toggled. By default, the current setting is kept.
+     * @param {number | null} maximumFileSize - Maximum file size allowed in bytes. Maximum allowed value is 5GB. Set to 0 to use the server or plan limit. By default, the current limit is kept.
+     * @param {string[] | null} allowedFileExtensions - Allowed file extensions. Maximum of 100 extensions are allowed, each 64 characters long. By default, the current list is kept.
+     * @param {Compression | null} compression - Compression algorithm chosen for compression. Can be one of none, [gzip](https://en.wikipedia.org/wiki/Gzip), or [zstd](https://en.wikipedia.org/wiki/Zstd), For file size above 20MB compression is skipped even if it's enabled. By default, the current setting is kept.
+     * @param {boolean | null} encryption - Is encryption enabled? Files of any size are encrypted. By default, the current setting is kept.
+     * @param {boolean | null} antivirus - Is virus scanning enabled? For file size above 20MB AntiVirus scanning is skipped even if it's enabled. By default, the current setting is kept.
+     * @param {boolean | null} transformations - Are image transformations enabled? By default, the current setting is kept.
      * @param {string | null} description - Optional description for the bucket.
      * @param {boolean | null} stripMetadata - Remove metadata such as location, device and capture time from uploaded images. The color profile and orientation are kept. For file size above 20MB metadata is not removed even if it's enabled. By default, the current setting is kept.
      * @throws {AppwriteException}
@@ -532,14 +532,14 @@ export class Storage {
         bucketId: string,
         name: string,
         permissions?: string[] | null,
-        fileSecurity?: boolean,
-        enabled?: boolean,
+        fileSecurity?: boolean | null,
+        enabled?: boolean | null,
         maximumFileSize?: number | null,
-        allowedFileExtensions?: string[],
+        allowedFileExtensions?: string[] | null,
         compression?: Compression | null,
         encryption?: boolean | null,
-        antivirus?: boolean,
-        transformations?: boolean,
+        antivirus?: boolean | null,
+        transformations?: boolean | null,
         description?: string | null,
         stripMetadata?: boolean | null,
     ): Promise<Models.Bucket>;
@@ -549,14 +549,14 @@ export class Storage {
                   bucketId: string;
                   name: string;
                   permissions?: string[] | null;
-                  fileSecurity?: boolean;
-                  enabled?: boolean;
+                  fileSecurity?: boolean | null;
+                  enabled?: boolean | null;
                   maximumFileSize?: number | null;
-                  allowedFileExtensions?: string[];
+                  allowedFileExtensions?: string[] | null;
                   compression?: Compression | null;
                   encryption?: boolean | null;
-                  antivirus?: boolean;
-                  transformations?: boolean;
+                  antivirus?: boolean | null;
+                  transformations?: boolean | null;
                   description?: string | null;
                   stripMetadata?: boolean | null;
               }
@@ -564,14 +564,14 @@ export class Storage {
         ...rest: [
             string?,
             (string[] | null)?,
-            boolean?,
-            boolean?,
+            (boolean | null)?,
+            (boolean | null)?,
             (number | null)?,
-            string[]?,
+            (string[] | null)?,
             (Compression | null)?,
             (boolean | null)?,
-            boolean?,
-            boolean?,
+            (boolean | null)?,
+            (boolean | null)?,
             (string | null)?,
             (boolean | null)?,
         ]
@@ -580,14 +580,14 @@ export class Storage {
             bucketId: string;
             name: string;
             permissions?: string[] | null;
-            fileSecurity?: boolean;
-            enabled?: boolean;
+            fileSecurity?: boolean | null;
+            enabled?: boolean | null;
             maximumFileSize?: number | null;
-            allowedFileExtensions?: string[];
+            allowedFileExtensions?: string[] | null;
             compression?: Compression | null;
             encryption?: boolean | null;
-            antivirus?: boolean;
-            transformations?: boolean;
+            antivirus?: boolean | null;
+            transformations?: boolean | null;
             description?: string | null;
             stripMetadata?: boolean | null;
         };
@@ -601,14 +601,14 @@ export class Storage {
                 bucketId: string;
                 name: string;
                 permissions?: string[] | null;
-                fileSecurity?: boolean;
-                enabled?: boolean;
+                fileSecurity?: boolean | null;
+                enabled?: boolean | null;
                 maximumFileSize?: number | null;
-                allowedFileExtensions?: string[];
+                allowedFileExtensions?: string[] | null;
                 compression?: Compression | null;
                 encryption?: boolean | null;
-                antivirus?: boolean;
-                transformations?: boolean;
+                antivirus?: boolean | null;
+                transformations?: boolean | null;
                 description?: string | null;
                 stripMetadata?: boolean | null;
             };
@@ -617,14 +617,14 @@ export class Storage {
                 bucketId: paramsOrFirst as string,
                 name: rest[0] as string,
                 permissions: rest[1] as string[] | null,
-                fileSecurity: rest[2] as boolean,
-                enabled: rest[3] as boolean,
+                fileSecurity: rest[2] as boolean | null,
+                enabled: rest[3] as boolean | null,
                 maximumFileSize: rest[4] as number | null,
-                allowedFileExtensions: rest[5] as string[],
+                allowedFileExtensions: rest[5] as string[] | null,
                 compression: rest[6] as Compression | null,
                 encryption: rest[7] as boolean | null,
-                antivirus: rest[8] as boolean,
-                transformations: rest[9] as boolean,
+                antivirus: rest[8] as boolean | null,
+                transformations: rest[9] as boolean | null,
                 description: rest[10] as string | null,
                 stripMetadata: rest[11] as boolean | null,
             };
@@ -1019,9 +1019,9 @@ export class Storage {
                 permissions?: string[];
                 folder?: string;
             };
-            onProgress = paramsOrFirst?.onProgress as (
-                progress: UploadProgress,
-            ) => void;
+            // A file passed first narrows to the file type here, so read onProgress off a plain record
+            onProgress = (paramsOrFirst as Record<string, unknown> | undefined)
+                ?.onProgress as (progress: UploadProgress) => void;
         } else {
             params = {
                 bucketId: paramsOrFirst as string,

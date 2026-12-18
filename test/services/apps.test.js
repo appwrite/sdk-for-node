@@ -51,6 +51,7 @@ describe('Apps', () => {
             userId: '5e5ea5c16897e',
             installationScopes: [],
             installationRedirectUrl: 'https://example.com/setup',
+            installs: 12,
             secrets: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
@@ -114,6 +115,7 @@ describe('Apps', () => {
             userId: '5e5ea5c16897e',
             installationScopes: [],
             installationRedirectUrl: 'https://example.com/setup',
+            installs: 12,
             secrets: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
@@ -151,6 +153,7 @@ describe('Apps', () => {
             userId: '5e5ea5c16897e',
             installationScopes: [],
             installationRedirectUrl: 'https://example.com/setup',
+            installs: 12,
             secrets: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
@@ -327,6 +330,7 @@ describe('Apps', () => {
             userId: '5e5ea5c16897e',
             installationScopes: [],
             installationRedirectUrl: 'https://example.com/setup',
+            installs: 12,
             secrets: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
@@ -425,6 +429,7 @@ describe('Apps', () => {
             userId: '5e5ea5c16897e',
             installationScopes: [],
             installationRedirectUrl: 'https://example.com/setup',
+            installs: 12,
             secrets: [],
         };
         mockedFetch.mockImplementation(() => Response.json(data));
@@ -439,6 +444,22 @@ describe('Apps', () => {
         const data = { message: '' };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await apps.deleteTokens('<APP_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method getUsage()', async () => {
+        const data = {
+            range: '30d',
+            installationsTotal: 0,
+            usersTotal: 0,
+            installations: [],
+            users: [],
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await apps.getUsage('<APP_ID>');
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;

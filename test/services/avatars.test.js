@@ -141,4 +141,45 @@ describe('Avatars', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method getTeamPhoto()', async () => {
+        const data = new ArrayBuffer(0);
+        mockedFetch.mockImplementation(() => new Response(data));
+        const response = await avatars.getTeamPhoto('<TEAM_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateTeamPhoto()', async () => {
+        const data = {
+            $id: '5e5ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            $updatedAt: '2020-10-15T06:38:00.000+00:00',
+            name: 'VIP',
+            total: 7,
+            prefs: {},
+            ssoRequired: true,
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await avatars.updateTeamPhoto(
+            '<TEAM_ID>',
+            InputFile.fromBuffer(new Uint8Array(0), 'image.png'),
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method deleteTeamPhoto()', async () => {
+        const data = { message: '' };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await avatars.deleteTeamPhoto('<TEAM_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
 });

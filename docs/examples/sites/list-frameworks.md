@@ -10,5 +10,6 @@ const sites = new sdk.Sites(client);
 
 const result = await sites.listFrameworks({
     total: false, // optional
+    queries: [], // optional
 });
 ```

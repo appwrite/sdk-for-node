@@ -159,7 +159,7 @@ export class Postgresql {
      *
      * @param {string} params.databaseId - Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Database display name. Max length: 128 chars.
-     * @param {string | null} params.version - Database engine version. Defaults to latest for selected engine.
+     * @param {string | null} params.version - Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
      * @param {string} params.specification - Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
      * @param {number} params.replicas - Number of high availability replicas (0-5). High availability is enabled when greater than 0.
      * @param {string | null} params.syncMode - Replication sync mode preference. Allowed values: async, sync, quorum.
@@ -195,7 +195,7 @@ export class Postgresql {
      *
      * @param {string} databaseId - Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Database display name. Max length: 128 chars.
-     * @param {string | null} version - Database engine version. Defaults to latest for selected engine.
+     * @param {string | null} version - Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
      * @param {string} specification - Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
      * @param {number} replicas - Number of high availability replicas (0-5). High availability is enabled when greater than 0.
      * @param {string | null} syncMode - Replication sync mode preference. Allowed values: async, sync, quorum.
@@ -3923,10 +3923,6 @@ export class Postgresql {
                         defaultPoolSize: 20,
                         port: 6432,
                         readWriteSplitting: false,
-                        poolerCpuRequest: '',
-                        poolerCpuLimit: '',
-                        poolerMemoryRequest: '',
-                        poolerMemoryLimit: '',
                     },
                 },
             },
@@ -3943,10 +3939,6 @@ export class Postgresql {
      * @param {number | null} params.maxConnections - Client-connection ceiling the pooler accepts. Supported on MySQL and MariaDB only; the PostgreSQL pooler has no client cap, so set networkMaxConnections on the database instead.
      * @param {number | null} params.defaultPoolSize - Default pool size per user.
      * @param {boolean | null} params.readWriteSplitting - Route SELECTs to HA replicas, writes and locked reads to the primary. Off by default, and only takes effect while HA is enabled. Replication is asynchronous, so a read issued immediately after a write may not observe it.
-     * @param {string | null} params.poolerCpuRequest - Pooler sidecar CPU request override (Kubernetes quantity, e.g. "250m" or "1"). Leave null for the proportional default (5% of DB CPU, floor 100m).
-     * @param {string | null} params.poolerCpuLimit - Pooler sidecar CPU limit override (Kubernetes quantity, e.g. "500m" or "1"). Leave null for the proportional default (10% of DB CPU, floor 200m). Changing this field rolls the database pod.
-     * @param {string | null} params.poolerMemoryRequest - Pooler sidecar memory request override (Kubernetes quantity, e.g. "128Mi" or "1Gi"). Leave null for the proportional default (7.5% of DB memory, floor 64Mi).
-     * @param {string | null} params.poolerMemoryLimit - Pooler sidecar memory limit override (Kubernetes quantity, e.g. "256Mi" or "1Gi"). Leave null for the proportional default (15% of DB memory, floor 128Mi). Changing this field rolls the database pod.
      * @throws {AppwriteException}
      * @returns {Promise<Models.DedicatedDatabasePooler>}
      */
@@ -3956,10 +3948,6 @@ export class Postgresql {
         maxConnections?: number | null;
         defaultPoolSize?: number | null;
         readWriteSplitting?: boolean | null;
-        poolerCpuRequest?: string | null;
-        poolerCpuLimit?: string | null;
-        poolerMemoryRequest?: string | null;
-        poolerMemoryLimit?: string | null;
     }): Promise<Models.DedicatedDatabasePooler>;
     /**
      * Update the connection pooler configuration for a dedicated database. Configure pool mode, max connections, and pool sizes.
@@ -3969,10 +3957,6 @@ export class Postgresql {
      * @param {number | null} maxConnections - Client-connection ceiling the pooler accepts. Supported on MySQL and MariaDB only; the PostgreSQL pooler has no client cap, so set networkMaxConnections on the database instead.
      * @param {number | null} defaultPoolSize - Default pool size per user.
      * @param {boolean | null} readWriteSplitting - Route SELECTs to HA replicas, writes and locked reads to the primary. Off by default, and only takes effect while HA is enabled. Replication is asynchronous, so a read issued immediately after a write may not observe it.
-     * @param {string | null} poolerCpuRequest - Pooler sidecar CPU request override (Kubernetes quantity, e.g. "250m" or "1"). Leave null for the proportional default (5% of DB CPU, floor 100m).
-     * @param {string | null} poolerCpuLimit - Pooler sidecar CPU limit override (Kubernetes quantity, e.g. "500m" or "1"). Leave null for the proportional default (10% of DB CPU, floor 200m). Changing this field rolls the database pod.
-     * @param {string | null} poolerMemoryRequest - Pooler sidecar memory request override (Kubernetes quantity, e.g. "128Mi" or "1Gi"). Leave null for the proportional default (7.5% of DB memory, floor 64Mi).
-     * @param {string | null} poolerMemoryLimit - Pooler sidecar memory limit override (Kubernetes quantity, e.g. "256Mi" or "1Gi"). Leave null for the proportional default (15% of DB memory, floor 128Mi). Changing this field rolls the database pod.
      * @throws {AppwriteException}
      * @returns {Promise<Models.DedicatedDatabasePooler>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -3983,10 +3967,6 @@ export class Postgresql {
         maxConnections?: number | null,
         defaultPoolSize?: number | null,
         readWriteSplitting?: boolean | null,
-        poolerCpuRequest?: string | null,
-        poolerCpuLimit?: string | null,
-        poolerMemoryRequest?: string | null,
-        poolerMemoryLimit?: string | null,
     ): Promise<Models.DedicatedDatabasePooler>;
     updatePooler(
         paramsOrFirst:
@@ -3996,10 +3976,6 @@ export class Postgresql {
                   maxConnections?: number | null;
                   defaultPoolSize?: number | null;
                   readWriteSplitting?: boolean | null;
-                  poolerCpuRequest?: string | null;
-                  poolerCpuLimit?: string | null;
-                  poolerMemoryRequest?: string | null;
-                  poolerMemoryLimit?: string | null;
               }
             | string,
         ...rest: [
@@ -4007,10 +3983,6 @@ export class Postgresql {
             (number | null)?,
             (number | null)?,
             (boolean | null)?,
-            (string | null)?,
-            (string | null)?,
-            (string | null)?,
-            (string | null)?,
         ]
     ): Promise<Models.DedicatedDatabasePooler> {
         let params: {
@@ -4019,10 +3991,6 @@ export class Postgresql {
             maxConnections?: number | null;
             defaultPoolSize?: number | null;
             readWriteSplitting?: boolean | null;
-            poolerCpuRequest?: string | null;
-            poolerCpuLimit?: string | null;
-            poolerMemoryRequest?: string | null;
-            poolerMemoryLimit?: string | null;
         };
 
         if (
@@ -4036,10 +4004,6 @@ export class Postgresql {
                 maxConnections?: number | null;
                 defaultPoolSize?: number | null;
                 readWriteSplitting?: boolean | null;
-                poolerCpuRequest?: string | null;
-                poolerCpuLimit?: string | null;
-                poolerMemoryRequest?: string | null;
-                poolerMemoryLimit?: string | null;
             };
         } else {
             params = {
@@ -4048,10 +4012,6 @@ export class Postgresql {
                 maxConnections: rest[1] as number | null,
                 defaultPoolSize: rest[2] as number | null,
                 readWriteSplitting: rest[3] as boolean | null,
-                poolerCpuRequest: rest[4] as string | null,
-                poolerCpuLimit: rest[5] as string | null,
-                poolerMemoryRequest: rest[6] as string | null,
-                poolerMemoryLimit: rest[7] as string | null,
             };
         }
 
@@ -4060,10 +4020,6 @@ export class Postgresql {
         const maxConnections = params.maxConnections;
         const defaultPoolSize = params.defaultPoolSize;
         const readWriteSplitting = params.readWriteSplitting;
-        const poolerCpuRequest = params.poolerCpuRequest;
-        const poolerCpuLimit = params.poolerCpuLimit;
-        const poolerMemoryRequest = params.poolerMemoryRequest;
-        const poolerMemoryLimit = params.poolerMemoryLimit;
         if (typeof databaseId === 'undefined' || databaseId === '') {
             throw new AppwriteException(
                 'Missing required parameter: "databaseId"',
@@ -4086,18 +4042,6 @@ export class Postgresql {
         if (typeof readWriteSplitting !== 'undefined') {
             apiPayload['readWriteSplitting'] = readWriteSplitting;
         }
-        if (typeof poolerCpuRequest !== 'undefined') {
-            apiPayload['poolerCpuRequest'] = poolerCpuRequest;
-        }
-        if (typeof poolerCpuLimit !== 'undefined') {
-            apiPayload['poolerCpuLimit'] = poolerCpuLimit;
-        }
-        if (typeof poolerMemoryRequest !== 'undefined') {
-            apiPayload['poolerMemoryRequest'] = poolerMemoryRequest;
-        }
-        if (typeof poolerMemoryLimit !== 'undefined') {
-            apiPayload['poolerMemoryLimit'] = poolerMemoryLimit;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -4118,10 +4062,6 @@ export class Postgresql {
                         defaultPoolSize: 20,
                         port: 6432,
                         readWriteSplitting: false,
-                        poolerCpuRequest: '',
-                        poolerCpuLimit: '',
-                        poolerMemoryRequest: '',
-                        poolerMemoryLimit: '',
                     },
                 },
             },

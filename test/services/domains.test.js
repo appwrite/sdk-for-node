@@ -313,6 +313,30 @@ describe('Domains', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method getPrivacy()', async () => {
+        const data = {
+            enabled: true,
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await domains.getPrivacy('<DOMAIN_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updatePrivacy()', async () => {
+        const data = {
+            enabled: true,
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await domains.updatePrivacy('<DOMAIN_ID>', true);
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method listRecords()', async () => {
         const data = {
             total: 5,
@@ -346,7 +370,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             'value',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -375,7 +398,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             'value',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -403,7 +425,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             'value',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -432,7 +453,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             'value',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -460,7 +480,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -489,7 +508,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -517,7 +535,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             'value',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -546,7 +563,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             'value',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -574,7 +590,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -603,7 +618,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -631,7 +645,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -660,7 +673,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -688,8 +700,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             '<VALUE>',
-            1,
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -718,8 +728,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -747,7 +755,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -776,7 +783,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -804,10 +810,6 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             'name',
             '<VALUE>',
-            1,
-            1,
-            1,
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -836,10 +838,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
-            1,
-            1,
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -863,11 +861,7 @@ describe('Domains', () => {
             comment: 'Mail server record',
         };
         mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await domains.createRecordTXT(
-            '<DOMAIN_ID>',
-            'name',
-            1,
-        );
+        const response = await domains.createRecordTXT('<DOMAIN_ID>', 'name');
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;
@@ -895,7 +889,6 @@ describe('Domains', () => {
             '<RECORD_ID>',
             'name',
             '<VALUE>',
-            1,
         );
 
         // Remove custom toString method on the objects to allow for clean data comparison.
@@ -933,6 +926,17 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             '<RECORD_ID>',
         );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method createRegistrantVerification()', async () => {
+        const data = { message: '' };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response =
+            await domains.createRegistrantVerification('<DOMAIN_ID>');
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;

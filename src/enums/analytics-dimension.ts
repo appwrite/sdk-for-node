@@ -25,4 +25,5 @@ export enum AnalyticsDimension {
     UserId = 'userId',
     EventName = 'eventName',
     Props = 'props',
+    Goal = 'goal',
 }

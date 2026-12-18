@@ -11,9 +11,7 @@ const vectorsDB = new sdk.VectorsDB(client);
 const result = await vectorsDB.deleteDocuments({
     databaseId: '<DATABASE_ID>',
     collectionId: '<COLLECTION_ID>',
-    queries: [
-        '{"method":"equal", "attribute":"$id", "values":["<DOCUMENT_ID>"]}',
-    ], // optional
+    queries: [sdk.Query.equal('$id', '<DOCUMENT_ID>')], // optional
     transactionId: '<TRANSACTION_ID>', // optional
 });
 ```

@@ -10,5 +10,6 @@ const locale = new sdk.Locale(client);
 
 const result = await locale.listCodes({
     total: false, // optional
+    queries: [], // optional
 });
 ```

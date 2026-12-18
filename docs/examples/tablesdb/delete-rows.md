@@ -11,7 +11,7 @@ const tablesDB = new sdk.TablesDB(client);
 const result = await tablesDB.deleteRows({
     databaseId: '<DATABASE_ID>',
     tableId: '<TABLE_ID>',
-    queries: ['{"method":"equal", "attribute":"$id", "values":["<ROW_ID>"]}'], // optional
+    queries: [sdk.Query.equal('$id', '<ROW_ID>')], // optional
     transactionId: '<TRANSACTION_ID>', // optional
 });
 ```

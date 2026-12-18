@@ -1505,6 +1505,125 @@ describe('Account', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method createQRToken()', async () => {
+        const data = {
+            $id: 'bb8ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            secret: '',
+            url: 'https://example.com/approve?tokenId=bb8ea5c16897e',
+            phrase: 'Golden Fox',
+            status: 'pending',
+            expire: '2020-10-15T06:38:00.000+00:00',
+            ip: '127.0.0.1',
+            osCode: 'Mac',
+            osName: 'Mac',
+            osVersion: 'Mac',
+            clientType: 'browser',
+            clientCode: 'CM',
+            clientName: 'Chrome Mobile iOS',
+            clientVersion: '84.0',
+            clientEngine: 'WebKit',
+            clientEngineVersion: '605.1.15',
+            deviceName: 'smartphone',
+            deviceBrand: 'Google',
+            deviceModel: 'Nexus 5',
+            countryCode: 'US',
+            countryName: 'United States',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await account.createQRToken('https://example.com');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method getQRToken()', async () => {
+        const data = {
+            $id: 'bb8ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            secret: '',
+            url: 'https://example.com/approve?tokenId=bb8ea5c16897e',
+            phrase: 'Golden Fox',
+            status: 'pending',
+            expire: '2020-10-15T06:38:00.000+00:00',
+            ip: '127.0.0.1',
+            osCode: 'Mac',
+            osName: 'Mac',
+            osVersion: 'Mac',
+            clientType: 'browser',
+            clientCode: 'CM',
+            clientName: 'Chrome Mobile iOS',
+            clientVersion: '84.0',
+            clientEngine: 'WebKit',
+            clientEngineVersion: '605.1.15',
+            deviceName: 'smartphone',
+            deviceBrand: 'Google',
+            deviceModel: 'Nexus 5',
+            countryCode: 'US',
+            countryName: 'United States',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await account.getQRToken('<TOKEN_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method getQRTokenStatus()', async () => {
+        const data = {
+            tokenId: 'bb8ea5c16897e',
+            status: 'approved',
+            userId: '5e5ea5c168bb8',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await account.getQRTokenStatus(
+            '<TOKEN_ID>',
+            '<SECRET>',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updateQRTokenStatus()', async () => {
+        const data = {
+            $id: 'bb8ea5c16897e',
+            $createdAt: '2020-10-15T06:38:00.000+00:00',
+            secret: '',
+            url: 'https://example.com/approve?tokenId=bb8ea5c16897e',
+            phrase: 'Golden Fox',
+            status: 'pending',
+            expire: '2020-10-15T06:38:00.000+00:00',
+            ip: '127.0.0.1',
+            osCode: 'Mac',
+            osName: 'Mac',
+            osVersion: 'Mac',
+            clientType: 'browser',
+            clientCode: 'CM',
+            clientName: 'Chrome Mobile iOS',
+            clientVersion: '84.0',
+            clientEngine: 'WebKit',
+            clientEngineVersion: '605.1.15',
+            deviceName: 'smartphone',
+            deviceBrand: 'Google',
+            deviceModel: 'Nexus 5',
+            countryCode: 'US',
+            countryName: 'United States',
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await account.updateQRTokenStatus(
+            '<TOKEN_ID>',
+            'approved',
+        );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method createEmailVerification()', async () => {
         const data = {
             $id: 'bb8ea5c16897e',

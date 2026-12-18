@@ -933,10 +933,6 @@ describe('Postgresql', () => {
             defaultPoolSize: 25,
             port: 6432,
             readWriteSplitting: true,
-            poolerCpuRequest: '100m',
-            poolerCpuLimit: '200m',
-            poolerMemoryRequest: '64Mi',
-            poolerMemoryLimit: '128Mi',
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await postgresql.getPooler('<DATABASE_ID>');
@@ -954,10 +950,6 @@ describe('Postgresql', () => {
             defaultPoolSize: 25,
             port: 6432,
             readWriteSplitting: true,
-            poolerCpuRequest: '100m',
-            poolerCpuLimit: '200m',
-            poolerMemoryRequest: '64Mi',
-            poolerMemoryLimit: '128Mi',
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await postgresql.updatePooler('<DATABASE_ID>');
