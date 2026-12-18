@@ -708,7 +708,6 @@ export class Messaging {
      * @param {boolean} params.critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority} params.priority - Set the notification priority. "normal" will consider device state and may not deliver notifications immediately. "high" will always attempt to immediately deliver the notification.
      * @param {string} params.channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Available only for Android Platform.
-     * @param {boolean} params.mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      */
@@ -733,7 +732,6 @@ export class Messaging {
         critical?: boolean;
         priority?: MessagePriority;
         channelId?: string;
-        mutableContent?: boolean;
     }): Promise<Models.Message>;
     /**
      * Create a new push notification.
@@ -758,7 +756,6 @@ export class Messaging {
      * @param {boolean} critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority} priority - Set the notification priority. "normal" will consider device state and may not deliver notifications immediately. "high" will always attempt to immediately deliver the notification.
      * @param {string} channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Available only for Android Platform.
-     * @param {boolean} mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -784,7 +781,6 @@ export class Messaging {
         critical?: boolean,
         priority?: MessagePriority,
         channelId?: string,
-        mutableContent?: boolean,
     ): Promise<Models.Message>;
     createPush(
         paramsOrFirst:
@@ -809,7 +805,6 @@ export class Messaging {
                   critical?: boolean;
                   priority?: MessagePriority;
                   channelId?: string;
-                  mutableContent?: boolean;
               }
             | string,
         ...rest: [
@@ -832,7 +827,6 @@ export class Messaging {
             boolean?,
             MessagePriority?,
             string?,
-            boolean?,
         ]
     ): Promise<Models.Message> {
         let params: {
@@ -856,7 +850,6 @@ export class Messaging {
             critical?: boolean;
             priority?: MessagePriority;
             channelId?: string;
-            mutableContent?: boolean;
         };
 
         if (
@@ -885,7 +878,6 @@ export class Messaging {
                 critical?: boolean;
                 priority?: MessagePriority;
                 channelId?: string;
-                mutableContent?: boolean;
             };
         } else {
             params = {
@@ -909,7 +901,6 @@ export class Messaging {
                 critical: rest[16] as boolean,
                 priority: rest[17] as MessagePriority,
                 channelId: rest[18] as string,
-                mutableContent: rest[19] as boolean,
             };
         }
 
@@ -933,7 +924,6 @@ export class Messaging {
         const critical = params.critical;
         const priority = params.priority;
         const channelId = params.channelId;
-        const mutableContent = params.mutableContent;
         if (typeof messageId === 'undefined') {
             throw new AppwriteException(
                 'Missing required parameter: "messageId"',
@@ -1001,9 +991,6 @@ export class Messaging {
         if (typeof channelId !== 'undefined') {
             apiPayload['channelId'] = channelId;
         }
-        if (typeof mutableContent !== 'undefined') {
-            apiPayload['mutableContent'] = mutableContent;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -1060,7 +1047,6 @@ export class Messaging {
      * @param {boolean | null} params.critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority | null} params.priority - Set the notification priority. "normal" will consider device battery state and may send notifications later. "high" will always attempt to immediately deliver the notification.
      * @param {string | null} params.channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Pass an empty string to clear it. Available only for Android platforms.
-     * @param {boolean | null} params.mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      */
@@ -1085,7 +1071,6 @@ export class Messaging {
         critical?: boolean | null;
         priority?: MessagePriority | null;
         channelId?: string | null;
-        mutableContent?: boolean | null;
     }): Promise<Models.Message>;
     /**
      * Update a push notification by its unique ID. This endpoint only works on messages that are in draft status. Messages that are already processing, sent, or failed cannot be updated.
@@ -1111,7 +1096,6 @@ export class Messaging {
      * @param {boolean | null} critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority | null} priority - Set the notification priority. "normal" will consider device battery state and may send notifications later. "high" will always attempt to immediately deliver the notification.
      * @param {string | null} channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Pass an empty string to clear it. Available only for Android platforms.
-     * @param {boolean | null} mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -1137,7 +1121,6 @@ export class Messaging {
         critical?: boolean | null,
         priority?: MessagePriority | null,
         channelId?: string | null,
-        mutableContent?: boolean | null,
     ): Promise<Models.Message>;
     updatePush(
         paramsOrFirst:
@@ -1162,7 +1145,6 @@ export class Messaging {
                   critical?: boolean | null;
                   priority?: MessagePriority | null;
                   channelId?: string | null;
-                  mutableContent?: boolean | null;
               }
             | string,
         ...rest: [
@@ -1185,7 +1167,6 @@ export class Messaging {
             (boolean | null)?,
             (MessagePriority | null)?,
             (string | null)?,
-            (boolean | null)?,
         ]
     ): Promise<Models.Message> {
         let params: {
@@ -1209,7 +1190,6 @@ export class Messaging {
             critical?: boolean | null;
             priority?: MessagePriority | null;
             channelId?: string | null;
-            mutableContent?: boolean | null;
         };
 
         if (
@@ -1238,7 +1218,6 @@ export class Messaging {
                 critical?: boolean | null;
                 priority?: MessagePriority | null;
                 channelId?: string | null;
-                mutableContent?: boolean | null;
             };
         } else {
             params = {
@@ -1262,7 +1241,6 @@ export class Messaging {
                 critical: rest[16] as boolean | null,
                 priority: rest[17] as MessagePriority | null,
                 channelId: rest[18] as string | null,
-                mutableContent: rest[19] as boolean | null,
             };
         }
 
@@ -1286,7 +1264,6 @@ export class Messaging {
         const critical = params.critical;
         const priority = params.priority;
         const channelId = params.channelId;
-        const mutableContent = params.mutableContent;
         if (typeof messageId === 'undefined' || messageId === '') {
             throw new AppwriteException(
                 'Missing required parameter: "messageId"',
@@ -1353,9 +1330,6 @@ export class Messaging {
         }
         if (typeof channelId !== 'undefined') {
             apiPayload['channelId'] = channelId;
-        }
-        if (typeof mutableContent !== 'undefined') {
-            apiPayload['mutableContent'] = mutableContent;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -7753,281 +7727,6 @@ export class Messaging {
         }
         if (typeof customerId !== 'undefined') {
             apiPayload['customerId'] = customerId;
-        }
-        if (typeof apiKey !== 'undefined') {
-            apiPayload['apiKey'] = apiKey;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            'content-type': 'application/json',
-            accept: 'application/json',
-        };
-
-        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
-        const defaults = {
-            root: 'provider',
-            models: {
-                provider: {
-                    defaults: {
-                        $id: '',
-                        $createdAt: '',
-                        $updatedAt: '',
-                        name: '',
-                        provider: '',
-                        enabled: true,
-                        type: '',
-                        credentials: {},
-                    },
-                },
-            },
-        };
-
-        return request.then((response) => applyDefaults(response, defaults));
-    }
-
-    /**
-     * Create a new Telnyx provider.
-     *
-     * @param {string} params.providerId - Provider ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
-     * @param {string} params.name - Provider name.
-     * @param {string} params.from - Sender Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212.
-     * @param {string} params.apiKey - Telnyx API key.
-     * @param {boolean | null} params.enabled - Set as enabled.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.Provider>}
-     */
-    createTelnyxProvider(params: {
-        providerId: string;
-        name: string;
-        from?: string;
-        apiKey?: string;
-        enabled?: boolean | null;
-    }): Promise<Models.Provider>;
-    /**
-     * Create a new Telnyx provider.
-     *
-     * @param {string} providerId - Provider ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
-     * @param {string} name - Provider name.
-     * @param {string} from - Sender Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212.
-     * @param {string} apiKey - Telnyx API key.
-     * @param {boolean | null} enabled - Set as enabled.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.Provider>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    createTelnyxProvider(
-        providerId: string,
-        name: string,
-        from?: string,
-        apiKey?: string,
-        enabled?: boolean | null,
-    ): Promise<Models.Provider>;
-    createTelnyxProvider(
-        paramsOrFirst:
-            | {
-                  providerId: string;
-                  name: string;
-                  from?: string;
-                  apiKey?: string;
-                  enabled?: boolean | null;
-              }
-            | string,
-        ...rest: [string?, string?, string?, (boolean | null)?]
-    ): Promise<Models.Provider> {
-        let params: {
-            providerId: string;
-            name: string;
-            from?: string;
-            apiKey?: string;
-            enabled?: boolean | null;
-        };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as {
-                providerId: string;
-                name: string;
-                from?: string;
-                apiKey?: string;
-                enabled?: boolean | null;
-            };
-        } else {
-            params = {
-                providerId: paramsOrFirst as string,
-                name: rest[0] as string,
-                from: rest[1] as string,
-                apiKey: rest[2] as string,
-                enabled: rest[3] as boolean | null,
-            };
-        }
-
-        const providerId = params.providerId;
-        const name = params.name;
-        const from = params.from;
-        const apiKey = params.apiKey;
-        const enabled = params.enabled;
-        if (typeof providerId === 'undefined') {
-            throw new AppwriteException(
-                'Missing required parameter: "providerId"',
-            );
-        }
-        if (typeof name === 'undefined') {
-            throw new AppwriteException('Missing required parameter: "name"');
-        }
-        const apiPath = '/messaging/providers/telnyx';
-        const apiPayload: Payload = {};
-        if (typeof providerId !== 'undefined') {
-            apiPayload['providerId'] = providerId;
-        }
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof from !== 'undefined') {
-            apiPayload['from'] = from;
-        }
-        if (typeof apiKey !== 'undefined') {
-            apiPayload['apiKey'] = apiKey;
-        }
-        if (typeof enabled !== 'undefined') {
-            apiPayload['enabled'] = enabled;
-        }
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            'content-type': 'application/json',
-            accept: 'application/json',
-        };
-
-        const request = this.client.call('post', uri, apiHeaders, apiPayload);
-        const defaults = {
-            root: 'provider',
-            models: {
-                provider: {
-                    defaults: {
-                        $id: '',
-                        $createdAt: '',
-                        $updatedAt: '',
-                        name: '',
-                        provider: '',
-                        enabled: true,
-                        type: '',
-                        credentials: {},
-                    },
-                },
-            },
-        };
-
-        return request.then((response) => applyDefaults(response, defaults));
-    }
-
-    /**
-     * Update the Telnyx provider.
-     *
-     * @param {string} params.providerId - Provider ID.
-     * @param {string} params.name - Provider name.
-     * @param {boolean | null} params.enabled - Set as enabled.
-     * @param {string} params.apiKey - Telnyx API key.
-     * @param {string} params.from - Sender Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.Provider>}
-     */
-    updateTelnyxProvider(params: {
-        providerId: string;
-        name?: string;
-        enabled?: boolean | null;
-        apiKey?: string;
-        from?: string;
-    }): Promise<Models.Provider>;
-    /**
-     * Update the Telnyx provider.
-     *
-     * @param {string} providerId - Provider ID.
-     * @param {string} name - Provider name.
-     * @param {boolean | null} enabled - Set as enabled.
-     * @param {string} apiKey - Telnyx API key.
-     * @param {string} from - Sender Phone number. Format this number with a leading '+' and a country code, e.g., +16175551212.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.Provider>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    updateTelnyxProvider(
-        providerId: string,
-        name?: string,
-        enabled?: boolean | null,
-        apiKey?: string,
-        from?: string,
-    ): Promise<Models.Provider>;
-    updateTelnyxProvider(
-        paramsOrFirst:
-            | {
-                  providerId: string;
-                  name?: string;
-                  enabled?: boolean | null;
-                  apiKey?: string;
-                  from?: string;
-              }
-            | string,
-        ...rest: [string?, (boolean | null)?, string?, string?]
-    ): Promise<Models.Provider> {
-        let params: {
-            providerId: string;
-            name?: string;
-            enabled?: boolean | null;
-            apiKey?: string;
-            from?: string;
-        };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as {
-                providerId: string;
-                name?: string;
-                enabled?: boolean | null;
-                apiKey?: string;
-                from?: string;
-            };
-        } else {
-            params = {
-                providerId: paramsOrFirst as string,
-                name: rest[0] as string,
-                enabled: rest[1] as boolean | null,
-                apiKey: rest[2] as string,
-                from: rest[3] as string,
-            };
-        }
-
-        const providerId = params.providerId;
-        const name = params.name;
-        const enabled = params.enabled;
-        const apiKey = params.apiKey;
-        const from = params.from;
-        if (typeof providerId === 'undefined' || providerId === '') {
-            throw new AppwriteException(
-                'Missing required parameter: "providerId"',
-            );
-        }
-        const apiPath = '/messaging/providers/telnyx/{providerId}'.replace(
-            '{providerId}',
-            encodePath(providerId),
-        );
-        const apiPayload: Payload = {};
-        if (typeof name !== 'undefined') {
-            apiPayload['name'] = name;
-        }
-        if (typeof enabled !== 'undefined') {
-            apiPayload['enabled'] = enabled;
         }
         if (typeof apiKey !== 'undefined') {
             apiPayload['apiKey'] = apiKey;

@@ -14,5 +14,9 @@ const result = await postgresql.updatePooler({
     maxConnections: 10, // optional
     defaultPoolSize: 1, // optional
     readWriteSplitting: false, // optional
+    poolerCpuRequest: '<POOLER_CPU_REQUEST>', // optional
+    poolerCpuLimit: '<POOLER_CPU_LIMIT>', // optional
+    poolerMemoryRequest: '<POOLER_MEMORY_REQUEST>', // optional
+    poolerMemoryLimit: '<POOLER_MEMORY_LIMIT>', // optional
 });
 ```

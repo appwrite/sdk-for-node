@@ -11,6 +11,5 @@ const avatars = new sdk.Avatars(client);
 
 const result = await avatars.updatePhoto({
     file: InputFile.fromPath('/path/to/file', 'filename'),
-    userId: '<USER_ID>', // optional
 });
 ```

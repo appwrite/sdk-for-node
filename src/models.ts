@@ -40,13 +40,9 @@ import { VideoOutput } from './enums/video-output';
 import { VideoCodecId } from './enums/video-codec-id';
 import { VideoRenditionStatus } from './enums/video-rendition-status';
 import { VideoCaptionStatus } from './enums/video-caption-status';
-import { AnalyticsGoalType } from './enums/analytics-goal-type';
 import { AnalyticsPropertyType } from './enums/analytics-property-type';
 import { BillingPlanGroup } from './enums/billing-plan-group';
-import { SsoDomainStatus } from './enums/sso-domain-status';
-import { SsoProviderType } from './enums/sso-provider-type';
 import { DomainTransferStatusEnum } from './enums/domain-transfer-status-enum';
-import { AIRegion } from './enums/ai-region';
 import { WafRuleAction } from './enums/waf-rule-action';
 
 /**
@@ -398,20 +394,6 @@ export namespace Models {
     };
 
     /**
-     * Function Frameworks List
-     */
-    export type FunctionFrameworkList = {
-        /**
-         * Total number of frameworks that matched your query.
-         */
-        total: number;
-        /**
-         * List of frameworks.
-         */
-        frameworks: FunctionFramework[];
-    };
-
-    /**
      * Runtimes List
      */
     export type RuntimeList = {
@@ -669,7 +651,6 @@ export namespace Models {
             | Models.PolicyDenyRealtimeGuests
             | Models.PolicyPasskey
             | Models.PolicyAccountDevices
-            | Models.PolicyAiData
         )[];
     };
 
@@ -3741,14 +3722,6 @@ export namespace Models {
          * ID of the original actor performing the impersonation. Present only when the current request is impersonating another user. Internal audit logs attribute the action to this user, while the impersonated target is recorded only in internal audit payload data.
          */
         impersonatorUserId?: string | null;
-        /**
-         * Default Payment method
-         */
-        paymentMethod?: string | null;
-        /**
-         * Payment methods
-         */
-        paymentMethods?: PaymentMethod[] | null;
     };
 
     /**
@@ -3885,58 +3858,6 @@ export namespace Models {
          * Most recent date in ISO 8601 format when the session successfully passed MFA challenge.
          */
         mfaUpdatedAt: string;
-        /**
-         * City
-         */
-        city?: string | null;
-        /**
-         * Name of timezone
-         */
-        timeZone?: string | null;
-        /**
-         * Postal code
-         */
-        postalCode?: string | null;
-        /**
-         * Latitude
-         */
-        latitude?: number | null;
-        /**
-         * Longitude
-         */
-        longitude?: number | null;
-        /**
-         * Continent code in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/List_of_country_codes) two-character format
-         */
-        continentCode?: string | null;
-        /**
-         * Weather code associated with the session location
-         */
-        weatherCode?: string | null;
-        /**
-         * Autonomous System Number (ASN) of the session IP
-         */
-        autonomousSystemNumber?: string | null;
-        /**
-         * Organization that owns the ASN
-         */
-        autonomousSystemOrganization?: string | null;
-        /**
-         * Connection type of the session IP (e.g. cable, cellular, corporate)
-         */
-        connectionType?: string | null;
-        /**
-         * User type classification of the session IP (e.g. residential, business, hosting)
-         */
-        connectionUsageType?: string | null;
-        /**
-         * Registered organization of the session IP
-         */
-        connectionOrganization?: string | null;
-        /**
-         * Internet service provider of the session IP
-         */
-        isp?: string | null;
     };
 
     /**
@@ -4262,7 +4183,7 @@ export namespace Models {
          */
         enabled: boolean;
         /**
-         * Maximum file size supported in bytes. A value of 0 uses the server or plan limit.
+         * Maximum file size supported.
          */
         maximumFileSize: number;
         /**
@@ -4359,10 +4280,6 @@ export namespace Models {
          * Team preferences as a key-value object
          */
         prefs: Preferences;
-        /**
-         * Whether members on the team's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
-         */
-        ssoRequired: boolean;
     };
 
     /**
@@ -4702,10 +4619,6 @@ export namespace Models {
          */
         commands: string;
         /**
-         * Web framework the function runs, such as `express`. Empty for a function written for the Appwrite runtime.
-         */
-        framework: string;
-        /**
          * Version of Open Runtimes used for the function.
          */
         version: string;
@@ -4854,32 +4767,6 @@ export namespace Models {
     };
 
     /**
-     * Function Framework
-     */
-    export type FunctionFramework = {
-        /**
-         * Framework key.
-         */
-        key: string;
-        /**
-         * Framework name.
-         */
-        name: string;
-        /**
-         * Runtimes the framework can run on.
-         */
-        runtimes: string[];
-        /**
-         * Default entrypoint: the file that starts the app.
-         */
-        entrypoint: string;
-        /**
-         * Default build command.
-         */
-        installCommand: string;
-    };
-
-    /**
      * Deployment
      */
     export type Deployment = {
@@ -4951,10 +4838,6 @@ export namespace Models {
          * The current build time in seconds.
          */
         buildDuration: number;
-        /**
-         * Date the build was submitted in ISO 8601 format. Build time counts from here. Null while the deployment waits to be built.
-         */
-        buildStartedAt?: string | null;
         /**
          * The name of the vcs provider repository
          */
@@ -6596,54 +6479,6 @@ export namespace Models {
     };
 
     /**
-     * OAuth2Clerk
-     */
-    export type OAuth2Clerk = {
-        /**
-         * OAuth2 provider ID.
-         */
-        $id: string;
-        /**
-         * OAuth2 provider is active and can be used to create sessions.
-         */
-        enabled: boolean;
-        /**
-         * Clerk OAuth2 client ID.
-         */
-        clientId: string;
-        /**
-         * Clerk OAuth2 client secret.
-         */
-        clientSecret: string;
-        /**
-         * Clerk Frontend API domain.
-         */
-        endpoint: string;
-    };
-
-    /**
-     * OAuth2Supabase
-     */
-    export type OAuth2Supabase = {
-        /**
-         * OAuth2 provider ID.
-         */
-        $id: string;
-        /**
-         * OAuth2 provider is active and can be used to create sessions.
-         */
-        enabled: boolean;
-        /**
-         * Supabase OAuth2 client ID.
-         */
-        clientId: string;
-        /**
-         * Supabase OAuth2 client secret.
-         */
-        clientSecret: string;
-    };
-
-    /**
      * OAuth2Railway
      */
     export type OAuth2Railway = {
@@ -7348,28 +7183,6 @@ export namespace Models {
     };
 
     /**
-     * OAuth2Bird
-     */
-    export type OAuth2Bird = {
-        /**
-         * OAuth2 provider ID.
-         */
-        $id: string;
-        /**
-         * OAuth2 provider is active and can be used to create sessions.
-         */
-        enabled: boolean;
-        /**
-         * Bird OAuth2 client ID.
-         */
-        clientId: string;
-        /**
-         * Bird OAuth2 client secret.
-         */
-        clientSecret: string;
-    };
-
-    /**
      * OAuth2TikTok
      */
     export type OAuth2TikTok = {
@@ -7499,8 +7312,6 @@ export namespace Models {
             | Models.OAuth2Strava
             | Models.OAuth2VK
             | Models.OAuth2Netlify
-            | Models.OAuth2Clerk
-            | Models.OAuth2Supabase
             | Models.OAuth2Railway
             | Models.OAuth2Reddit
             | Models.OAuth2Vercel
@@ -7510,7 +7321,6 @@ export namespace Models {
             | Models.OAuth2Roblox
             | Models.OAuth2WorkOS
             | Models.OAuth2Resend
-            | Models.OAuth2Bird
             | Models.OAuth2Cloudflare
             | Models.OAuth2TikTok
             | Models.OAuth2Kakao
@@ -8124,7 +7934,7 @@ export namespace Models {
          */
         name: string;
         /**
-         * Language two-character ISO 639-1 code, or three-character ISO 639-2 code for languages without one, such as `sgn` for sign languages.
+         * Language two-character ISO 639-1 codes.
          */
         code: string;
         /**
@@ -8183,20 +7993,6 @@ export namespace Models {
          * Country name.
          */
         countryName: string;
-    };
-
-    /**
-     * Metric
-     */
-    export type Metric = {
-        /**
-         * The value of this metric at the timestamp.
-         */
-        value: number;
-        /**
-         * The date at which this metric was aggregated in ISO 8601 format.
-         */
-        date: string;
     };
 
     /**
@@ -8276,7 +8072,7 @@ export namespace Models {
          */
         deploymentId: string;
         /**
-         * Type of deployment resource: function, site, dedicatedDatabase, or sandbox.
+         * Type of deployment resource: function, site, or dedicatedDatabase.
          */
         deploymentResourceType?: ProxyRuleDeploymentResourceType | null;
         /**
@@ -8308,85 +8104,9 @@ export namespace Models {
          */
         certificateStatus: string;
         /**
-         * DNS records the domain was last verified against, with what DNS returned for each. The CAA record, when listed, is required. CNAME, A and AAAA records are alternatives: the domain is verified when any one of them is. A TXT ownership record is listed once another project tried to add the domain: while it is required, the domain verifies only when the TXT record also resolves to this project. Empty until the domain is first checked.
-         */
-        records?: ProxyRuleRecord[] | null;
-        /**
          * Ingress protocol for the rule.
          */
         protocol: ProxyRuleProtocol;
-    };
-
-    /**
-     * RuleRecord
-     */
-    export type ProxyRuleRecord = {
-        /**
-         * Record check ID.
-         */
-        $id: string;
-        /**
-         * Record check creation date in ISO 8601 format. The date the record type was first checked for the rule.
-         */
-        $createdAt: string;
-        /**
-         * Record check update date in ISO 8601 format. The date DNS was last checked for this record.
-         */
-        $updatedAt: string;
-        /**
-         * DNS record type. Possible values are "CNAME", "A", "AAAA", "CAA", or "TXT". A TXT record is the domain's ownership proof: it lives at `_appwrite.<name>` and holds the ID of the project the domain belongs to.
-         */
-        type: string;
-        /**
-         * Hostname the record was looked up for. A CAA record that blocks the certificate names the parent it was found on. A TXT record names the domain, and is looked up at `_appwrite.<name>`.
-         */
-        name: string;
-        /**
-         * Value the record is expected to have.
-         */
-        expected: string;
-        /**
-         * Values DNS returned for the record type when last checked, at most 10. Empty when none were found.
-         */
-        current: string[];
-        /**
-         * What each region saw, when the record was checked from several. A record some regions see and others do not yet is still propagating. Empty when it was checked from one region only.
-         */
-        regions?: ProxyRuleRecordRegion[] | null;
-        /**
-         * Check status. Possible values are "verified" when the expected value was found, "missing" when no record of the type exists yet, "mismatch" when records exist but none has the expected value, "misplaced" when no record exists but one was found at the domain followed by its zone, as DNS providers do when the full domain is entered as the host, or "failed" when the lookup itself failed.
-         */
-        status: string;
-        /**
-         * Why the check did not pass. Empty when verified.
-         */
-        message: string;
-        /**
-         * Whether the record must be verified on its own. Records that are not required are alternatives: the domain passes when any one of them is verified.
-         */
-        required: boolean;
-    };
-
-    /**
-     * RuleRecordRegion
-     */
-    export type ProxyRuleRecordRegion = {
-        /**
-         * Region ID.
-         */
-        id: string;
-        /**
-         * Region name.
-         */
-        name: string;
-        /**
-         * What the region saw. Possible values are "verified" when it found the expected value, "missing" when it found no record of the type, "mismatch" when it found records without the expected value, or "failed" when its lookup failed.
-         */
-        status: string;
-        /**
-         * Values the region found for the record type, at most 10. Empty when it found none.
-         */
-        current: string[];
     };
 
     /**
@@ -8503,118 +8223,6 @@ export namespace Models {
          * Security phrase of a token. Empty if security phrase was not requested when creating a token. It includes randomly generated phrase which is also sent in the external resource such as email.
          */
         phrase: string;
-    };
-
-    /**
-     * QR Token
-     */
-    export type QrToken = {
-        /**
-         * QR token ID.
-         */
-        $id: string;
-        /**
-         * QR token creation date in ISO 8601 format.
-         */
-        $createdAt: string;
-        /**
-         * QR token secret. Only included when the token is created. Keep it on the device that is signing in: it reads the token status and, once the token is approved, it is exchanged for a session with the create session endpoint.
-         */
-        secret: string;
-        /**
-         * URL to show as a QR code. It is the URL the token was created with, with the token ID added as the `tokenId` query parameter.
-         */
-        url: string;
-        /**
-         * Security phrase of the token. Empty if a security phrase was not requested when creating the token. Show it on both devices so the user can confirm they match before approving.
-         */
-        phrase: string;
-        /**
-         * QR token status. Possible values are: `pending`, `approved`, `rejected`, or `expired`.
-         */
-        status: string;
-        /**
-         * QR token expiration date in ISO 8601 format.
-         */
-        expire: string;
-        /**
-         * IP in use when the token was created: the IP of the device that is signing in.
-         */
-        ip: string;
-        /**
-         * Operating system code name. View list of [available options](https://github.com/appwrite/appwrite/blob/master/docs/lists/os.json).
-         */
-        osCode: string;
-        /**
-         * Operating system name.
-         */
-        osName: string;
-        /**
-         * Operating system version.
-         */
-        osVersion: string;
-        /**
-         * Client type.
-         */
-        clientType: string;
-        /**
-         * Client code name. View list of [available options](https://github.com/appwrite/appwrite/blob/master/docs/lists/clients.json).
-         */
-        clientCode: string;
-        /**
-         * Client name.
-         */
-        clientName: string;
-        /**
-         * Client version.
-         */
-        clientVersion: string;
-        /**
-         * Client engine name.
-         */
-        clientEngine: string;
-        /**
-         * Client engine version.
-         */
-        clientEngineVersion: string;
-        /**
-         * Device name.
-         */
-        deviceName: string;
-        /**
-         * Device brand name.
-         */
-        deviceBrand: string;
-        /**
-         * Device model name.
-         */
-        deviceModel: string;
-        /**
-         * Country two-character ISO 3166-1 alpha code.
-         */
-        countryCode: string;
-        /**
-         * Country name.
-         */
-        countryName: string;
-    };
-
-    /**
-     * QR Token Approval
-     */
-    export type QrTokenApproval = {
-        /**
-         * QR token ID.
-         */
-        tokenId: string;
-        /**
-         * QR token status. Possible values are: `pending`, `approved`, `rejected`, or `expired`.
-         */
-        status: string;
-        /**
-         * ID of the user who approved the token. Empty unless the token is approved.
-         */
-        userId: string;
     };
 
     /**
@@ -9744,10 +9352,6 @@ export namespace Models {
          */
         value: number;
         /**
-         * Number of base units in one billed unit, such as bytes in a GB. Set only for resources measured in a smaller unit than they are billed in.
-         */
-        multiplier?: number | null;
-        /**
          * Description on invoice
          */
         invoiceDesc: string;
@@ -9788,48 +9392,6 @@ export namespace Models {
     };
 
     /**
-     * AnalyticsGoal
-     */
-    export type AnalyticsGoal = {
-        /**
-         * Goal ID.
-         */
-        $id: string;
-        /**
-         * Goal creation date in ISO 8601 format.
-         */
-        $createdAt: string;
-        /**
-         * Goal update date in ISO 8601 format.
-         */
-        $updatedAt: string;
-        /**
-         * ID of the analytics property the goal belongs to.
-         */
-        propertyId: string;
-        /**
-         * Goal name.
-         */
-        name: string;
-        /**
-         * Goal type: `event` or `page`.
-         */
-        type: AnalyticsGoalType;
-        /**
-         * Custom event name an `event` goal completes on. Empty for a `page` goal.
-         */
-        eventName: string;
-        /**
-         * Path a `page` goal completes on. Empty for an `event` goal.
-         */
-        pagePath: string;
-        /**
-         * Custom prop filters the completing event must also match.
-         */
-        queries: string[];
-    };
-
-    /**
      * AnalyticsMetric
      */
     export type AnalyticsMetric = {
@@ -9862,14 +9424,6 @@ export namespace Models {
          */
         users?: number | null;
         /**
-         * Time of the earliest event with this row's value in the requested range, in ISO 8601. Set on breakdown rows read from events; null otherwise, including the entry and exit page breakdowns. With `dimensions[]=props` and `propKey=appVersion`, this is when each app version was first seen.
-         */
-        firstSeen?: string | null;
-        /**
-         * Time of the latest event with this row's value in the requested range, in ISO 8601. Null wherever `firstSeen` is.
-         */
-        lastSeen?: string | null;
-        /**
          * Total sessions with activity in the requested range. Only the flat aggregate computes it; null on breakdown and time-series rows.
          */
         visits?: number | null;
@@ -9893,22 +9447,6 @@ export namespace Models {
          * Average engaged time per session in seconds, counting only foreground time. Sessions that reported no engagement are excluded. Only the flat aggregate computes it; null on breakdown and time-series rows.
          */
         engagementTime?: number | null;
-        /**
-         * Goal ID on a `goal` breakdown row, whose `value` is the goal name; null otherwise.
-         */
-        goalId?: string | null;
-        /**
-         * Unique visitors who completed the goal passed as `goalId`. Null when no goal was passed.
-         */
-        conversions?: number | null;
-        /**
-         * Times the goal passed as `goalId` was completed. Null when no goal was passed.
-         */
-        conversionEvents?: number | null;
-        /**
-         * Converting visitors as a percentage of the row's visitors. Null when no goal was passed.
-         */
-        conversionRate?: number | null;
     };
 
     /**
@@ -9923,14 +9461,6 @@ export namespace Models {
          * Metric rows: one per time bucket, one per dimension value, or a single row for the flat aggregate.
          */
         metrics: AnalyticsMetric[];
-        /**
-         * Start of the window read, in ISO 8601. Later than requested when the range reached past the plan's data retention.
-         */
-        startAt: string;
-        /**
-         * End of the window read, in ISO 8601.
-         */
-        endAt: string;
     };
 
     /**
@@ -10152,44 +9682,6 @@ export namespace Models {
     };
 
     /**
-     * Address
-     */
-    export type BillingAddress = {
-        /**
-         * Region ID
-         */
-        $id: string;
-        /**
-         * User ID
-         */
-        userId: string;
-        /**
-         * Street address
-         */
-        streetAddress: string;
-        /**
-         * Address line 2
-         */
-        addressLine2?: string | null;
-        /**
-         * Address country
-         */
-        country: string;
-        /**
-         * city
-         */
-        city: string;
-        /**
-         * state
-         */
-        state?: string | null;
-        /**
-         * postal code
-         */
-        postalCode?: string | null;
-    };
-
-    /**
      * Limits
      */
     export type BillingLimits = {
@@ -10217,10 +9709,6 @@ export namespace Models {
          * Image transformations limit
          */
         imageTransformations?: number | null;
-        /**
-         * Code review credits limit
-         */
-        reviewCredits?: number | null;
         /**
          * Auth phone limit
          */
@@ -10275,10 +9763,6 @@ export namespace Models {
          * Screenshots generated
          */
         screenshotsGenerated: number;
-        /**
-         * Code review credits included per month
-         */
-        reviewCredits: number;
         /**
          * Members
          */
@@ -10392,10 +9876,6 @@ export namespace Models {
          */
         domains: number;
         /**
-         * Analytics properties per project. 0 means unlimited.
-         */
-        analyticsProperties: number;
-        /**
          * Activity log days
          */
         activityLogs?: number | null;
@@ -10419,42 +9899,6 @@ export namespace Models {
          * Alert threshold percentage
          */
         alertLimit: number;
-        /**
-         * Maximum usage monitors per project. 0 means unlimited.
-         */
-        monitors: number;
-        /**
-         * Maximum synthetic checks (HTTP, DNS, TCP and SMTP monitors) per organization. 0 means unlimited; checks past the included ones are billed through the probes addon.
-         */
-        probes: number;
-        /**
-         * Does the plan allow synthetic checks (HTTP, DNS, TCP and SMTP monitors) or only usage and budget monitors.
-         */
-        monitorsAllowProbes: boolean;
-        /**
-         * Seconds between usage monitor evaluations.
-         */
-        alertInterval: number;
-        /**
-         * Shortest seconds between two checks of a synthetic check. 0 means the plan sets no minimum.
-         */
-        probeInterval: number;
-        /**
-         * Maximum escalations per organization. 0 means unlimited.
-         */
-        escalations: number;
-        /**
-         * Maximum steps per escalation. 0 means unlimited.
-         */
-        escalationSteps: number;
-        /**
-         * Most times an escalation's steps run again. Null when the plan does not cap repeats.
-         */
-        escalationRepeat?: number | null;
-        /**
-         * Days resolved alerts are kept. 0 means they are kept indefinitely.
-         */
-        alertRetention: number;
         /**
          * Additional resources. Null when the plan does not support usage billing.
          */
@@ -10519,10 +9963,6 @@ export namespace Models {
          * Does plan support dedicated databases.
          */
         supportsDedicatedDatabases: boolean;
-        /**
-         * Does plan support the AI service.
-         */
-        supportsAI: boolean;
         /**
          * Does plan support blocking disposable email addresses.
          */
@@ -10613,14 +10053,6 @@ export namespace Models {
          * Addon projects
          */
         projects?: BillingPlanAddonDetails | null;
-        /**
-         * Addon synthetic checks
-         */
-        probes?: BillingPlanAddonDetails | null;
-        /**
-         * Addon on-call responders
-         */
-        responders?: BillingPlanAddonDetails | null;
     };
 
     /**
@@ -10773,22 +10205,6 @@ export namespace Models {
          * Whether the plan supports Premium Geo DB addon (organization-level)
          */
         premiumGeoDBOrg: boolean;
-        /**
-         * Whether the plan supports the Single sign-on addon (project-level)
-         */
-        sso: boolean;
-        /**
-         * Whether the plan supports the Single sign-on addon (organization-level)
-         */
-        ssoOrg: boolean;
-        /**
-         * Whether the plan supports the backup and recovery addon
-         */
-        backup_recovery: boolean;
-        /**
-         * Whether the plan supports the LDAP addon (project-level)
-         */
-        ldap: boolean;
     };
 
     /**
@@ -11392,134 +10808,6 @@ export namespace Models {
     };
 
     /**
-     * SSODomain
-     */
-    export type SsoDomain = {
-        /**
-         * Domain ID.
-         */
-        $id: string;
-        /**
-         * Domain creation time in ISO 8601 format.
-         */
-        $createdAt: string;
-        /**
-         * Domain update time in ISO 8601 format.
-         */
-        $updatedAt: string;
-        /**
-         * ID of the team that claimed the domain.
-         */
-        teamId: string;
-        /**
-         * Domain, for example `example.com`.
-         */
-        domain: string;
-        /**
-         * Whether the TXT record proved the team owns the domain: `unverified` or `verified`.
-         */
-        status: SsoDomainStatus;
-        /**
-         * Name of the TXT record that proves ownership of the domain.
-         */
-        recordName: string;
-        /**
-         * Value of the TXT record that proves ownership of the domain.
-         */
-        recordValue: string;
-    };
-
-    /**
-     * SSO domains list
-     */
-    export type SsoDomainList = {
-        /**
-         * Total number of domains that matched your query.
-         */
-        total: number;
-        /**
-         * List of domains.
-         */
-        domains: SsoDomain[];
-    };
-
-    /**
-     * SSOProvider
-     */
-    export type SsoProvider = {
-        /**
-         * Identity provider ID.
-         */
-        $id: string;
-        /**
-         * Identity provider creation time in ISO 8601 format.
-         */
-        $createdAt: string;
-        /**
-         * Identity provider update time in ISO 8601 format.
-         */
-        $updatedAt: string;
-        /**
-         * ID of the team the identity provider signs people in to.
-         */
-        teamId: string;
-        /**
-         * Protocol the identity provider speaks.
-         */
-        type: SsoProviderType;
-        /**
-         * Name people see when they choose how to sign in.
-         */
-        name: string;
-        /**
-         * Roles people get when they join the team through this identity provider.
-         */
-        roles: string[];
-        /**
-         * Whether people can sign in through the identity provider.
-         */
-        enabled: boolean;
-        /**
-         * Client ID of the OpenID Connect application registered at the identity provider.
-         */
-        oidcClientId: string;
-        /**
-         * Whether an OpenID Connect client secret is stored. The secret itself is never returned.
-         */
-        oidcClientSecretSet: boolean;
-        /**
-         * OpenID Connect discovery URL.
-         */
-        oidcWellKnownURL: string;
-        /**
-         * OpenID Connect authorization endpoint, overriding the one from the discovery URL.
-         */
-        oidcAuthorizationURL: string;
-        /**
-         * OpenID Connect token endpoint, overriding the one from the discovery URL.
-         */
-        oidcTokenURL: string;
-        /**
-         * OpenID Connect user info endpoint, overriding the one from the discovery URL.
-         */
-        oidcUserInfoURL: string;
-    };
-
-    /**
-     * SSO providers list
-     */
-    export type SsoProviderList = {
-        /**
-         * Total number of providers that matched your query.
-         */
-        total: number;
-        /**
-         * List of providers.
-         */
-        providers: SsoProvider[];
-    };
-
-    /**
      * Domain
      */
     export type Domain = {
@@ -11567,14 +10855,6 @@ export namespace Models {
          * Transfer status for domains being transferred in. Null when the domain is not being transferred.
          */
         transferStatus?: DomainTransferStatusEnum | null;
-        /**
-         * Registrant email address that still has to be confirmed. Null when no verification is pending.
-         */
-        registrantVerificationEmail?: string | null;
-        /**
-         * Date by which the registrant must confirm their email address, in ISO 8601 format. The domain can be suspended once it passes. Null when no verification is pending.
-         */
-        registrantVerificationDeadline?: string | null;
         /**
          * Team ID.
          */
@@ -11625,16 +10905,6 @@ export namespace Models {
          * Why the domain was not priced for the requested registration type, for example a transfer of an unregistered domain. Empty otherwise.
          */
         reason?: string | null;
-    };
-
-    /**
-     * domainPrivacy
-     */
-    export type DomainPrivacy = {
-        /**
-         * Whether the registrant's contact details are hidden in WHOIS.
-         */
-        enabled: boolean;
     };
 
     /**
@@ -11870,10 +11140,6 @@ export namespace Models {
          */
         budgetCritical: number[];
         /**
-         * Whether code reviews keep running past the included review credits and bill the extra. When false, reviews stop at the allowance and no extra credits are billed.
-         */
-        reviewCreditsOverage: boolean;
-        /**
          * Organization's billing plan ID.
          */
         billingPlan: string;
@@ -11978,10 +11244,6 @@ export namespace Models {
          */
         markedForDeletion: boolean;
         /**
-         * Whether members on the organization's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
-         */
-        ssoRequired: boolean;
-        /**
          * Product with which the organization is associated (appwrite or imagine)
          */
         platform: string;
@@ -11989,96 +11251,6 @@ export namespace Models {
          * Selected projects
          */
         projects: string[];
-    };
-
-    /**
-     * paymentMethod
-     */
-    export type PaymentMethod = {
-        /**
-         * Payment Method ID.
-         */
-        $id: string;
-        /**
-         * Payment method creation time in ISO 8601 format.
-         */
-        $createdAt: string;
-        /**
-         * Payment method update date in ISO 8601 format.
-         */
-        $updatedAt: string;
-        /**
-         * Payment method permissions. [Learn more about permissions](/docs/permissions).
-         */
-        $permissions: string[];
-        /**
-         * Payment method ID from the payment provider
-         */
-        providerMethodId: string;
-        /**
-         * Client secret hash for payment setup
-         */
-        clientSecret: string;
-        /**
-         * User ID from the payment provider.
-         */
-        providerUserId: string;
-        /**
-         * ID of the Team.
-         */
-        userId: string;
-        /**
-         * Expiry month of the payment method.
-         */
-        expiryMonth?: number | null;
-        /**
-         * Expiry year of the payment method.
-         */
-        expiryYear?: number | null;
-        /**
-         * Last 4 digit of the payment method
-         */
-        last4?: string | null;
-        /**
-         * Payment method brand
-         */
-        brand?: string | null;
-        /**
-         * Name of the owner
-         */
-        name?: string | null;
-        /**
-         * Mandate ID of the payment method
-         */
-        mandateId?: string | null;
-        /**
-         * Country of the payment method
-         */
-        country?: string | null;
-        /**
-         * State of the payment method
-         */
-        state?: string | null;
-        /**
-         * Billing address of the payment method: the one Appwrite stores for it, or else the one at the payment provider. Only returned when getting a single payment method; null when it has none, and always null when listing.
-         */
-        billingAddress?: BillingAddress | null;
-        /**
-         * Last payment error associated with the payment method.
-         */
-        lastError?: string | null;
-        /**
-         * True when it's the default payment method.
-         */
-        default: boolean;
-        /**
-         * True when payment method has expired.
-         */
-        expired: boolean;
-        /**
-         * True when payment method has failed to process multiple times.
-         */
-        failed: boolean;
     };
 
     /**
@@ -12150,28 +11322,6 @@ export namespace Models {
     };
 
     /**
-     * Policy AI Data
-     */
-    export type PolicyAiData = {
-        /**
-         * Policy ID.
-         */
-        $id: string;
-        /**
-         * Whether models that may keep the data may be used.
-         */
-        retention: boolean;
-        /**
-         * Regions models must run in. Empty when any region is allowed.
-         */
-        regions: AIRegion[];
-        /**
-         * Whether models that may train on the data may be used.
-         */
-        training: boolean;
-    };
-
-    /**
      * PoolerConfig
      */
     export type DedicatedDatabasePooler = {
@@ -12199,6 +11349,22 @@ export namespace Models {
          * Whether SELECTs are routed to HA replicas while writes and locked reads stay on the primary. Active only when HA is enabled.
          */
         readWriteSplitting: boolean;
+        /**
+         * Effective CPU request applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (5% of DB CPU, floor 100m) unless overridden.
+         */
+        poolerCpuRequest: string;
+        /**
+         * Effective CPU limit applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (10% of DB CPU, floor 200m) unless overridden.
+         */
+        poolerCpuLimit: string;
+        /**
+         * Effective memory request applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (7.5% of DB memory, floor 64Mi) unless overridden.
+         */
+        poolerMemoryRequest: string;
+        /**
+         * Effective memory limit applied to the pooler sidecar container (Kubernetes quantity). Returns the proportional default (15% of DB memory, floor 128Mi) unless overridden.
+         */
+        poolerMemoryLimit: string;
     };
 
     /**
@@ -12303,190 +11469,6 @@ export namespace Models {
          * List of environments.
          */
         environments: Environment[];
-    };
-
-    /**
-     * Sandbox
-     */
-    export type Sandbox = {
-        /**
-         * Sandbox ID.
-         */
-        $id: string;
-        /**
-         * Sandbox creation date in ISO 8601 format.
-         */
-        $createdAt: string;
-        /**
-         * Sandbox update date in ISO 8601 format.
-         */
-        $updatedAt: string;
-        /**
-         * Image the sandbox runs.
-         */
-        image: string;
-        /**
-         * CPU and memory size of the sandbox.
-         */
-        specification: string;
-        /**
-         * Sandbox status. Possible values: creating, ready, failed, stopping, stopped, starting, deleting. A stopped sandbox keeps its files and starts again on the next call that uses it.
-         */
-        status: string;
-        /**
-         * URL the sandbox serves its own exec, files and processes API on, for direct access without going through Appwrite. Anyone holding it can run commands in the sandbox, so treat it as a secret. Empty in lists, and until the sandbox is ready.
-         */
-        url: string;
-        /**
-         * Maximum duration of one request to the sandbox URL, in seconds. 0 means no limit.
-         */
-        timeout: number;
-        /**
-         * Seconds without traffic after which the sandbox is stopped.
-         */
-        idleTimeout: number;
-        /**
-         * When the sandbox was last stopped, in ISO 8601 format. Empty while it runs.
-         */
-        stoppedAt?: string | null;
-        /**
-         * Size in bytes of the files the sandbox saved when it last stopped.
-         */
-        storage: number;
-    };
-
-    /**
-     * Sandbox execution
-     */
-    export type SandboxExecution = {
-        /**
-         * Exit code of the command. 124 when the timeout killed it.
-         */
-        exitCode: number;
-        /**
-         * Standard output of the command, up to 1 MiB.
-         */
-        stdout: string;
-        /**
-         * Standard error of the command, up to 1 MiB.
-         */
-        stderr: string;
-        /**
-         * Whether stdout or stderr went past 1 MiB and was cut. Write large output to a file, or run the command as a process and read its output.
-         */
-        truncated: boolean;
-        /**
-         * How long the command ran, in seconds.
-         */
-        duration: number;
-    };
-
-    /**
-     * Sandbox file
-     */
-    export type SandboxFile = {
-        /**
-         * File or directory name.
-         */
-        name: string;
-        /**
-         * Entry type. Possible values: file, directory.
-         */
-        type: string;
-        /**
-         * File size in bytes.
-         */
-        size: number;
-    };
-
-    /**
-     * Sandbox process
-     */
-    export type SandboxProcess = {
-        /**
-         * Process ID, unique within its sandbox.
-         */
-        $id: string;
-        /**
-         * Command the process runs. Empty for a terminal running an interactive shell.
-         */
-        command: string;
-        /**
-         * Whether the process runs on a terminal.
-         */
-        pty: boolean;
-        /**
-         * Whether the process is still running.
-         */
-        running: boolean;
-        /**
-         * Exit code once the process has exited, 128 plus the signal number when a signal killed it. Null while it runs.
-         */
-        exitCode?: number | null;
-        /**
-         * Terminal width in columns. 0 without a terminal.
-         */
-        cols: number;
-        /**
-         * Terminal height in rows. 0 without a terminal.
-         */
-        rows: number;
-        /**
-         * Process start date in ISO 8601 format.
-         */
-        startedAt: string;
-        /**
-         * Process exit date in ISO 8601 format. Null while it runs.
-         */
-        endedAt?: string | null;
-    };
-
-    /**
-     * Sandbox process output
-     */
-    export type SandboxProcessOutput = {
-        /**
-         * Output written since `offset`, stdout and stderr in the order written. For a terminal, the raw screen output including escape sequences.
-         */
-        data: string;
-        /**
-         * Byte offset `data` starts at. Later than the offset asked for when that output is no longer kept: a sandbox keeps the last 1 MiB of each process's output.
-         */
-        offset: number;
-        /**
-         * Byte offset to read from next.
-         */
-        nextOffset: number;
-        /**
-         * Whether the process is still running. Once false and `data` is empty, all output has been read.
-         */
-        running: boolean;
-        /**
-         * Exit code once the process has exited. Null while it runs.
-         */
-        exitCode?: number | null;
-    };
-
-    /**
-     * Sandbox port
-     */
-    export type SandboxPort = {
-        /**
-         * TCP port in the sandbox.
-         */
-        port: number;
-        /**
-         * Whether something in the sandbox listens on the port, such as a dev server. Reported when ports are listed; false when a port is exposed.
-         */
-        listening: boolean;
-        /**
-         * Whether the port is reachable from the internet at its URL.
-         */
-        exposed: boolean;
-        /**
-         * Public URL of an exposed port. Anyone with it can open the port, and only this port: it never grants access to commands in the sandbox. Empty when the port is not exposed.
-         */
-        url: string;
     };
 
     /**
@@ -12688,32 +11670,6 @@ export namespace Models {
     };
 
     /**
-     * UsageApp
-     */
-    export type UsageApp = {
-        /**
-         * Time range of the usage stats.
-         */
-        range: string;
-        /**
-         * Current number of teams that have the application installed.
-         */
-        installationsTotal: number;
-        /**
-         * Current number of users who have authorized the application.
-         */
-        usersTotal: number;
-        /**
-         * Number of installations at the end of each period.
-         */
-        installations: Metric[];
-        /**
-         * Number of authorized users at the end of each period.
-         */
-        users: Metric[];
-    };
-
-    /**
      * usageBillingPlan
      */
     export type UsageBillingPlan = {
@@ -12761,58 +11717,6 @@ export namespace Models {
          * Credits additional resources
          */
         credits?: AdditionalResource | null;
-        /**
-         * Analytics event additional resources
-         */
-        analyticsEvents?: AdditionalResource | null;
-        /**
-         * Review credit additional resources
-         */
-        reviewCredits?: AdditionalResource | null;
-        /**
-         * Generated screenshot additional resources
-         */
-        screenshotsGenerated?: AdditionalResource | null;
-        /**
-         * Database write additional resources
-         */
-        databasesWrites?: AdditionalResource | null;
-        /**
-         * Database read additional resources
-         */
-        databasesReads?: AdditionalResource | null;
-        /**
-         * Nomic text embedding token additional resources
-         */
-        embeddingsNomicTokens?: AdditionalResource | null;
-        /**
-         * MiniLM text embedding token additional resources
-         */
-        embeddingsMinilmTokens?: AdditionalResource | null;
-        /**
-         * Dedicated database storage additional resources
-         */
-        dedicatedDbStorage?: AdditionalResource | null;
-        /**
-         * Dedicated database bandwidth additional resources
-         */
-        dedicatedDbBandwidth?: AdditionalResource | null;
-        /**
-         * Dedicated database replica additional resources
-         */
-        dedicatedDbReplica?: AdditionalResource | null;
-        /**
-         * Dedicated database cross-region replica additional resources
-         */
-        dedicatedDbCrossRegionReplica?: AdditionalResource | null;
-        /**
-         * Dedicated database point-in-time recovery additional resources
-         */
-        dedicatedDbPitr?: AdditionalResource | null;
-        /**
-         * Dedicated database extension additional resources
-         */
-        dedicatedDbExtensions?: AdditionalResource | null;
     };
 
     /**
@@ -12919,10 +11823,6 @@ export namespace Models {
          * URL users are redirected to after creating or updating an installation of this application. Empty for no redirect.
          */
         installationRedirectUrl: string;
-        /**
-         * Number of teams that have installed this application plus users that have authorized it.
-         */
-        installs: number;
         /**
          * List of application secrets.
          */
@@ -13974,20 +12874,6 @@ export namespace Models {
     };
 
     /**
-     * Analytics goals list
-     */
-    export type AnalyticsGoalList = {
-        /**
-         * Total number of goals that matched your query.
-         */
-        total: number;
-        /**
-         * List of goals.
-         */
-        goals: AnalyticsGoal[];
-    };
-
-    /**
      * Backup archive list
      */
     export type BackupArchiveList = {
@@ -14027,62 +12913,6 @@ export namespace Models {
          * List of restorations.
          */
         restorations: BackupRestoration[];
-    };
-
-    /**
-     * Sandboxes list
-     */
-    export type SandboxList = {
-        /**
-         * Total number of sandboxes that matched your query.
-         */
-        total: number;
-        /**
-         * List of sandboxes.
-         */
-        sandboxes: Sandbox[];
-    };
-
-    /**
-     * Sandbox files list
-     */
-    export type SandboxFileList = {
-        /**
-         * Total number of files that matched your query.
-         */
-        total: number;
-        /**
-         * List of files.
-         */
-        files: SandboxFile[];
-    };
-
-    /**
-     * Sandbox processes list
-     */
-    export type SandboxProcessList = {
-        /**
-         * Total number of processes that matched your query.
-         */
-        total: number;
-        /**
-         * List of processes.
-         */
-        processes: SandboxProcess[];
-    };
-
-    /**
-     * Sandbox ports list
-     */
-    export type SandboxPortList = {
-        /**
-         * Total number of ports that matched your query.
-         */
-        total: number;
-        /**
-         * List of ports.
-         */
-        ports: SandboxPort[];
     };
 
     /**

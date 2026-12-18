@@ -36,7 +36,6 @@ const result = await functions.update({
     providerComments: false, // optional
     providerDeployments: false, // optional
     providerStatuses: false, // optional
-    framework: undefined, // optional
     emailEnabled: false, // optional
 });
 ```

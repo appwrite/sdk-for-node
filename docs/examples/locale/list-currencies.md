@@ -10,6 +10,5 @@ const locale = new sdk.Locale(client);
 
 const result = await locale.listCurrencies({
     total: false, // optional
-    queries: [], // optional
 });
 ```

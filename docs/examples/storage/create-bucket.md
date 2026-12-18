@@ -14,7 +14,7 @@ const result = await storage.createBucket({
     permissions: [sdk.Permission.read(sdk.Role.any())], // optional
     fileSecurity: false, // optional
     enabled: false, // optional
-    maximumFileSize: 0, // optional
+    maximumFileSize: 1, // optional
     allowedFileExtensions: [], // optional
     compression: sdk.Compression.None, // optional
     encryption: false, // optional

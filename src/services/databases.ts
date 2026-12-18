@@ -936,7 +936,7 @@ export class Databases {
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.name - Database name. Max length: 128 chars.
-     * @param {boolean | null} params.enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled. By default, the current setting is kept.
+     * @param {boolean} params.enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled.
      * @param {string | null} params.description - Optional description for the database.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Database>}
@@ -945,7 +945,7 @@ export class Databases {
     update(params: {
         databaseId: string;
         name?: string;
-        enabled?: boolean | null;
+        enabled?: boolean;
         description?: string | null;
     }): Promise<Models.Database>;
     /**
@@ -953,7 +953,7 @@ export class Databases {
      *
      * @param {string} databaseId - Database ID.
      * @param {string} name - Database name. Max length: 128 chars.
-     * @param {boolean | null} enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled. By default, the current setting is kept.
+     * @param {boolean} enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled.
      * @param {string | null} description - Optional description for the database.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Database>}
@@ -962,7 +962,7 @@ export class Databases {
     update(
         databaseId: string,
         name?: string,
-        enabled?: boolean | null,
+        enabled?: boolean,
         description?: string | null,
     ): Promise<Models.Database>;
     update(
@@ -970,16 +970,16 @@ export class Databases {
             | {
                   databaseId: string;
                   name?: string;
-                  enabled?: boolean | null;
+                  enabled?: boolean;
                   description?: string | null;
               }
             | string,
-        ...rest: [string?, (boolean | null)?, (string | null)?]
+        ...rest: [string?, boolean?, (string | null)?]
     ): Promise<Models.Database> {
         let params: {
             databaseId: string;
             name?: string;
-            enabled?: boolean | null;
+            enabled?: boolean;
             description?: string | null;
         };
 
@@ -991,14 +991,14 @@ export class Databases {
             params = (paramsOrFirst || {}) as {
                 databaseId: string;
                 name?: string;
-                enabled?: boolean | null;
+                enabled?: boolean;
                 description?: string | null;
             };
         } else {
             params = {
                 databaseId: paramsOrFirst as string,
                 name: rest[0] as string,
-                enabled: rest[1] as boolean | null,
+                enabled: rest[1] as boolean,
                 description: rest[2] as string | null,
             };
         }
@@ -1650,8 +1650,8 @@ export class Databases {
      * @param {string} params.collectionId - Collection ID.
      * @param {string} params.name - Collection name. Max length: 128 chars.
      * @param {string[] | null} params.permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} params.documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} params.enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
+     * @param {boolean} params.documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean} params.enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
      * @param {boolean} params.purge - When true, purge all cached list responses for this collection as part of the update. Use this to force readers to see fresh data immediately instead of waiting for the cache TTL to expire.
      * @param {string | null} params.description - Optional description for the collection.
      * @throws {AppwriteException}
@@ -1663,8 +1663,8 @@ export class Databases {
         collectionId: string;
         name?: string;
         permissions?: string[] | null;
-        documentSecurity?: boolean | null;
-        enabled?: boolean | null;
+        documentSecurity?: boolean;
+        enabled?: boolean;
         purge?: boolean;
         description?: string | null;
     }): Promise<Models.Collection>;
@@ -1675,8 +1675,8 @@ export class Databases {
      * @param {string} collectionId - Collection ID.
      * @param {string} name - Collection name. Max length: 128 chars.
      * @param {string[] | null} permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
+     * @param {boolean} documentSecurity - Enables configuring permissions for individual documents. A user needs one of document or collection level permissions to access a document. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean} enabled - Is collection enabled? When set to 'disabled', users cannot access the collection but Server SDKs with and API key can still read and write to the collection. No data is lost when this is toggled.
      * @param {boolean} purge - When true, purge all cached list responses for this collection as part of the update. Use this to force readers to see fresh data immediately instead of waiting for the cache TTL to expire.
      * @param {string | null} description - Optional description for the collection.
      * @throws {AppwriteException}
@@ -1688,8 +1688,8 @@ export class Databases {
         collectionId: string,
         name?: string,
         permissions?: string[] | null,
-        documentSecurity?: boolean | null,
-        enabled?: boolean | null,
+        documentSecurity?: boolean,
+        enabled?: boolean,
         purge?: boolean,
         description?: string | null,
     ): Promise<Models.Collection>;
@@ -1700,8 +1700,8 @@ export class Databases {
                   collectionId: string;
                   name?: string;
                   permissions?: string[] | null;
-                  documentSecurity?: boolean | null;
-                  enabled?: boolean | null;
+                  documentSecurity?: boolean;
+                  enabled?: boolean;
                   purge?: boolean;
                   description?: string | null;
               }
@@ -1710,8 +1710,8 @@ export class Databases {
             string?,
             string?,
             (string[] | null)?,
-            (boolean | null)?,
-            (boolean | null)?,
+            boolean?,
+            boolean?,
             boolean?,
             (string | null)?,
         ]
@@ -1721,8 +1721,8 @@ export class Databases {
             collectionId: string;
             name?: string;
             permissions?: string[] | null;
-            documentSecurity?: boolean | null;
-            enabled?: boolean | null;
+            documentSecurity?: boolean;
+            enabled?: boolean;
             purge?: boolean;
             description?: string | null;
         };
@@ -1737,8 +1737,8 @@ export class Databases {
                 collectionId: string;
                 name?: string;
                 permissions?: string[] | null;
-                documentSecurity?: boolean | null;
-                enabled?: boolean | null;
+                documentSecurity?: boolean;
+                enabled?: boolean;
                 purge?: boolean;
                 description?: string | null;
             };
@@ -1748,8 +1748,8 @@ export class Databases {
                 collectionId: rest[0] as string,
                 name: rest[1] as string,
                 permissions: rest[2] as string[] | null,
-                documentSecurity: rest[3] as boolean | null,
-                enabled: rest[4] as boolean | null,
+                documentSecurity: rest[3] as boolean,
+                enabled: rest[4] as boolean,
                 purge: rest[5] as boolean,
                 description: rest[6] as string | null,
             };
@@ -9959,7 +9959,7 @@ export class Databases {
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.collectionId - Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/databases#databasesCreateCollection).
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed.
+     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long.
      * @param {string | null} params.transactionId - Transaction ID to read uncommitted changes within the transaction.
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
      * @param {number} params.ttl - TTL (seconds) for caching list responses. Responses are stored in an in-memory key-value cache, keyed per project, collection, schema version (attributes and indexes), caller authorization roles, and the exact query — so users with different permissions never share cached entries. Schema changes invalidate cached entries automatically; document writes do not, so choose a TTL you are comfortable serving as stale data. Set to 0 to disable caching. Lists with join queries are not cached. Must be between 0 and 86400 (24 hours).
@@ -9983,7 +9983,7 @@ export class Databases {
      *
      * @param {string} databaseId - Database ID.
      * @param {string} collectionId - Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/databases#databasesCreateCollection).
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed.
+     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long.
      * @param {string | null} transactionId - Transaction ID to read uncommitted changes within the transaction.
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
      * @param {number} ttl - TTL (seconds) for caching list responses. Responses are stored in an in-memory key-value cache, keyed per project, collection, schema version (attributes and indexes), caller authorization roles, and the exact query — so users with different permissions never share cached entries. Schema changes invalidate cached entries automatically; document writes do not, so choose a TTL you are comfortable serving as stale data. Set to 0 to disable caching. Lists with join queries are not cached. Must be between 0 and 86400 (24 hours).
@@ -11237,8 +11237,7 @@ export class Databases {
 
     /**
      * Creates an index on the attributes listed. Your index should include all the attributes you will query in a single request.
-     * Type can be `key`, `fulltext`, `unique`, `spatial`, or `trigram`. `trigram` is only available on PostgreSQL and lets `contains`, `startsWith`, and `endsWith` queries on string attributes use an index.
-     * Relationship attributes can be indexed only on the side that stores the related ID on this collection: either side of a one-to-one, the parent side of a many-to-one, or the child side of a one-to-many. Many-to-many relationships, the parent side of a one-to-many, and the child side of a many-to-one store nothing on this collection and cannot be indexed.
+     * Attributes can be `key`, `fulltext`, `unique`, `spatial`, and `trigram`. `trigram` is only available on PostgreSQL and lets `contains`, `startsWith`, and `endsWith` queries on string attributes use an index.
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.collectionId - Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/databases#databasesCreateCollection).
@@ -11264,8 +11263,7 @@ export class Databases {
     }): Promise<Models.Index>;
     /**
      * Creates an index on the attributes listed. Your index should include all the attributes you will query in a single request.
-     * Type can be `key`, `fulltext`, `unique`, `spatial`, or `trigram`. `trigram` is only available on PostgreSQL and lets `contains`, `startsWith`, and `endsWith` queries on string attributes use an index.
-     * Relationship attributes can be indexed only on the side that stores the related ID on this collection: either side of a one-to-one, the parent side of a many-to-one, or the child side of a one-to-many. Many-to-many relationships, the parent side of a one-to-many, and the child side of a many-to-one store nothing on this collection and cannot be indexed.
+     * Attributes can be `key`, `fulltext`, `unique`, `spatial`, and `trigram`. `trigram` is only available on PostgreSQL and lets `contains`, `startsWith`, and `endsWith` queries on string attributes use an index.
      *
      * @param {string} databaseId - Database ID.
      * @param {string} collectionId - Collection ID. You can create a new collection using the Database service [server integration](https://appwrite.io/docs/server/databases#databasesCreateCollection).

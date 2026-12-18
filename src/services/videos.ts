@@ -363,62 +363,12 @@ export class Videos {
      * Get a list of video encode codecs enabled on this instance. Each codec includes the output formats it may be packaged into.
      *
      *
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, outputs
-     * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
      * @throws {AppwriteException}
      * @returns {Promise<Models.VideoCodecList>}
      */
-    listCodecs(params?: {
-        queries?: string[];
-        total?: boolean;
-    }): Promise<Models.VideoCodecList>;
-    /**
-     * Get a list of video encode codecs enabled on this instance. Each codec includes the output formats it may be packaged into.
-     *
-     *
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, outputs
-     * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.VideoCodecList>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    listCodecs(
-        queries?: string[],
-        total?: boolean,
-    ): Promise<Models.VideoCodecList>;
-    listCodecs(
-        paramsOrFirst?: { queries?: string[]; total?: boolean } | string[],
-        ...rest: [boolean?]
-    ): Promise<Models.VideoCodecList> {
-        let params: { queries?: string[]; total?: boolean };
-
-        if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
-            (paramsOrFirst &&
-                typeof paramsOrFirst === 'object' &&
-                !Array.isArray(paramsOrFirst))
-        ) {
-            params = (paramsOrFirst || {}) as {
-                queries?: string[];
-                total?: boolean;
-            };
-        } else {
-            params = {
-                queries: paramsOrFirst as string[],
-                total: rest[0] as boolean,
-            };
-        }
-
-        const queries = params.queries;
-        const total = params.total;
+    listCodecs(): Promise<Models.VideoCodecList> {
         const apiPath = '/videos/codecs';
         const apiPayload: Payload = {};
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
-        if (typeof total !== 'undefined') {
-            apiPayload['total'] = total;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {

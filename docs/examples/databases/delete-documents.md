@@ -11,7 +11,9 @@ const databases = new sdk.Databases(client);
 const result = await databases.deleteDocuments({
     databaseId: '<DATABASE_ID>',
     collectionId: '<COLLECTION_ID>',
-    queries: [sdk.Query.equal('$id', '<DOCUMENT_ID>')], // optional
+    queries: [
+        '{"method":"equal", "attribute":"$id", "values":["<DOCUMENT_ID>"]}',
+    ], // optional
     transactionId: '<TRANSACTION_ID>', // optional
 });
 ```

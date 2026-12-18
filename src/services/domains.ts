@@ -152,8 +152,6 @@ export class Domains {
     /**
      * Create a new domain. Before creating a domain, you need to ensure that your DNS provider is properly configured. After creating the domain, you can use the verification endpoint to check if the domain is ready to be used.
      *
-     * If another organization already holds the domain, prove that you control its DNS by adding the TXT record at `_appwrite.<domain>` the `domain_claim_required` error names, then create the domain again: it moves to your organization, and the other organization's domain and its DNS records are deleted. Its value names your organization and the generation of it the claim is for, so a record left behind by a deleted organization claims nothing; remove the record once the domain has moved. A domain registered through Appwrite by another organization cannot be claimed this way.
-     *
      * @param {string} params.teamId - Team unique ID.
      * @param {string} params.domain - Domain name (e.g. "example.com").
      * @throws {AppwriteException}
@@ -162,8 +160,6 @@ export class Domains {
     create(params: { teamId: string; domain: string }): Promise<Models.Domain>;
     /**
      * Create a new domain. Before creating a domain, you need to ensure that your DNS provider is properly configured. After creating the domain, you can use the verification endpoint to check if the domain is ready to be used.
-     *
-     * If another organization already holds the domain, prove that you control its DNS by adding the TXT record at `_appwrite.<domain>` the `domain_claim_required` error names, then create the domain again: it moves to your organization, and the other organization's domain and its DNS records are deleted. Its value names your organization and the generation of it the claim is for, so a record left behind by a deleted organization claims nothing; remove the record once the domain has moved. A domain registered through Appwrite by another organization cannot be claimed this way.
      *
      * @param {string} teamId - Team unique ID.
      * @param {string} domain - Domain name (e.g. "example.com").
@@ -1980,163 +1976,6 @@ export class Domains {
     }
 
     /**
-     * Get whether the registrant's contact details are hidden in the public WHOIS record of a domain registered with Appwrite.
-     *
-     * @param {string} params.domainId - Domain unique ID.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.DomainPrivacy>}
-     */
-    getPrivacy(params: { domainId: string }): Promise<Models.DomainPrivacy>;
-    /**
-     * Get whether the registrant's contact details are hidden in the public WHOIS record of a domain registered with Appwrite.
-     *
-     * @param {string} domainId - Domain unique ID.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.DomainPrivacy>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    getPrivacy(domainId: string): Promise<Models.DomainPrivacy>;
-    getPrivacy(
-        paramsOrFirst: { domainId: string } | string,
-    ): Promise<Models.DomainPrivacy> {
-        let params: { domainId: string };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as { domainId: string };
-        } else {
-            params = {
-                domainId: paramsOrFirst as string,
-            };
-        }
-
-        const domainId = params.domainId;
-        if (typeof domainId === 'undefined' || domainId === '') {
-            throw new AppwriteException(
-                'Missing required parameter: "domainId"',
-            );
-        }
-        const apiPath = '/domains/{domainId}/privacy'.replace(
-            '{domainId}',
-            encodePath(domainId),
-        );
-        const apiPayload: Payload = {};
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            accept: 'application/json',
-        };
-
-        const request = this.client.call('get', uri, apiHeaders, apiPayload);
-        const defaults = {
-            root: 'domainPrivacy',
-            models: {
-                domainPrivacy: {
-                    defaults: {
-                        enabled: false,
-                    },
-                },
-            },
-        };
-
-        return request.then((response) => applyDefaults(response, defaults));
-    }
-
-    /**
-     * Hide or show the registrant's contact details in the public WHOIS record of a domain registered with Appwrite. New domains have privacy enabled wherever their extension supports it.
-     *
-     * @param {string} params.domainId - Domain unique ID.
-     * @param {boolean} params.enabled - Whether to hide the registrant's contact details in WHOIS.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.DomainPrivacy>}
-     */
-    updatePrivacy(params: {
-        domainId: string;
-        enabled: boolean;
-    }): Promise<Models.DomainPrivacy>;
-    /**
-     * Hide or show the registrant's contact details in the public WHOIS record of a domain registered with Appwrite. New domains have privacy enabled wherever their extension supports it.
-     *
-     * @param {string} domainId - Domain unique ID.
-     * @param {boolean} enabled - Whether to hide the registrant's contact details in WHOIS.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.DomainPrivacy>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    updatePrivacy(
-        domainId: string,
-        enabled: boolean,
-    ): Promise<Models.DomainPrivacy>;
-    updatePrivacy(
-        paramsOrFirst: { domainId: string; enabled: boolean } | string,
-        ...rest: [boolean?]
-    ): Promise<Models.DomainPrivacy> {
-        let params: { domainId: string; enabled: boolean };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as {
-                domainId: string;
-                enabled: boolean;
-            };
-        } else {
-            params = {
-                domainId: paramsOrFirst as string,
-                enabled: rest[0] as boolean,
-            };
-        }
-
-        const domainId = params.domainId;
-        const enabled = params.enabled;
-        if (typeof domainId === 'undefined' || domainId === '') {
-            throw new AppwriteException(
-                'Missing required parameter: "domainId"',
-            );
-        }
-        if (typeof enabled === 'undefined') {
-            throw new AppwriteException(
-                'Missing required parameter: "enabled"',
-            );
-        }
-        const apiPath = '/domains/{domainId}/privacy'.replace(
-            '{domainId}',
-            encodePath(domainId),
-        );
-        const apiPayload: Payload = {};
-        if (typeof enabled !== 'undefined') {
-            apiPayload['enabled'] = enabled;
-        }
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            'content-type': 'application/json',
-            accept: 'application/json',
-        };
-
-        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
-        const defaults = {
-            root: 'domainPrivacy',
-            models: {
-                domainPrivacy: {
-                    defaults: {
-                        enabled: false,
-                    },
-                },
-            },
-        };
-
-        return request.then((response) => applyDefaults(response, defaults));
-    }
-
-    /**
      * List DNS records for a given domain. You can use this endpoint to list all the DNS records
      * associated with your domain.
      *
@@ -2271,7 +2110,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -2291,7 +2130,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordA(
@@ -2300,7 +2139,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -2310,7 +2149,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -2323,7 +2162,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -2351,6 +2190,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/a'.replace(
             '{domainId}',
@@ -2422,7 +2264,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -2445,7 +2287,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordA(
@@ -2455,7 +2297,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -2466,7 +2308,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -2480,7 +2322,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -2515,6 +2357,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/a/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -2582,7 +2427,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -2602,7 +2447,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordAAAA(
@@ -2611,7 +2456,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -2621,7 +2466,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -2634,7 +2479,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -2662,6 +2507,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/aaaa'.replace(
             '{domainId}',
@@ -2733,7 +2581,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -2756,7 +2604,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordAAAA(
@@ -2766,7 +2614,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -2777,7 +2625,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -2791,7 +2639,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -2826,6 +2674,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/aaaa/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -2894,7 +2745,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -2915,7 +2766,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordAlias(
@@ -2924,7 +2775,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -2934,7 +2785,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -2947,7 +2798,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -2975,6 +2826,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/alias'.replace(
             '{domainId}',
@@ -3048,7 +2902,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -3073,7 +2927,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordAlias(
@@ -3083,7 +2937,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -3094,7 +2948,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -3108,7 +2962,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -3143,6 +2997,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/alias/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -3210,7 +3067,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -3230,7 +3087,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordCAA(
@@ -3239,7 +3096,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -3249,7 +3106,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -3262,7 +3119,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -3290,6 +3147,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/caa'.replace(
             '{domainId}',
@@ -3361,7 +3221,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -3384,7 +3244,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordCAA(
@@ -3394,7 +3254,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -3405,7 +3265,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -3419,7 +3279,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -3454,6 +3314,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/caa/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -3524,7 +3387,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -3547,7 +3410,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordCNAME(
@@ -3556,7 +3419,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -3566,7 +3429,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -3579,7 +3442,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -3607,6 +3470,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/cname'.replace(
             '{domainId}',
@@ -3676,7 +3542,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -3697,7 +3563,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordCNAME(
@@ -3707,7 +3573,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -3718,7 +3584,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -3732,7 +3598,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -3767,6 +3633,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/cname/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -3834,7 +3703,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -3854,7 +3723,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordHTTPS(
@@ -3863,7 +3732,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -3873,7 +3742,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -3886,7 +3755,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -3914,6 +3783,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/https'.replace(
             '{domainId}',
@@ -3985,7 +3857,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -4008,7 +3880,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordHTTPS(
@@ -4018,7 +3890,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -4029,7 +3901,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -4043,7 +3915,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -4078,6 +3950,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/https/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -4148,8 +4023,8 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
-        priority?: number;
+        ttl: number;
+        priority: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -4172,8 +4047,8 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
-        priority?: number,
+        ttl: number,
+        priority: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordMX(
@@ -4182,8 +4057,8 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
-                  priority?: number;
+                  ttl: number;
+                  priority: number;
                   comment?: string;
               }
             | string,
@@ -4193,8 +4068,8 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
-            priority?: number;
+            ttl: number;
+            priority: number;
             comment?: string;
         };
 
@@ -4207,8 +4082,8 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
-                priority?: number;
+                ttl: number;
+                priority: number;
                 comment?: string;
             };
         } else {
@@ -4238,6 +4113,14 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
+        }
+        if (typeof priority === 'undefined') {
+            throw new AppwriteException(
+                'Missing required parameter: "priority"',
+            );
         }
         const apiPath = '/domains/{domainId}/records/mx'.replace(
             '{domainId}',
@@ -4311,8 +4194,8 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
-        priority?: number;
+        ttl: number;
+        priority: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -4334,8 +4217,8 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
-        priority?: number,
+        ttl: number,
+        priority: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordMX(
@@ -4345,8 +4228,8 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
-                  priority?: number;
+                  ttl: number;
+                  priority: number;
                   comment?: string;
               }
             | string,
@@ -4357,8 +4240,8 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
-            priority?: number;
+            ttl: number;
+            priority: number;
             comment?: string;
         };
 
@@ -4372,8 +4255,8 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
-                priority?: number;
+                ttl: number;
+                priority: number;
                 comment?: string;
             };
         } else {
@@ -4410,6 +4293,14 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
+        }
+        if (typeof priority === 'undefined') {
+            throw new AppwriteException(
+                'Missing required parameter: "priority"',
+            );
         }
         const apiPath = '/domains/{domainId}/records/mx/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -4480,7 +4371,7 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -4500,7 +4391,7 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordNS(
@@ -4509,7 +4400,7 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -4519,7 +4410,7 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -4532,7 +4423,7 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -4560,6 +4451,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/ns'.replace(
             '{domainId}',
@@ -4632,7 +4526,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -4656,7 +4550,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordNS(
@@ -4666,7 +4560,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -4677,7 +4571,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -4691,7 +4585,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -4726,6 +4620,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/ns/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -4797,10 +4694,10 @@ export class Domains {
         domainId: string;
         name: string;
         value: string;
-        ttl?: number;
-        priority?: number;
-        weight?: number;
-        port?: number;
+        ttl: number;
+        priority: number;
+        weight: number;
+        port: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -4824,10 +4721,10 @@ export class Domains {
         domainId: string,
         name: string,
         value: string,
-        ttl?: number,
-        priority?: number,
-        weight?: number,
-        port?: number,
+        ttl: number,
+        priority: number,
+        weight: number,
+        port: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordSRV(
@@ -4836,10 +4733,10 @@ export class Domains {
                   domainId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
-                  priority?: number;
-                  weight?: number;
-                  port?: number;
+                  ttl: number;
+                  priority: number;
+                  weight: number;
+                  port: number;
                   comment?: string;
               }
             | string,
@@ -4849,10 +4746,10 @@ export class Domains {
             domainId: string;
             name: string;
             value: string;
-            ttl?: number;
-            priority?: number;
-            weight?: number;
-            port?: number;
+            ttl: number;
+            priority: number;
+            weight: number;
+            port: number;
             comment?: string;
         };
 
@@ -4865,10 +4762,10 @@ export class Domains {
                 domainId: string;
                 name: string;
                 value: string;
-                ttl?: number;
-                priority?: number;
-                weight?: number;
-                port?: number;
+                ttl: number;
+                priority: number;
+                weight: number;
+                port: number;
                 comment?: string;
             };
         } else {
@@ -4902,6 +4799,20 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
+        }
+        if (typeof priority === 'undefined') {
+            throw new AppwriteException(
+                'Missing required parameter: "priority"',
+            );
+        }
+        if (typeof weight === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "weight"');
+        }
+        if (typeof port === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "port"');
         }
         const apiPath = '/domains/{domainId}/records/srv'.replace(
             '{domainId}',
@@ -4964,7 +4875,20 @@ export class Domains {
     }
 
     /**
-     * Update an existing SRV record for the given domain. Provide the service name and target hostname. If omitted, TTL defaults to 3600 seconds. Priority, weight and port each default to 0.
+     * Update an existing SRV record for the given domain.
+     *
+     * Required parameters:
+     * - domainId: Domain unique ID
+     * - recordId: DNS record unique ID
+     * - name: Record name (service name)
+     * - value: Target hostname for this SRV record
+     * - ttl: Time to live, in seconds
+     * - priority: Record priority
+     * - weight: Record weight
+     * - port: Port number for the service
+     *
+     * Optional parameters:
+     * - comment: A comment for this record
      *
      * @param {string} params.domainId - Domain unique ID.
      * @param {string} params.recordId - DNS record unique ID.
@@ -4983,14 +4907,27 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
-        priority?: number;
-        weight?: number;
-        port?: number;
+        ttl: number;
+        priority: number;
+        weight: number;
+        port: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
-     * Update an existing SRV record for the given domain. Provide the service name and target hostname. If omitted, TTL defaults to 3600 seconds. Priority, weight and port each default to 0.
+     * Update an existing SRV record for the given domain.
+     *
+     * Required parameters:
+     * - domainId: Domain unique ID
+     * - recordId: DNS record unique ID
+     * - name: Record name (service name)
+     * - value: Target hostname for this SRV record
+     * - ttl: Time to live, in seconds
+     * - priority: Record priority
+     * - weight: Record weight
+     * - port: Port number for the service
+     *
+     * Optional parameters:
+     * - comment: A comment for this record
      *
      * @param {string} domainId - Domain unique ID.
      * @param {string} recordId - DNS record unique ID.
@@ -5010,10 +4947,10 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
-        priority?: number,
-        weight?: number,
-        port?: number,
+        ttl: number,
+        priority: number,
+        weight: number,
+        port: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordSRV(
@@ -5023,10 +4960,10 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
-                  priority?: number;
-                  weight?: number;
-                  port?: number;
+                  ttl: number;
+                  priority: number;
+                  weight: number;
+                  port: number;
                   comment?: string;
               }
             | string,
@@ -5046,10 +4983,10 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
-            priority?: number;
-            weight?: number;
-            port?: number;
+            ttl: number;
+            priority: number;
+            weight: number;
+            port: number;
             comment?: string;
         };
 
@@ -5063,10 +5000,10 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
-                priority?: number;
-                weight?: number;
-                port?: number;
+                ttl: number;
+                priority: number;
+                weight: number;
+                port: number;
                 comment?: string;
             };
         } else {
@@ -5107,6 +5044,20 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
+        }
+        if (typeof priority === 'undefined') {
+            throw new AppwriteException(
+                'Missing required parameter: "priority"',
+            );
+        }
+        if (typeof weight === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "weight"');
+        }
+        if (typeof port === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "port"');
         }
         const apiPath = '/domains/{domainId}/records/srv/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -5174,8 +5125,8 @@ export class Domains {
      *
      * @param {string} params.domainId - Domain unique ID.
      * @param {string} params.name - Record name relative to the domain, such as `www`, or `@` for the domain itself. A full name ending in the domain is also accepted and stored relative to it.
-     * @param {string} params.value - TXT record value.
      * @param {number} params.ttl - Time to live, in seconds. Must be between 1 and 2147483647.
+     * @param {string} params.value - TXT record value.
      * @param {string} params.comment - A comment for this record.
      * @throws {AppwriteException}
      * @returns {Promise<Models.DnsRecord>}
@@ -5183,8 +5134,8 @@ export class Domains {
     createRecordTXT(params: {
         domainId: string;
         name: string;
+        ttl: number;
         value?: string;
-        ttl?: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -5194,8 +5145,8 @@ export class Domains {
      *
      * @param {string} domainId - Domain unique ID.
      * @param {string} name - Record name relative to the domain, such as `www`, or `@` for the domain itself. A full name ending in the domain is also accepted and stored relative to it.
-     * @param {string} value - TXT record value.
      * @param {number} ttl - Time to live, in seconds. Must be between 1 and 2147483647.
+     * @param {string} value - TXT record value.
      * @param {string} comment - A comment for this record.
      * @throws {AppwriteException}
      * @returns {Promise<Models.DnsRecord>}
@@ -5204,8 +5155,8 @@ export class Domains {
     createRecordTXT(
         domainId: string,
         name: string,
+        ttl: number,
         value?: string,
-        ttl?: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     createRecordTXT(
@@ -5213,18 +5164,18 @@ export class Domains {
             | {
                   domainId: string;
                   name: string;
+                  ttl: number;
                   value?: string;
-                  ttl?: number;
                   comment?: string;
               }
             | string,
-        ...rest: [string?, string?, number?, string?]
+        ...rest: [string?, number?, string?, string?]
     ): Promise<Models.DnsRecord> {
         let params: {
             domainId: string;
             name: string;
+            ttl: number;
             value?: string;
-            ttl?: number;
             comment?: string;
         };
 
@@ -5236,24 +5187,24 @@ export class Domains {
             params = (paramsOrFirst || {}) as {
                 domainId: string;
                 name: string;
+                ttl: number;
                 value?: string;
-                ttl?: number;
                 comment?: string;
             };
         } else {
             params = {
                 domainId: paramsOrFirst as string,
                 name: rest[0] as string,
-                value: rest[1] as string,
-                ttl: rest[2] as number,
+                ttl: rest[1] as number,
+                value: rest[2] as string,
                 comment: rest[3] as string,
             };
         }
 
         const domainId = params.domainId;
         const name = params.name;
-        const value = params.value;
         const ttl = params.ttl;
+        const value = params.value;
         const comment = params.comment;
         if (typeof domainId === 'undefined' || domainId === '') {
             throw new AppwriteException(
@@ -5262,6 +5213,9 @@ export class Domains {
         }
         if (typeof name === 'undefined') {
             throw new AppwriteException('Missing required parameter: "name"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/txt'.replace(
             '{domainId}',
@@ -5334,7 +5288,7 @@ export class Domains {
         recordId: string;
         name: string;
         value: string;
-        ttl?: number;
+        ttl: number;
         comment?: string;
     }): Promise<Models.DnsRecord>;
     /**
@@ -5358,7 +5312,7 @@ export class Domains {
         recordId: string,
         name: string,
         value: string,
-        ttl?: number,
+        ttl: number,
         comment?: string,
     ): Promise<Models.DnsRecord>;
     updateRecordTXT(
@@ -5368,7 +5322,7 @@ export class Domains {
                   recordId: string;
                   name: string;
                   value: string;
-                  ttl?: number;
+                  ttl: number;
                   comment?: string;
               }
             | string,
@@ -5379,7 +5333,7 @@ export class Domains {
             recordId: string;
             name: string;
             value: string;
-            ttl?: number;
+            ttl: number;
             comment?: string;
         };
 
@@ -5393,7 +5347,7 @@ export class Domains {
                 recordId: string;
                 name: string;
                 value: string;
-                ttl?: number;
+                ttl: number;
                 comment?: string;
             };
         } else {
@@ -5428,6 +5382,9 @@ export class Domains {
         }
         if (typeof value === 'undefined') {
             throw new AppwriteException('Missing required parameter: "value"');
+        }
+        if (typeof ttl === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "ttl"');
         }
         const apiPath = '/domains/{domainId}/records/txt/{recordId}'
             .replace('{domainId}', encodePath(domainId))
@@ -5648,66 +5605,6 @@ export class Domains {
         };
 
         return this.client.call('delete', uri, apiHeaders, apiPayload);
-    }
-
-    /**
-     * Send the registrant verification email of a domain again. The registrant has to open the link in it
-     * by the domain's `registrantVerificationDeadline`, or the domain can be suspended. An email can be
-     * sent once every 15 minutes.
-     *
-     * @param {string} params.domainId - Domain unique ID.
-     * @throws {AppwriteException}
-     * @returns {Promise<{}>}
-     */
-    createRegistrantVerification(params: { domainId: string }): Promise<{}>;
-    /**
-     * Send the registrant verification email of a domain again. The registrant has to open the link in it
-     * by the domain's `registrantVerificationDeadline`, or the domain can be suspended. An email can be
-     * sent once every 15 minutes.
-     *
-     * @param {string} domainId - Domain unique ID.
-     * @throws {AppwriteException}
-     * @returns {Promise<{}>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    createRegistrantVerification(domainId: string): Promise<{}>;
-    createRegistrantVerification(
-        paramsOrFirst: { domainId: string } | string,
-    ): Promise<{}> {
-        let params: { domainId: string };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as { domainId: string };
-        } else {
-            params = {
-                domainId: paramsOrFirst as string,
-            };
-        }
-
-        const domainId = params.domainId;
-        if (typeof domainId === 'undefined' || domainId === '') {
-            throw new AppwriteException(
-                'Missing required parameter: "domainId"',
-            );
-        }
-        const apiPath = '/domains/{domainId}/registrant/verification'.replace(
-            '{domainId}',
-            encodePath(domainId),
-        );
-        const apiPayload: Payload = {};
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            'content-type': 'application/json',
-            accept: 'application/json',
-        };
-
-        return this.client.call('post', uri, apiHeaders, apiPayload);
     }
 
     /**

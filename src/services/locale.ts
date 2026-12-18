@@ -51,59 +51,42 @@ export class Locale {
      * List of all locale codes in [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, name
      * @throws {AppwriteException}
      * @returns {Promise<Models.LocaleCodeList>}
      */
-    listCodes(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.LocaleCodeList>;
+    listCodes(params?: { total?: boolean }): Promise<Models.LocaleCodeList>;
     /**
      * List of all locale codes in [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, name
      * @throws {AppwriteException}
      * @returns {Promise<Models.LocaleCodeList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listCodes(total?: boolean): Promise<Models.LocaleCodeList>;
     listCodes(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.LocaleCodeList>;
-    listCodes(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.LocaleCodeList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/codes';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
-        }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -143,59 +126,42 @@ export class Locale {
      * List of all continents. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @throws {AppwriteException}
      * @returns {Promise<Models.ContinentList>}
      */
-    listContinents(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.ContinentList>;
+    listContinents(params?: { total?: boolean }): Promise<Models.ContinentList>;
     /**
      * List of all continents. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @throws {AppwriteException}
      * @returns {Promise<Models.ContinentList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listContinents(total?: boolean): Promise<Models.ContinentList>;
     listContinents(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.ContinentList>;
-    listContinents(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.ContinentList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/continents';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
-        }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -235,60 +201,43 @@ export class Locale {
      * List of all countries. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @throws {AppwriteException}
      * @returns {Promise<Models.CountryList>}
      */
-    listCountries(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.CountryList>;
+    listCountries(params?: { total?: boolean }): Promise<Models.CountryList>;
     /**
      * List of all countries. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @throws {AppwriteException}
      * @returns {Promise<Models.CountryList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listCountries(total?: boolean): Promise<Models.CountryList>;
     listCountries(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.CountryList>;
-    listCountries(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.CountryList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/countries';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
         }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -327,60 +276,43 @@ export class Locale {
      * List of all countries that are currently members of the EU. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @throws {AppwriteException}
      * @returns {Promise<Models.CountryList>}
      */
-    listCountriesEU(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.CountryList>;
+    listCountriesEU(params?: { total?: boolean }): Promise<Models.CountryList>;
     /**
      * List of all countries that are currently members of the EU. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code
      * @throws {AppwriteException}
      * @returns {Promise<Models.CountryList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listCountriesEU(total?: boolean): Promise<Models.CountryList>;
     listCountriesEU(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.CountryList>;
-    listCountriesEU(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.CountryList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/countries/eu';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
         }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -419,59 +351,44 @@ export class Locale {
      * List of all countries phone codes. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, countryCode, countryName
      * @throws {AppwriteException}
      * @returns {Promise<Models.PhoneList>}
      */
     listCountriesPhones(params?: {
         total?: boolean;
-        queries?: string[];
     }): Promise<Models.PhoneList>;
     /**
      * List of all countries phone codes. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: code, countryCode, countryName
      * @throws {AppwriteException}
      * @returns {Promise<Models.PhoneList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listCountriesPhones(total?: boolean): Promise<Models.PhoneList>;
     listCountriesPhones(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.PhoneList>;
-    listCountriesPhones(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.PhoneList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/countries/phones';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
-        }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -512,59 +429,42 @@ export class Locale {
      * List of all currencies, including currency symbol, name, plural, and decimal digits for all major and minor currencies. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: symbol, name, symbolNative, decimalDigits, rounding, code, namePlural
      * @throws {AppwriteException}
      * @returns {Promise<Models.CurrencyList>}
      */
-    listCurrencies(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.CurrencyList>;
+    listCurrencies(params?: { total?: boolean }): Promise<Models.CurrencyList>;
     /**
      * List of all currencies, including currency symbol, name, plural, and decimal digits for all major and minor currencies. You can use the locale header to get the data in a supported language.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: symbol, name, symbolNative, decimalDigits, rounding, code, namePlural
      * @throws {AppwriteException}
      * @returns {Promise<Models.CurrencyList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listCurrencies(total?: boolean): Promise<Models.CurrencyList>;
     listCurrencies(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.CurrencyList>;
-    listCurrencies(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.CurrencyList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/currencies';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
-        }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -609,59 +509,42 @@ export class Locale {
      * List of all languages classified by ISO 639-1 including 2-letter code, name in English, and name in the respective language.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code, nativeName
      * @throws {AppwriteException}
      * @returns {Promise<Models.LanguageList>}
      */
-    listLanguages(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.LanguageList>;
+    listLanguages(params?: { total?: boolean }): Promise<Models.LanguageList>;
     /**
      * List of all languages classified by ISO 639-1 including 2-letter code, name in English, and name in the respective language.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, code, nativeName
      * @throws {AppwriteException}
      * @returns {Promise<Models.LanguageList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listLanguages(total?: boolean): Promise<Models.LanguageList>;
     listLanguages(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.LanguageList>;
-    listLanguages(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.LanguageList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/locale/languages';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
-        }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 

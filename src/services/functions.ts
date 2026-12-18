@@ -138,7 +138,6 @@ export class Functions {
                         timeout: 15,
                         entrypoint: '',
                         commands: '',
-                        framework: '',
                         version: 'v5',
                         installationId: '',
                         providerRepositoryId: '',
@@ -190,7 +189,7 @@ export class Functions {
      * @param {string} params.schedule - Schedule CRON syntax. Cannot be combined with interval.
      * @param {number} params.timeout - Function maximum execution time in seconds.
      * @param {boolean} params.enabled - Is function enabled? When set to 'disabled', users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled.
-     * @param {boolean} params.logging - When disabled, executions will exclude logs and errors, and will be slightly faster. Disabled by default.
+     * @param {boolean} params.logging - When disabled, executions will exclude logs and errors, and will be slightly faster.
      * @param {string} params.entrypoint - Entrypoint File. This path is relative to the "providerRootDirectory".
      * @param {string} params.commands - Build Commands.
      * @param {ProjectKeyScopes[]} params.scopes - List of scopes allowed for API key auto-generated for every execution. Maximum of 200 scopes are allowed.
@@ -209,7 +208,6 @@ export class Functions {
      * @param {boolean} params.providerComments - Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
      * @param {boolean} params.providerDeployments - Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
      * @param {boolean} params.providerStatuses - Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-     * @param {string} params.framework - Web framework the function runs, such as `express`. The function's code is then an app of that framework, listening on the `PORT` environment variable. Leave empty for a function written for the Appwrite runtime.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Function>}
      */
@@ -241,7 +239,6 @@ export class Functions {
         providerComments?: boolean;
         providerDeployments?: boolean;
         providerStatuses?: boolean;
-        framework?: string;
     }): Promise<Models.Function>;
     /**
      * Create a new function. You can pass a list of [permissions](https://appwrite.io/docs/permissions) to allow different project users or team with access to execute the function using the client API.
@@ -254,7 +251,7 @@ export class Functions {
      * @param {string} schedule - Schedule CRON syntax. Cannot be combined with interval.
      * @param {number} timeout - Function maximum execution time in seconds.
      * @param {boolean} enabled - Is function enabled? When set to 'disabled', users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled.
-     * @param {boolean} logging - When disabled, executions will exclude logs and errors, and will be slightly faster. Disabled by default.
+     * @param {boolean} logging - When disabled, executions will exclude logs and errors, and will be slightly faster.
      * @param {string} entrypoint - Entrypoint File. This path is relative to the "providerRootDirectory".
      * @param {string} commands - Build Commands.
      * @param {ProjectKeyScopes[]} scopes - List of scopes allowed for API key auto-generated for every execution. Maximum of 200 scopes are allowed.
@@ -273,7 +270,6 @@ export class Functions {
      * @param {boolean} providerComments - Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
      * @param {boolean} providerDeployments - Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
      * @param {boolean} providerStatuses - Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-     * @param {string} framework - Web framework the function runs, such as `express`. The function's code is then an app of that framework, listening on the `PORT` environment variable. Leave empty for a function written for the Appwrite runtime.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Function>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -306,7 +302,6 @@ export class Functions {
         providerComments?: boolean,
         providerDeployments?: boolean,
         providerStatuses?: boolean,
-        framework?: string,
     ): Promise<Models.Function>;
     create(
         paramsOrFirst:
@@ -338,7 +333,6 @@ export class Functions {
                   providerComments?: boolean;
                   providerDeployments?: boolean;
                   providerStatuses?: boolean;
-                  framework?: string;
               }
             | string,
         ...rest: [
@@ -368,7 +362,6 @@ export class Functions {
             boolean?,
             boolean?,
             boolean?,
-            string?,
         ]
     ): Promise<Models.Function> {
         let params: {
@@ -399,7 +392,6 @@ export class Functions {
             providerComments?: boolean;
             providerDeployments?: boolean;
             providerStatuses?: boolean;
-            framework?: string;
         };
 
         if (
@@ -435,7 +427,6 @@ export class Functions {
                 providerComments?: boolean;
                 providerDeployments?: boolean;
                 providerStatuses?: boolean;
-                framework?: string;
             };
         } else {
             params = {
@@ -466,7 +457,6 @@ export class Functions {
                 providerComments: rest[23] as boolean,
                 providerDeployments: rest[24] as boolean,
                 providerStatuses: rest[25] as boolean,
-                framework: rest[26] as string,
             };
         }
 
@@ -497,7 +487,6 @@ export class Functions {
         const providerComments = params.providerComments;
         const providerDeployments = params.providerDeployments;
         const providerStatuses = params.providerStatuses;
-        const framework = params.framework;
         if (typeof functionId === 'undefined') {
             throw new AppwriteException(
                 'Missing required parameter: "functionId"',
@@ -594,9 +583,6 @@ export class Functions {
         if (typeof providerStatuses !== 'undefined') {
             apiPayload['providerStatuses'] = providerStatuses;
         }
-        if (typeof framework !== 'undefined') {
-            apiPayload['framework'] = framework;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -634,7 +620,6 @@ export class Functions {
                         timeout: 15,
                         entrypoint: '',
                         commands: '',
-                        framework: '',
                         version: 'v5',
                         installationId: '',
                         providerRepositoryId: '',
@@ -676,157 +661,45 @@ export class Functions {
     }
 
     /**
-     * List the web frameworks functions can run on this server, such as Express, with the runtimes each one supports.
-     *
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, runtimes
-     * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.FunctionFrameworkList>}
-     */
-    listFrameworks(params?: {
-        queries?: string[];
-        total?: boolean;
-    }): Promise<Models.FunctionFrameworkList>;
-    /**
-     * List the web frameworks functions can run on this server, such as Express, with the runtimes each one supports.
-     *
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, runtimes
-     * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.FunctionFrameworkList>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    listFrameworks(
-        queries?: string[],
-        total?: boolean,
-    ): Promise<Models.FunctionFrameworkList>;
-    listFrameworks(
-        paramsOrFirst?: { queries?: string[]; total?: boolean } | string[],
-        ...rest: [boolean?]
-    ): Promise<Models.FunctionFrameworkList> {
-        let params: { queries?: string[]; total?: boolean };
-
-        if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
-            (paramsOrFirst &&
-                typeof paramsOrFirst === 'object' &&
-                !Array.isArray(paramsOrFirst))
-        ) {
-            params = (paramsOrFirst || {}) as {
-                queries?: string[];
-                total?: boolean;
-            };
-        } else {
-            params = {
-                queries: paramsOrFirst as string[],
-                total: rest[0] as boolean,
-            };
-        }
-
-        const queries = params.queries;
-        const total = params.total;
-        const apiPath = '/functions/frameworks';
-        const apiPayload: Payload = {};
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
-        }
-        if (typeof total !== 'undefined') {
-            apiPayload['total'] = total;
-        }
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            accept: 'application/json',
-        };
-
-        const request = this.client.call('get', uri, apiHeaders, apiPayload);
-        const defaults = {
-            root: 'functionFrameworkList',
-            models: {
-                functionFrameworkList: {
-                    defaults: {
-                        total: 0,
-                        frameworks: [],
-                    },
-                    properties: {
-                        frameworks: {
-                            items: 'functionFramework',
-                        },
-                    },
-                },
-                functionFramework: {
-                    defaults: {
-                        key: '',
-                        name: '',
-                        runtimes: [],
-                        entrypoint: '',
-                        installCommand: '',
-                    },
-                },
-            },
-        };
-
-        return request.then((response) => applyDefaults(response, defaults));
-    }
-
-    /**
      * Get a list of all runtimes that are currently active on your instance.
      *
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, version, base, image, logo, supports
      * @throws {AppwriteException}
      * @returns {Promise<Models.RuntimeList>}
      */
-    listRuntimes(params?: {
-        total?: boolean;
-        queries?: string[];
-    }): Promise<Models.RuntimeList>;
+    listRuntimes(params?: { total?: boolean }): Promise<Models.RuntimeList>;
     /**
      * Get a list of all runtimes that are currently active on your instance.
      *
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: key, name, version, base, image, logo, supports
      * @throws {AppwriteException}
      * @returns {Promise<Models.RuntimeList>}
      * @deprecated Use the object parameter style method for a better developer experience.
      */
+    listRuntimes(total?: boolean): Promise<Models.RuntimeList>;
     listRuntimes(
-        total?: boolean,
-        queries?: string[],
-    ): Promise<Models.RuntimeList>;
-    listRuntimes(
-        paramsOrFirst?: { total?: boolean; queries?: string[] } | boolean,
-        ...rest: [string[]?]
+        paramsOrFirst?: { total?: boolean } | boolean,
     ): Promise<Models.RuntimeList> {
-        let params: { total?: boolean; queries?: string[] };
+        let params: { total?: boolean };
 
         if (
-            (typeof paramsOrFirst === 'undefined' && rest.length === 0) ||
+            typeof paramsOrFirst === 'undefined' ||
             (paramsOrFirst &&
                 typeof paramsOrFirst === 'object' &&
                 !Array.isArray(paramsOrFirst))
         ) {
-            params = (paramsOrFirst || {}) as {
-                total?: boolean;
-                queries?: string[];
-            };
+            params = (paramsOrFirst || {}) as { total?: boolean };
         } else {
             params = {
                 total: paramsOrFirst as boolean,
-                queries: rest[0] as string[],
             };
         }
 
         const total = params.total;
-        const queries = params.queries;
         const apiPath = '/functions/runtimes';
         const apiPayload: Payload = {};
         if (typeof total !== 'undefined') {
             apiPayload['total'] = total;
-        }
-        if (typeof queries !== 'undefined') {
-            apiPayload['queries'] = queries;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -1043,7 +916,6 @@ export class Functions {
                         timeout: 15,
                         entrypoint: '',
                         commands: '',
-                        framework: '',
                         version: 'v5',
                         installationId: '',
                         providerRepositoryId: '',
@@ -1114,7 +986,6 @@ export class Functions {
      * @param {boolean | null} params.providerComments - Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
      * @param {boolean | null} params.providerDeployments - Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
      * @param {boolean | null} params.providerStatuses - Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-     * @param {string | null} params.framework - Web framework the function runs, such as `express`. The function's code is then an app of that framework, listening on the `PORT` environment variable. Set to an empty string for a function written for the Appwrite runtime.
      * @param {boolean | null} params.emailEnabled - Enable inbound email triggering for this function. When false or omitted on create, SMTP recipients are rejected. Opt-in; default is off.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Function>}
@@ -1147,7 +1018,6 @@ export class Functions {
         providerComments?: boolean | null;
         providerDeployments?: boolean | null;
         providerStatuses?: boolean | null;
-        framework?: string | null;
         emailEnabled?: boolean | null;
     }): Promise<Models.Function>;
     /**
@@ -1180,7 +1050,6 @@ export class Functions {
      * @param {boolean | null} providerComments - Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
      * @param {boolean | null} providerDeployments - Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
      * @param {boolean | null} providerStatuses - Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
-     * @param {string | null} framework - Web framework the function runs, such as `express`. The function's code is then an app of that framework, listening on the `PORT` environment variable. Set to an empty string for a function written for the Appwrite runtime.
      * @param {boolean | null} emailEnabled - Enable inbound email triggering for this function. When false or omitted on create, SMTP recipients are rejected. Opt-in; default is off.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Function>}
@@ -1214,7 +1083,6 @@ export class Functions {
         providerComments?: boolean | null,
         providerDeployments?: boolean | null,
         providerStatuses?: boolean | null,
-        framework?: string | null,
         emailEnabled?: boolean | null,
     ): Promise<Models.Function>;
     update(
@@ -1247,7 +1115,6 @@ export class Functions {
                   providerComments?: boolean | null;
                   providerDeployments?: boolean | null;
                   providerStatuses?: boolean | null;
-                  framework?: string | null;
                   emailEnabled?: boolean | null;
               }
             | string,
@@ -1278,7 +1145,6 @@ export class Functions {
             (boolean | null)?,
             (boolean | null)?,
             (boolean | null)?,
-            (string | null)?,
             (boolean | null)?,
         ]
     ): Promise<Models.Function> {
@@ -1310,7 +1176,6 @@ export class Functions {
             providerComments?: boolean | null;
             providerDeployments?: boolean | null;
             providerStatuses?: boolean | null;
-            framework?: string | null;
             emailEnabled?: boolean | null;
         };
 
@@ -1347,7 +1212,6 @@ export class Functions {
                 providerComments?: boolean | null;
                 providerDeployments?: boolean | null;
                 providerStatuses?: boolean | null;
-                framework?: string | null;
                 emailEnabled?: boolean | null;
             };
         } else {
@@ -1379,8 +1243,7 @@ export class Functions {
                 providerComments: rest[23] as boolean | null,
                 providerDeployments: rest[24] as boolean | null,
                 providerStatuses: rest[25] as boolean | null,
-                framework: rest[26] as string | null,
-                emailEnabled: rest[27] as boolean | null,
+                emailEnabled: rest[26] as boolean | null,
             };
         }
 
@@ -1411,7 +1274,6 @@ export class Functions {
         const providerComments = params.providerComments;
         const providerDeployments = params.providerDeployments;
         const providerStatuses = params.providerStatuses;
-        const framework = params.framework;
         const emailEnabled = params.emailEnabled;
         if (typeof functionId === 'undefined' || functionId === '') {
             throw new AppwriteException(
@@ -1504,9 +1366,6 @@ export class Functions {
         if (typeof providerStatuses !== 'undefined') {
             apiPayload['providerStatuses'] = providerStatuses;
         }
-        if (typeof framework !== 'undefined') {
-            apiPayload['framework'] = framework;
-        }
         if (typeof emailEnabled !== 'undefined') {
             apiPayload['emailEnabled'] = emailEnabled;
         }
@@ -1547,7 +1406,6 @@ export class Functions {
                         timeout: 15,
                         entrypoint: '',
                         commands: '',
-                        framework: '',
                         version: 'v5',
                         installationId: '',
                         providerRepositoryId: '',
@@ -1746,7 +1604,6 @@ export class Functions {
                         timeout: 15,
                         entrypoint: '',
                         commands: '',
-                        framework: '',
                         version: 'v5',
                         installationId: '',
                         providerRepositoryId: '',
@@ -1942,12 +1799,12 @@ export class Functions {
     /**
      * Create a new function code deployment. Use this endpoint to upload a new version of your code function. To execute your newly uploaded code, you'll need to update the function's deployment to use your new deployment UID.
      *
-     * This endpoint accepts a tar or tar.gz file containing your code. Make sure to include any dependencies your code has within the archive. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
+     * This endpoint accepts a tar.gz file compressed with your code. Make sure to include any dependencies your code has within the compressed file. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
      *
      * Use the "command" param to set the entrypoint used to execute your code.
      *
      * @param {string} params.functionId - Function ID.
-     * @param {File | InputFile} params.code - Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
+     * @param {File | InputFile} params.code - Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
      * @param {boolean} params.activate - Automatically activate the deployment when it is finished building.
      * @param {string} params.entrypoint - Entrypoint File.
      * @param {string} params.commands - Build Commands.
@@ -1965,12 +1822,12 @@ export class Functions {
     /**
      * Create a new function code deployment. Use this endpoint to upload a new version of your code function. To execute your newly uploaded code, you'll need to update the function's deployment to use your new deployment UID.
      *
-     * This endpoint accepts a tar or tar.gz file containing your code. Make sure to include any dependencies your code has within the archive. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
+     * This endpoint accepts a tar.gz file compressed with your code. Make sure to include any dependencies your code has within the compressed file. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
      *
      * Use the "command" param to set the entrypoint used to execute your code.
      *
      * @param {string} functionId - Function ID.
-     * @param {File | InputFile} code - Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
+     * @param {File | InputFile} code - Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory.
      * @param {boolean} activate - Automatically activate the deployment when it is finished building.
      * @param {string} entrypoint - Entrypoint File.
      * @param {string} commands - Build Commands.
@@ -2026,9 +1883,9 @@ export class Functions {
                 entrypoint?: string;
                 commands?: string;
             };
-            // A file passed first narrows to the file type here, so read onProgress off a plain record
-            onProgress = (paramsOrFirst as Record<string, unknown> | undefined)
-                ?.onProgress as (progress: UploadProgress) => void;
+            onProgress = paramsOrFirst?.onProgress as (
+                progress: UploadProgress,
+            ) => void;
         } else {
             params = {
                 functionId: paramsOrFirst as string,

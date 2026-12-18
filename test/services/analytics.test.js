@@ -208,106 +208,10 @@ describe('Analytics', () => {
 
         expect(response).toEqual(data);
     });
-    test('test method listGoals()', async () => {
-        const data = {
-            total: 5,
-            goals: [],
-        };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await analytics.listGoals('<PROPERTY_ID>');
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
-    test('test method createGoal()', async () => {
-        const data = {
-            $id: '5e5ea5c16897e',
-            $createdAt: '2020-10-15T06:38:00.000+00:00',
-            $updatedAt: '2020-10-15T06:38:00.000+00:00',
-            propertyId: '5e5ea5c16897e',
-            name: 'Signed up',
-            type: 'event',
-            eventName: 'signup',
-            pagePath: '/pricing',
-            queries: [],
-        };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await analytics.createGoal(
-            '<PROPERTY_ID>',
-            '<GOAL_ID>',
-            '<NAME>',
-            'event',
-        );
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
-    test('test method getGoal()', async () => {
-        const data = {
-            $id: '5e5ea5c16897e',
-            $createdAt: '2020-10-15T06:38:00.000+00:00',
-            $updatedAt: '2020-10-15T06:38:00.000+00:00',
-            propertyId: '5e5ea5c16897e',
-            name: 'Signed up',
-            type: 'event',
-            eventName: 'signup',
-            pagePath: '/pricing',
-            queries: [],
-        };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await analytics.getGoal('<PROPERTY_ID>', '<GOAL_ID>');
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
-    test('test method updateGoal()', async () => {
-        const data = {
-            $id: '5e5ea5c16897e',
-            $createdAt: '2020-10-15T06:38:00.000+00:00',
-            $updatedAt: '2020-10-15T06:38:00.000+00:00',
-            propertyId: '5e5ea5c16897e',
-            name: 'Signed up',
-            type: 'event',
-            eventName: 'signup',
-            pagePath: '/pricing',
-            queries: [],
-        };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await analytics.updateGoal(
-            '<PROPERTY_ID>',
-            '<GOAL_ID>',
-        );
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
-    test('test method deleteGoal()', async () => {
-        const data = { message: '' };
-        mockedFetch.mockImplementation(() => Response.json(data));
-        const response = await analytics.deleteGoal(
-            '<PROPERTY_ID>',
-            '<GOAL_ID>',
-        );
-
-        // Remove custom toString method on the objects to allow for clean data comparison.
-        delete response.toString;
-
-        expect(response).toEqual(data);
-    });
     test('test method listMetrics()', async () => {
         const data = {
             total: 30,
             metrics: [],
-            startAt: '2020-10-15T06:38:00.000+00:00',
-            endAt: '2020-10-15T06:38:00.000+00:00',
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await analytics.listMetrics('<PROPERTY_ID>');

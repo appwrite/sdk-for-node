@@ -159,7 +159,7 @@ export class Mongo {
      *
      * @param {string} params.databaseId - Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} params.name - Database display name. Max length: 128 chars.
-     * @param {string | null} params.version - Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
+     * @param {string | null} params.version - Database engine version. Defaults to latest for selected engine.
      * @param {string} params.specification - Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
      * @param {number} params.replicas - Number of high availability replicas (0-5). High availability is enabled when greater than 0.
      * @param {string | null} params.syncMode - Replication sync mode preference. Allowed values: async, sync, quorum.
@@ -195,7 +195,7 @@ export class Mongo {
      *
      * @param {string} databaseId - Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars.
      * @param {string} name - Database display name. Max length: 128 chars.
-     * @param {string | null} version - Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version.
+     * @param {string | null} version - Database engine version. Defaults to latest for selected engine.
      * @param {string} specification - Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling.
      * @param {number} replicas - Number of high availability replicas (0-5). High availability is enabled when greater than 0.
      * @param {string | null} syncMode - Replication sync mode preference. Allowed values: async, sync, quorum.

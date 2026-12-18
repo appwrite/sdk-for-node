@@ -800,10 +800,9 @@ export class Avatars {
     }
 
     /**
-     * Update the profile photo of the currently authenticated user, or of the user passed as `userId`. Setting another user's photo needs the `users.write` scope, so only API keys and Console admins can pass `userId`. The uploaded image takes priority over every other photo source, including OAuth2 identity photos, Gravatar, and Libravatar. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request.
+     * Update the profile photo of the currently authenticated user. The uploaded image takes priority over every other photo source, including OAuth2 identity photos, Gravatar, and Libravatar. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request.
      *
      * @param {File | InputFile} params.file - Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp.
-     * @param {string} params.userId - User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Account<Preferences>>}
      */
@@ -811,14 +810,12 @@ export class Avatars {
         Preferences extends Models.Preferences = Models.DefaultPreferences,
     >(params: {
         file: File | InputFile;
-        userId?: string;
         onProgress?: (progress: UploadProgress) => void;
     }): Promise<Models.Account<Preferences>>;
     /**
-     * Update the profile photo of the currently authenticated user, or of the user passed as `userId`. Setting another user's photo needs the `users.write` scope, so only API keys and Console admins can pass `userId`. The uploaded image takes priority over every other photo source, including OAuth2 identity photos, Gravatar, and Libravatar. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request.
+     * Update the profile photo of the currently authenticated user. The uploaded image takes priority over every other photo source, including OAuth2 identity photos, Gravatar, and Libravatar. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request.
      *
      * @param {File | InputFile} file - Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp.
-     * @param {string} userId - User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Account<Preferences>>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -827,7 +824,6 @@ export class Avatars {
         Preferences extends Models.Preferences = Models.DefaultPreferences,
     >(
         file: File | InputFile,
-        userId?: string,
         onProgress?: (progress: UploadProgress) => void,
     ): Promise<Models.Account<Preferences>>;
     updatePhoto<
@@ -836,41 +832,33 @@ export class Avatars {
         paramsOrFirst:
             | {
                   file: File | InputFile;
-                  userId?: string;
                   onProgress?: (progress: UploadProgress) => void;
               }
             | File
             | InputFile,
-        ...rest: [string?, ((progress: UploadProgress) => void)?]
+        ...rest: [((progress: UploadProgress) => void)?]
     ): Promise<Models.Account<Preferences>> {
-        let params: { file: File | InputFile; userId?: string };
+        let params: { file: File | InputFile };
         let onProgress: (progress: UploadProgress) => void;
 
         if (
             paramsOrFirst &&
             typeof paramsOrFirst === 'object' &&
             !Array.isArray(paramsOrFirst) &&
-            ('file' in paramsOrFirst ||
-                'userId' in paramsOrFirst ||
-                'onProgress' in paramsOrFirst)
+            ('file' in paramsOrFirst || 'onProgress' in paramsOrFirst)
         ) {
-            params = (paramsOrFirst || {}) as {
-                file: File | InputFile;
-                userId?: string;
-            };
-            // A file passed first narrows to the file type here, so read onProgress off a plain record
-            onProgress = (paramsOrFirst as Record<string, unknown> | undefined)
-                ?.onProgress as (progress: UploadProgress) => void;
+            params = (paramsOrFirst || {}) as { file: File | InputFile };
+            onProgress = paramsOrFirst?.onProgress as (
+                progress: UploadProgress,
+            ) => void;
         } else {
             params = {
                 file: paramsOrFirst as File | InputFile,
-                userId: rest[0] as string,
             };
-            onProgress = rest[1] as (progress: UploadProgress) => void;
+            onProgress = rest[0] as (progress: UploadProgress) => void;
         }
 
         const file = params.file;
-        const userId = params.userId;
         if (typeof file === 'undefined') {
             throw new AppwriteException('Missing required parameter: "file"');
         }
@@ -878,9 +866,6 @@ export class Avatars {
         const apiPayload: Payload = {};
         if (typeof file !== 'undefined') {
             apiPayload['file'] = file;
-        }
-        if (typeof userId !== 'undefined') {
-            apiPayload['userId'] = userId;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -900,44 +885,14 @@ export class Avatars {
     }
 
     /**
-     * Delete the profile photo of the currently authenticated user, or of the user passed as `userId`, and store the built-in static placeholder in its place. The placeholder is the user's photo from then on, so it takes priority over every other photo source — OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new photo is uploaded with avatars.updatePhoto.
+     * Delete the profile photo of the currently authenticated user and store the built-in static placeholder in its place. The placeholder is the user's photo from then on, so it takes priority over every other photo source — OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new photo is uploaded with avatars.updatePhoto.
      *
-     * @param {string} params.userId - User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user.
      * @throws {AppwriteException}
      * @returns {Promise<{}>}
      */
-    deletePhoto(params?: { userId?: string }): Promise<{}>;
-    /**
-     * Delete the profile photo of the currently authenticated user, or of the user passed as `userId`, and store the built-in static placeholder in its place. The placeholder is the user's photo from then on, so it takes priority over every other photo source — OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new photo is uploaded with avatars.updatePhoto.
-     *
-     * @param {string} userId - User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user.
-     * @throws {AppwriteException}
-     * @returns {Promise<{}>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    deletePhoto(userId?: string): Promise<{}>;
-    deletePhoto(paramsOrFirst?: { userId?: string } | string): Promise<{}> {
-        let params: { userId?: string };
-
-        if (
-            typeof paramsOrFirst === 'undefined' ||
-            (paramsOrFirst &&
-                typeof paramsOrFirst === 'object' &&
-                !Array.isArray(paramsOrFirst))
-        ) {
-            params = (paramsOrFirst || {}) as { userId?: string };
-        } else {
-            params = {
-                userId: paramsOrFirst as string,
-            };
-        }
-
-        const userId = params.userId;
+    deletePhoto(): Promise<{}> {
         const apiPath = '/avatars/photo';
         const apiPayload: Payload = {};
-        if (typeof userId !== 'undefined') {
-            apiPayload['userId'] = userId;
-        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -1389,276 +1344,5 @@ export class Avatars {
             apiPayload,
             'arrayBuffer',
         );
-    }
-
-    /**
-     * Returns the photo of a team: the uploaded photo (see avatars.updateTeamPhoto), else the initials of the team name, else a built-in static placeholder.
-     *
-     * @param {string} params.teamId - Team ID.
-     * @param {number} params.width - Output image width in pixels. Pass an integer between 0 and 2000. Defaults to 256.
-     * @param {number} params.height - Output image height in pixels. Pass an integer between 0 and 2000. Defaults to 256.
-     * @param {number} params.quality - Output image quality between 0 and 100. Defaults to 100.
-     * @param {string} params.output - Output image format. Defaults to 'png'.
-     * @throws {AppwriteException}
-     * @returns {Promise<ArrayBuffer>}
-     */
-    getTeamPhoto(params: {
-        teamId: string;
-        width?: number;
-        height?: number;
-        quality?: number;
-        output?: string;
-    }): Promise<ArrayBuffer>;
-    /**
-     * Returns the photo of a team: the uploaded photo (see avatars.updateTeamPhoto), else the initials of the team name, else a built-in static placeholder.
-     *
-     * @param {string} teamId - Team ID.
-     * @param {number} width - Output image width in pixels. Pass an integer between 0 and 2000. Defaults to 256.
-     * @param {number} height - Output image height in pixels. Pass an integer between 0 and 2000. Defaults to 256.
-     * @param {number} quality - Output image quality between 0 and 100. Defaults to 100.
-     * @param {string} output - Output image format. Defaults to 'png'.
-     * @throws {AppwriteException}
-     * @returns {Promise<ArrayBuffer>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    getTeamPhoto(
-        teamId: string,
-        width?: number,
-        height?: number,
-        quality?: number,
-        output?: string,
-    ): Promise<ArrayBuffer>;
-    getTeamPhoto(
-        paramsOrFirst:
-            | {
-                  teamId: string;
-                  width?: number;
-                  height?: number;
-                  quality?: number;
-                  output?: string;
-              }
-            | string,
-        ...rest: [number?, number?, number?, string?]
-    ): Promise<ArrayBuffer> {
-        let params: {
-            teamId: string;
-            width?: number;
-            height?: number;
-            quality?: number;
-            output?: string;
-        };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as {
-                teamId: string;
-                width?: number;
-                height?: number;
-                quality?: number;
-                output?: string;
-            };
-        } else {
-            params = {
-                teamId: paramsOrFirst as string,
-                width: rest[0] as number,
-                height: rest[1] as number,
-                quality: rest[2] as number,
-                output: rest[3] as string,
-            };
-        }
-
-        const teamId = params.teamId;
-        const width = params.width;
-        const height = params.height;
-        const quality = params.quality;
-        const output = params.output;
-        if (typeof teamId === 'undefined' || teamId === '') {
-            throw new AppwriteException('Missing required parameter: "teamId"');
-        }
-        const apiPath = '/avatars/teams/{teamId}/photo'.replace(
-            '{teamId}',
-            encodePath(teamId),
-        );
-        const apiPayload: Payload = {};
-        if (typeof width !== 'undefined') {
-            apiPayload['width'] = width;
-        }
-        if (typeof height !== 'undefined') {
-            apiPayload['height'] = height;
-        }
-        if (typeof quality !== 'undefined') {
-            apiPayload['quality'] = quality;
-        }
-        if (typeof output !== 'undefined') {
-            apiPayload['output'] = output;
-        }
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            accept: 'image/*',
-        };
-
-        return this.client.call(
-            'get',
-            uri,
-            apiHeaders,
-            apiPayload,
-            'arrayBuffer',
-        );
-    }
-
-    /**
-     * Update the photo of a team. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request.
-     *
-     * @param {string} params.teamId - Team ID.
-     * @param {File | InputFile} params.file - Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.Team<Preferences>>}
-     */
-    updateTeamPhoto<
-        Preferences extends Models.Preferences = Models.DefaultPreferences,
-    >(params: {
-        teamId: string;
-        file: File | InputFile;
-        onProgress?: (progress: UploadProgress) => void;
-    }): Promise<Models.Team<Preferences>>;
-    /**
-     * Update the photo of a team. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request.
-     *
-     * @param {string} teamId - Team ID.
-     * @param {File | InputFile} file - Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp.
-     * @throws {AppwriteException}
-     * @returns {Promise<Models.Team<Preferences>>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    updateTeamPhoto<
-        Preferences extends Models.Preferences = Models.DefaultPreferences,
-    >(
-        teamId: string,
-        file: File | InputFile,
-        onProgress?: (progress: UploadProgress) => void,
-    ): Promise<Models.Team<Preferences>>;
-    updateTeamPhoto<
-        Preferences extends Models.Preferences = Models.DefaultPreferences,
-    >(
-        paramsOrFirst:
-            | {
-                  teamId: string;
-                  file: File | InputFile;
-                  onProgress?: (progress: UploadProgress) => void;
-              }
-            | string,
-        ...rest: [(File | InputFile)?, ((progress: UploadProgress) => void)?]
-    ): Promise<Models.Team<Preferences>> {
-        let params: { teamId: string; file: File | InputFile };
-        let onProgress: (progress: UploadProgress) => void;
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as {
-                teamId: string;
-                file: File | InputFile;
-            };
-            // A file passed first narrows to the file type here, so read onProgress off a plain record
-            onProgress = (paramsOrFirst as Record<string, unknown> | undefined)
-                ?.onProgress as (progress: UploadProgress) => void;
-        } else {
-            params = {
-                teamId: paramsOrFirst as string,
-                file: rest[0] as File | InputFile,
-            };
-            onProgress = rest[1] as (progress: UploadProgress) => void;
-        }
-
-        const teamId = params.teamId;
-        const file = params.file;
-        if (typeof teamId === 'undefined' || teamId === '') {
-            throw new AppwriteException('Missing required parameter: "teamId"');
-        }
-        if (typeof file === 'undefined') {
-            throw new AppwriteException('Missing required parameter: "file"');
-        }
-        const apiPath = '/avatars/teams/{teamId}/photo'.replace(
-            '{teamId}',
-            encodePath(teamId),
-        );
-        const apiPayload: Payload = {};
-        if (typeof file !== 'undefined') {
-            apiPayload['file'] = file;
-        }
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            'content-type': 'multipart/form-data',
-            accept: 'application/json',
-        };
-
-        return this.client.chunkedUpload(
-            'put',
-            uri,
-            apiHeaders,
-            apiPayload,
-            onProgress,
-        );
-    }
-
-    /**
-     * Delete the photo of a team and store the built-in static placeholder in its place. The placeholder is the team's photo from then on, so it takes priority over the initials of the team name until a new photo is uploaded with avatars.updateTeamPhoto.
-     *
-     * @param {string} params.teamId - Team ID.
-     * @throws {AppwriteException}
-     * @returns {Promise<{}>}
-     */
-    deleteTeamPhoto(params: { teamId: string }): Promise<{}>;
-    /**
-     * Delete the photo of a team and store the built-in static placeholder in its place. The placeholder is the team's photo from then on, so it takes priority over the initials of the team name until a new photo is uploaded with avatars.updateTeamPhoto.
-     *
-     * @param {string} teamId - Team ID.
-     * @throws {AppwriteException}
-     * @returns {Promise<{}>}
-     * @deprecated Use the object parameter style method for a better developer experience.
-     */
-    deleteTeamPhoto(teamId: string): Promise<{}>;
-    deleteTeamPhoto(paramsOrFirst: { teamId: string } | string): Promise<{}> {
-        let params: { teamId: string };
-
-        if (
-            paramsOrFirst &&
-            typeof paramsOrFirst === 'object' &&
-            !Array.isArray(paramsOrFirst)
-        ) {
-            params = (paramsOrFirst || {}) as { teamId: string };
-        } else {
-            params = {
-                teamId: paramsOrFirst as string,
-            };
-        }
-
-        const teamId = params.teamId;
-        if (typeof teamId === 'undefined' || teamId === '') {
-            throw new AppwriteException('Missing required parameter: "teamId"');
-        }
-        const apiPath = '/avatars/teams/{teamId}/photo'.replace(
-            '{teamId}',
-            encodePath(teamId),
-        );
-        const apiPayload: Payload = {};
-        const uri = new URL(this.client.config.endpoint + apiPath);
-
-        const apiHeaders: { [header: string]: string } = {
-            'X-Appwrite-Project': this.client.config.project,
-            'content-type': 'application/json',
-            accept: 'application/json',
-        };
-
-        return this.client.call('delete', uri, apiHeaders, apiPayload);
     }
 }

@@ -1024,7 +1024,7 @@ export class TablesDB {
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.name - Database name. Max length: 128 chars.
-     * @param {boolean | null} params.enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled. By default, the current setting is kept.
+     * @param {boolean} params.enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled.
      * @param {string | null} params.description - Optional description for the database.
      * @param {string | null} params.specification - Database specification. Resizing between dedicated specifications changes cpu, memory, storage and the connection ceiling via a rolling cutover with zero downtime. Moving a `serverless` database onto a dedicated specification is a data migration, not a resize.
      * @param {number | null} params.replicas - Number of high availability replicas (0-5) for the dedicated database backing this database. Only valid when the database is backed by a dedicated specification. High availability is enabled when greater than 0.
@@ -1035,7 +1035,7 @@ export class TablesDB {
     update(params: {
         databaseId: string;
         name?: string;
-        enabled?: boolean | null;
+        enabled?: boolean;
         description?: string | null;
         specification?: string | null;
         replicas?: number | null;
@@ -1046,7 +1046,7 @@ export class TablesDB {
      *
      * @param {string} databaseId - Database ID.
      * @param {string} name - Database name. Max length: 128 chars.
-     * @param {boolean | null} enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled. By default, the current setting is kept.
+     * @param {boolean} enabled - Is database enabled? When set to 'disabled', users cannot access the database but Server SDKs with an API key can still read and write to the database. No data is lost when this is toggled.
      * @param {string | null} description - Optional description for the database.
      * @param {string | null} specification - Database specification. Resizing between dedicated specifications changes cpu, memory, storage and the connection ceiling via a rolling cutover with zero downtime. Moving a `serverless` database onto a dedicated specification is a data migration, not a resize.
      * @param {number | null} replicas - Number of high availability replicas (0-5) for the dedicated database backing this database. Only valid when the database is backed by a dedicated specification. High availability is enabled when greater than 0.
@@ -1058,7 +1058,7 @@ export class TablesDB {
     update(
         databaseId: string,
         name?: string,
-        enabled?: boolean | null,
+        enabled?: boolean,
         description?: string | null,
         specification?: string | null,
         replicas?: number | null,
@@ -1069,7 +1069,7 @@ export class TablesDB {
             | {
                   databaseId: string;
                   name?: string;
-                  enabled?: boolean | null;
+                  enabled?: boolean;
                   description?: string | null;
                   specification?: string | null;
                   replicas?: number | null;
@@ -1078,7 +1078,7 @@ export class TablesDB {
             | string,
         ...rest: [
             string?,
-            (boolean | null)?,
+            boolean?,
             (string | null)?,
             (string | null)?,
             (number | null)?,
@@ -1088,7 +1088,7 @@ export class TablesDB {
         let params: {
             databaseId: string;
             name?: string;
-            enabled?: boolean | null;
+            enabled?: boolean;
             description?: string | null;
             specification?: string | null;
             replicas?: number | null;
@@ -1103,7 +1103,7 @@ export class TablesDB {
             params = (paramsOrFirst || {}) as {
                 databaseId: string;
                 name?: string;
-                enabled?: boolean | null;
+                enabled?: boolean;
                 description?: string | null;
                 specification?: string | null;
                 replicas?: number | null;
@@ -1113,7 +1113,7 @@ export class TablesDB {
             params = {
                 databaseId: paramsOrFirst as string,
                 name: rest[0] as string,
-                enabled: rest[1] as boolean | null,
+                enabled: rest[1] as boolean,
                 description: rest[2] as string | null,
                 specification: rest[3] as string | null,
                 replicas: rest[4] as number | null,
@@ -2728,8 +2728,8 @@ export class TablesDB {
      * @param {string} params.tableId - Table ID.
      * @param {string} params.name - Table name. Max length: 128 chars.
      * @param {string[] | null} params.permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} params.rowSecurity - Enables configuring permissions for individual rows. A user needs one of row or table-level permissions to access a row. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} params.enabled - Is table enabled? When set to 'disabled', users cannot access the table but Server SDKs with and API key can still read and write to the table. No data is lost when this is toggled.
+     * @param {boolean} params.rowSecurity - Enables configuring permissions for individual rows. A user needs one of row or table-level permissions to access a row. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean} params.enabled - Is table enabled? When set to 'disabled', users cannot access the table but Server SDKs with and API key can still read and write to the table. No data is lost when this is toggled.
      * @param {boolean} params.purge - When true, purge all cached list responses for this table as part of the update. Use this to force readers to see fresh data immediately instead of waiting for the cache TTL to expire.
      * @param {string | null} params.description - Optional description for the table.
      * @throws {AppwriteException}
@@ -2740,8 +2740,8 @@ export class TablesDB {
         tableId: string;
         name?: string;
         permissions?: string[] | null;
-        rowSecurity?: boolean | null;
-        enabled?: boolean | null;
+        rowSecurity?: boolean;
+        enabled?: boolean;
         purge?: boolean;
         description?: string | null;
     }): Promise<Models.Table>;
@@ -2752,8 +2752,8 @@ export class TablesDB {
      * @param {string} tableId - Table ID.
      * @param {string} name - Table name. Max length: 128 chars.
      * @param {string[] | null} permissions - An array of permission strings. By default, the current permissions are inherited. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} rowSecurity - Enables configuring permissions for individual rows. A user needs one of row or table-level permissions to access a row. [Learn more about permissions](https://appwrite.io/docs/permissions).
-     * @param {boolean | null} enabled - Is table enabled? When set to 'disabled', users cannot access the table but Server SDKs with and API key can still read and write to the table. No data is lost when this is toggled.
+     * @param {boolean} rowSecurity - Enables configuring permissions for individual rows. A user needs one of row or table-level permissions to access a row. [Learn more about permissions](https://appwrite.io/docs/permissions).
+     * @param {boolean} enabled - Is table enabled? When set to 'disabled', users cannot access the table but Server SDKs with and API key can still read and write to the table. No data is lost when this is toggled.
      * @param {boolean} purge - When true, purge all cached list responses for this table as part of the update. Use this to force readers to see fresh data immediately instead of waiting for the cache TTL to expire.
      * @param {string | null} description - Optional description for the table.
      * @throws {AppwriteException}
@@ -2765,8 +2765,8 @@ export class TablesDB {
         tableId: string,
         name?: string,
         permissions?: string[] | null,
-        rowSecurity?: boolean | null,
-        enabled?: boolean | null,
+        rowSecurity?: boolean,
+        enabled?: boolean,
         purge?: boolean,
         description?: string | null,
     ): Promise<Models.Table>;
@@ -2777,8 +2777,8 @@ export class TablesDB {
                   tableId: string;
                   name?: string;
                   permissions?: string[] | null;
-                  rowSecurity?: boolean | null;
-                  enabled?: boolean | null;
+                  rowSecurity?: boolean;
+                  enabled?: boolean;
                   purge?: boolean;
                   description?: string | null;
               }
@@ -2787,8 +2787,8 @@ export class TablesDB {
             string?,
             string?,
             (string[] | null)?,
-            (boolean | null)?,
-            (boolean | null)?,
+            boolean?,
+            boolean?,
             boolean?,
             (string | null)?,
         ]
@@ -2798,8 +2798,8 @@ export class TablesDB {
             tableId: string;
             name?: string;
             permissions?: string[] | null;
-            rowSecurity?: boolean | null;
-            enabled?: boolean | null;
+            rowSecurity?: boolean;
+            enabled?: boolean;
             purge?: boolean;
             description?: string | null;
         };
@@ -2814,8 +2814,8 @@ export class TablesDB {
                 tableId: string;
                 name?: string;
                 permissions?: string[] | null;
-                rowSecurity?: boolean | null;
-                enabled?: boolean | null;
+                rowSecurity?: boolean;
+                enabled?: boolean;
                 purge?: boolean;
                 description?: string | null;
             };
@@ -2825,8 +2825,8 @@ export class TablesDB {
                 tableId: rest[0] as string,
                 name: rest[1] as string,
                 permissions: rest[2] as string[] | null,
-                rowSecurity: rest[3] as boolean | null,
-                enabled: rest[4] as boolean | null,
+                rowSecurity: rest[3] as boolean,
+                enabled: rest[4] as boolean,
                 purge: rest[5] as boolean,
                 description: rest[6] as string | null,
             };
@@ -10180,7 +10180,6 @@ export class TablesDB {
     /**
      * Creates an index on the columns listed. Your index should include all the columns you will query in a single request.
      * Type can be `key`, `fulltext`, `unique`, `spatial`, or `trigram`. `trigram` is only available on PostgreSQL and lets `contains`, `startsWith`, and `endsWith` queries on string columns use an index.
-     * Relationship columns can be indexed only on the side that stores the related ID on this table: either side of a one-to-one, the parent side of a many-to-one, or the child side of a one-to-many. Many-to-many relationships, the parent side of a one-to-many, and the child side of a many-to-one store nothing on this table and cannot be indexed.
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.tableId - Table ID. You can create a new table using the Database service [server integration](https://appwrite.io/docs/references/cloud/server-dart/tablesDB#createTable).
@@ -10206,7 +10205,6 @@ export class TablesDB {
     /**
      * Creates an index on the columns listed. Your index should include all the columns you will query in a single request.
      * Type can be `key`, `fulltext`, `unique`, `spatial`, or `trigram`. `trigram` is only available on PostgreSQL and lets `contains`, `startsWith`, and `endsWith` queries on string columns use an index.
-     * Relationship columns can be indexed only on the side that stores the related ID on this table: either side of a one-to-one, the parent side of a many-to-one, or the child side of a one-to-many. Many-to-many relationships, the parent side of a one-to-many, and the child side of a many-to-one store nothing on this table and cannot be indexed.
      *
      * @param {string} databaseId - Database ID.
      * @param {string} tableId - Table ID. You can create a new table using the Database service [server integration](https://appwrite.io/docs/references/cloud/server-dart/tablesDB#createTable).
@@ -11465,7 +11463,7 @@ export class TablesDB {
      *
      * @param {string} params.databaseId - Database ID.
      * @param {string} params.tableId - Table ID. You can create a new table using the TablesDB service [server integration](https://appwrite.io/docs/products/databases/tables#create-table).
-     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed.
+     * @param {string[]} params.queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long.
      * @param {string | null} params.transactionId - Transaction ID to read uncommitted changes within the transaction.
      * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
      * @param {number} params.ttl - TTL (seconds) for caching list responses. Responses are stored in an in-memory key-value cache, keyed per project, table, schema version (columns and indexes), caller authorization roles, and the exact query — so users with different permissions never share cached entries. Schema changes invalidate cached entries automatically; row writes do not, so choose a TTL you are comfortable serving as stale data. Set to 0 to disable caching. Lists with join queries are not cached. Must be between 0 and 86400 (24 hours).
@@ -11486,7 +11484,7 @@ export class TablesDB {
      *
      * @param {string} databaseId - Database ID.
      * @param {string} tableId - Table ID. You can create a new table using the TablesDB service [server integration](https://appwrite.io/docs/products/databases/tables#create-table).
-     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed.
+     * @param {string[]} queries - Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long.
      * @param {string | null} transactionId - Transaction ID to read uncommitted changes within the transaction.
      * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
      * @param {number} ttl - TTL (seconds) for caching list responses. Responses are stored in an in-memory key-value cache, keyed per project, table, schema version (columns and indexes), caller authorization roles, and the exact query — so users with different permissions never share cached entries. Schema changes invalidate cached entries automatically; row writes do not, so choose a TTL you are comfortable serving as stale data. Set to 0 to disable caching. Lists with join queries are not cached. Must be between 0 and 86400 (24 hours).

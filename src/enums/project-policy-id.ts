@@ -19,5 +19,4 @@ export enum ProjectPolicyId {
     Denyrealtimeguests = 'deny-realtime-guests',
     Passkey = 'passkey',
     Accountdevices = 'account-devices',
-    Aidata = 'ai-data',
 }
