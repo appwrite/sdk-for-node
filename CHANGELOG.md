@@ -1,5 +1,9 @@
 # Change Log
 
+## 33.1.1
+
+* Fixed: updated development dependencies to clear `cross-spawn`, `glob` and `minimatch` security advisories
+
 ## 33.1.0
 
 * Added: `logs` service with `list` and `get` to read the runtime logs that functions, sites and dedicated databases write to stdout and stderr
