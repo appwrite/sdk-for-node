@@ -4282,6 +4282,14 @@ export namespace Models {
          * Team preferences as a key-value object
          */
         prefs: Preferences;
+        /**
+         * Whether members on the team's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
+         */
+        ssoRequired: boolean;
+        /**
+         * How long a single sign-on session reaches the team, in seconds, before the member has to sign in through single sign-on again. Applies while `ssoRequired` is true. 0 means no limit.
+         */
+        ssoDuration: number;
     };
 
     /**
@@ -4714,6 +4722,30 @@ export namespace Models {
          * List of supported architectures.
          */
         supports: string[];
+        /**
+         * Lifecycle stage of the runtime version: supported, deprecated, frozen, migrated or removed. More stages may be added.
+         */
+        stage: string;
+        /**
+         * Date the runtime version is deprecated: it can no longer be picked for new functions and sites, or switched to, in ISO 8601 format. Null when not scheduled.
+         */
+        deprecatedAt?: string | null;
+        /**
+         * Date the runtime version is frozen: new builds on it are refused, in ISO 8601 format. Null when not scheduled.
+         */
+        frozenAt?: string | null;
+        /**
+         * Date the runtime version is migrated: Appwrite moves the functions and sites still on it to its replacement, in ISO 8601 format. Null when not scheduled.
+         */
+        migratedAt?: string | null;
+        /**
+         * Date the runtime version is removed from this server, in ISO 8601 format. Null when not scheduled.
+         */
+        removedAt?: string | null;
+        /**
+         * Runtime version that functions and sites on this version are migrated to. Null when not scheduled.
+         */
+        replacement?: string | null;
     };
 
     /**

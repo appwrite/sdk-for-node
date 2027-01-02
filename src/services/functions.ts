@@ -746,6 +746,7 @@ export class Functions {
                         image: '',
                         logo: '',
                         supports: [],
+                        stage: 'supported',
                     },
                 },
             },

@@ -32,6 +32,8 @@ describe('Teams', () => {
             name: 'VIP',
             total: 7,
             prefs: {},
+            ssoRequired: true,
+            ssoDuration: 86400,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.create('<TEAM_ID>', '<NAME>');
@@ -49,6 +51,8 @@ describe('Teams', () => {
             name: 'VIP',
             total: 7,
             prefs: {},
+            ssoRequired: true,
+            ssoDuration: 86400,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.get('<TEAM_ID>');
@@ -66,6 +70,8 @@ describe('Teams', () => {
             name: 'VIP',
             total: 7,
             prefs: {},
+            ssoRequired: true,
+            ssoDuration: 86400,
         };
         mockedFetch.mockImplementation(() => Response.json(data));
         const response = await teams.updateName('<TEAM_ID>', '<NAME>');
