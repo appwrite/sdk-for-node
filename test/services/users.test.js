@@ -761,6 +761,16 @@ describe('Users', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method deletePassword()', async () => {
+        const data = { message: '' };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await users.deletePassword('<USER_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method updatePhone()', async () => {
         const data = {
             $id: '5e5ea5c16897e',

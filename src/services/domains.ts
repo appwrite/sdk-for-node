@@ -1976,6 +1976,163 @@ export class Domains {
     }
 
     /**
+     * Get whether the registrant's contact details are hidden in the public WHOIS record of a domain registered with Appwrite.
+     *
+     * @param {string} params.domainId - Domain unique ID.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.DomainPrivacy>}
+     */
+    getPrivacy(params: { domainId: string }): Promise<Models.DomainPrivacy>;
+    /**
+     * Get whether the registrant's contact details are hidden in the public WHOIS record of a domain registered with Appwrite.
+     *
+     * @param {string} domainId - Domain unique ID.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.DomainPrivacy>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    getPrivacy(domainId: string): Promise<Models.DomainPrivacy>;
+    getPrivacy(
+        paramsOrFirst: { domainId: string } | string,
+    ): Promise<Models.DomainPrivacy> {
+        let params: { domainId: string };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as { domainId: string };
+        } else {
+            params = {
+                domainId: paramsOrFirst as string,
+            };
+        }
+
+        const domainId = params.domainId;
+        if (typeof domainId === 'undefined' || domainId === '') {
+            throw new AppwriteException(
+                'Missing required parameter: "domainId"',
+            );
+        }
+        const apiPath = '/domains/{domainId}/privacy'.replace(
+            '{domainId}',
+            encodePath(domainId),
+        );
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('get', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'domainPrivacy',
+            models: {
+                domainPrivacy: {
+                    defaults: {
+                        enabled: false,
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Hide or show the registrant's contact details in the public WHOIS record of a domain registered with Appwrite. New domains have privacy enabled wherever their extension supports it.
+     *
+     * @param {string} params.domainId - Domain unique ID.
+     * @param {boolean} params.enabled - Whether to hide the registrant's contact details in WHOIS.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.DomainPrivacy>}
+     */
+    updatePrivacy(params: {
+        domainId: string;
+        enabled: boolean;
+    }): Promise<Models.DomainPrivacy>;
+    /**
+     * Hide or show the registrant's contact details in the public WHOIS record of a domain registered with Appwrite. New domains have privacy enabled wherever their extension supports it.
+     *
+     * @param {string} domainId - Domain unique ID.
+     * @param {boolean} enabled - Whether to hide the registrant's contact details in WHOIS.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.DomainPrivacy>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    updatePrivacy(
+        domainId: string,
+        enabled: boolean,
+    ): Promise<Models.DomainPrivacy>;
+    updatePrivacy(
+        paramsOrFirst: { domainId: string; enabled: boolean } | string,
+        ...rest: [boolean?]
+    ): Promise<Models.DomainPrivacy> {
+        let params: { domainId: string; enabled: boolean };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as {
+                domainId: string;
+                enabled: boolean;
+            };
+        } else {
+            params = {
+                domainId: paramsOrFirst as string,
+                enabled: rest[0] as boolean,
+            };
+        }
+
+        const domainId = params.domainId;
+        const enabled = params.enabled;
+        if (typeof domainId === 'undefined' || domainId === '') {
+            throw new AppwriteException(
+                'Missing required parameter: "domainId"',
+            );
+        }
+        if (typeof enabled === 'undefined') {
+            throw new AppwriteException(
+                'Missing required parameter: "enabled"',
+            );
+        }
+        const apiPath = '/domains/{domainId}/privacy'.replace(
+            '{domainId}',
+            encodePath(domainId),
+        );
+        const apiPayload: Payload = {};
+        if (typeof enabled !== 'undefined') {
+            apiPayload['enabled'] = enabled;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('patch', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'domainPrivacy',
+            models: {
+                domainPrivacy: {
+                    defaults: {
+                        enabled: false,
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
      * List DNS records for a given domain. You can use this endpoint to list all the DNS records
      * associated with your domain.
      *
@@ -5605,6 +5762,66 @@ export class Domains {
         };
 
         return this.client.call('delete', uri, apiHeaders, apiPayload);
+    }
+
+    /**
+     * Send the registrant verification email of a domain again. The registrant has to open the link in it
+     * by the domain's `registrantVerificationDeadline`, or the domain can be suspended. An email can be
+     * sent once every 15 minutes.
+     *
+     * @param {string} params.domainId - Domain unique ID.
+     * @throws {AppwriteException}
+     * @returns {Promise<{}>}
+     */
+    createRegistrantVerification(params: { domainId: string }): Promise<{}>;
+    /**
+     * Send the registrant verification email of a domain again. The registrant has to open the link in it
+     * by the domain's `registrantVerificationDeadline`, or the domain can be suspended. An email can be
+     * sent once every 15 minutes.
+     *
+     * @param {string} domainId - Domain unique ID.
+     * @throws {AppwriteException}
+     * @returns {Promise<{}>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    createRegistrantVerification(domainId: string): Promise<{}>;
+    createRegistrantVerification(
+        paramsOrFirst: { domainId: string } | string,
+    ): Promise<{}> {
+        let params: { domainId: string };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as { domainId: string };
+        } else {
+            params = {
+                domainId: paramsOrFirst as string,
+            };
+        }
+
+        const domainId = params.domainId;
+        if (typeof domainId === 'undefined' || domainId === '') {
+            throw new AppwriteException(
+                'Missing required parameter: "domainId"',
+            );
+        }
+        const apiPath = '/domains/{domainId}/registrant/verification'.replace(
+            '{domainId}',
+            encodePath(domainId),
+        );
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        return this.client.call('post', uri, apiHeaders, apiPayload);
     }
 
     /**

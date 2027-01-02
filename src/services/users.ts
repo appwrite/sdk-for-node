@@ -4098,6 +4098,58 @@ export class Users {
     }
 
     /**
+     * Delete a user's password by the user's unique ID, forcing the user to reset it. The current password stops working for email and password sign-in immediately: signing in returns a `user_password_reset_required` error until the user sets a new password through password recovery, or until a new password is set for them with the Users API. Existing sessions are not affected, and a signed-in user who knows the current password can still change it; call the delete user sessions endpoint to sign the user out as well. Users without a password are not affected by this action.
+     *
+     * @param {string} params.userId - User ID.
+     * @throws {AppwriteException}
+     * @returns {Promise<{}>}
+     */
+    deletePassword(params: { userId: string }): Promise<{}>;
+    /**
+     * Delete a user's password by the user's unique ID, forcing the user to reset it. The current password stops working for email and password sign-in immediately: signing in returns a `user_password_reset_required` error until the user sets a new password through password recovery, or until a new password is set for them with the Users API. Existing sessions are not affected, and a signed-in user who knows the current password can still change it; call the delete user sessions endpoint to sign the user out as well. Users without a password are not affected by this action.
+     *
+     * @param {string} userId - User ID.
+     * @throws {AppwriteException}
+     * @returns {Promise<{}>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    deletePassword(userId: string): Promise<{}>;
+    deletePassword(paramsOrFirst: { userId: string } | string): Promise<{}> {
+        let params: { userId: string };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as { userId: string };
+        } else {
+            params = {
+                userId: paramsOrFirst as string,
+            };
+        }
+
+        const userId = params.userId;
+        if (typeof userId === 'undefined' || userId === '') {
+            throw new AppwriteException('Missing required parameter: "userId"');
+        }
+        const apiPath = '/users/{userId}/password'.replace(
+            '{userId}',
+            encodePath(userId),
+        );
+        const apiPayload: Payload = {};
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            'content-type': 'application/json',
+            accept: 'application/json',
+        };
+
+        return this.client.call('delete', uri, apiHeaders, apiPayload);
+    }
+
+    /**
      * Update the user phone by its unique ID.
      *
      * @param {string} params.userId - User ID.

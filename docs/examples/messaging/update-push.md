@@ -29,5 +29,6 @@ const result = await messaging.updatePush({
     critical: false, // optional
     priority: sdk.MessagePriority.Normal, // optional
     channelId: '<CHANNEL_ID>', // optional
+    mutableContent: false, // optional
 });
 ```

@@ -42,6 +42,8 @@ import { VideoRenditionStatus } from './enums/video-rendition-status';
 import { VideoCaptionStatus } from './enums/video-caption-status';
 import { AnalyticsPropertyType } from './enums/analytics-property-type';
 import { BillingPlanGroup } from './enums/billing-plan-group';
+import { SsoDomainStatus } from './enums/sso-domain-status';
+import { SsoProviderType } from './enums/sso-provider-type';
 import { DomainTransferStatusEnum } from './enums/domain-transfer-status-enum';
 import { WafRuleAction } from './enums/waf-rule-action';
 
@@ -6479,6 +6481,54 @@ export namespace Models {
     };
 
     /**
+     * OAuth2Clerk
+     */
+    export type OAuth2Clerk = {
+        /**
+         * OAuth2 provider ID.
+         */
+        $id: string;
+        /**
+         * OAuth2 provider is active and can be used to create sessions.
+         */
+        enabled: boolean;
+        /**
+         * Clerk OAuth2 client ID.
+         */
+        clientId: string;
+        /**
+         * Clerk OAuth2 client secret.
+         */
+        clientSecret: string;
+        /**
+         * Clerk Frontend API domain.
+         */
+        endpoint: string;
+    };
+
+    /**
+     * OAuth2Supabase
+     */
+    export type OAuth2Supabase = {
+        /**
+         * OAuth2 provider ID.
+         */
+        $id: string;
+        /**
+         * OAuth2 provider is active and can be used to create sessions.
+         */
+        enabled: boolean;
+        /**
+         * Supabase OAuth2 client ID.
+         */
+        clientId: string;
+        /**
+         * Supabase OAuth2 client secret.
+         */
+        clientSecret: string;
+    };
+
+    /**
      * OAuth2Railway
      */
     export type OAuth2Railway = {
@@ -7183,6 +7233,28 @@ export namespace Models {
     };
 
     /**
+     * OAuth2Bird
+     */
+    export type OAuth2Bird = {
+        /**
+         * OAuth2 provider ID.
+         */
+        $id: string;
+        /**
+         * OAuth2 provider is active and can be used to create sessions.
+         */
+        enabled: boolean;
+        /**
+         * Bird OAuth2 client ID.
+         */
+        clientId: string;
+        /**
+         * Bird OAuth2 client secret.
+         */
+        clientSecret: string;
+    };
+
+    /**
      * OAuth2TikTok
      */
     export type OAuth2TikTok = {
@@ -7312,6 +7384,8 @@ export namespace Models {
             | Models.OAuth2Strava
             | Models.OAuth2VK
             | Models.OAuth2Netlify
+            | Models.OAuth2Clerk
+            | Models.OAuth2Supabase
             | Models.OAuth2Railway
             | Models.OAuth2Reddit
             | Models.OAuth2Vercel
@@ -7321,6 +7395,7 @@ export namespace Models {
             | Models.OAuth2Roblox
             | Models.OAuth2WorkOS
             | Models.OAuth2Resend
+            | Models.OAuth2Bird
             | Models.OAuth2Cloudflare
             | Models.OAuth2TikTok
             | Models.OAuth2Kakao
@@ -7993,6 +8068,20 @@ export namespace Models {
          * Country name.
          */
         countryName: string;
+    };
+
+    /**
+     * Metric
+     */
+    export type Metric = {
+        /**
+         * The value of this metric at the timestamp.
+         */
+        value: number;
+        /**
+         * The date at which this metric was aggregated in ISO 8601 format.
+         */
+        date: string;
     };
 
     /**
@@ -10808,6 +10897,158 @@ export namespace Models {
     };
 
     /**
+     * SSODomain
+     */
+    export type SsoDomain = {
+        /**
+         * Domain ID.
+         */
+        $id: string;
+        /**
+         * Domain creation time in ISO 8601 format.
+         */
+        $createdAt: string;
+        /**
+         * Domain update time in ISO 8601 format.
+         */
+        $updatedAt: string;
+        /**
+         * ID of the team that claimed the domain.
+         */
+        teamId: string;
+        /**
+         * Domain, for example `example.com`.
+         */
+        domain: string;
+        /**
+         * Whether the TXT record proved the team owns the domain: `unverified` or `verified`.
+         */
+        status: SsoDomainStatus;
+        /**
+         * Name of the TXT record that proves ownership of the domain.
+         */
+        recordName: string;
+        /**
+         * Value of the TXT record that proves ownership of the domain.
+         */
+        recordValue: string;
+    };
+
+    /**
+     * SSO domains list
+     */
+    export type SsoDomainList = {
+        /**
+         * Total number of domains that matched your query.
+         */
+        total: number;
+        /**
+         * List of domains.
+         */
+        domains: SsoDomain[];
+    };
+
+    /**
+     * SSOProvider
+     */
+    export type SsoProvider = {
+        /**
+         * Identity provider ID.
+         */
+        $id: string;
+        /**
+         * Identity provider creation time in ISO 8601 format.
+         */
+        $createdAt: string;
+        /**
+         * Identity provider update time in ISO 8601 format.
+         */
+        $updatedAt: string;
+        /**
+         * ID of the team the identity provider signs people in to.
+         */
+        teamId: string;
+        /**
+         * Protocol the identity provider speaks.
+         */
+        type: SsoProviderType;
+        /**
+         * Name people see when they choose how to sign in.
+         */
+        name: string;
+        /**
+         * Roles people get when they join the team through this identity provider.
+         */
+        roles: string[];
+        /**
+         * Whether people can sign in through the identity provider.
+         */
+        enabled: boolean;
+        /**
+         * Client ID of the OpenID Connect application registered at the identity provider.
+         */
+        oidcClientId: string;
+        /**
+         * Whether an OpenID Connect client secret is stored. The secret itself is never returned.
+         */
+        oidcClientSecretSet: boolean;
+        /**
+         * OpenID Connect discovery URL.
+         */
+        oidcWellKnownURL: string;
+        /**
+         * OpenID Connect authorization endpoint, overriding the one from the discovery URL.
+         */
+        oidcAuthorizationURL: string;
+        /**
+         * OpenID Connect token endpoint, overriding the one from the discovery URL.
+         */
+        oidcTokenURL: string;
+        /**
+         * OpenID Connect user info endpoint, overriding the one from the discovery URL.
+         */
+        oidcUserInfoURL: string;
+        /**
+         * SAML metadata URL of the identity provider. When set, the entity ID, sign-in URL and certificate are read from it.
+         */
+        samlMetadataURL: string;
+        /**
+         * SAML entity ID (issuer) of the identity provider, used without a metadata URL.
+         */
+        samlEntityId: string;
+        /**
+         * SAML single sign-on URL of the identity provider, used without a metadata URL.
+         */
+        samlSSOURL: string;
+        /**
+         * X.509 certificate, in PEM, that the identity provider signs its SAML responses with, used without a metadata URL.
+         */
+        samlCertificate: string;
+        /**
+         * Entity ID (audience) to register at the SAML identity provider. It is also the URL of the service provider metadata, which the identity provider can import instead.
+         */
+        samlSPEntityId: string;
+        /**
+         * Assertion consumer service (ACS) URL, the reply URL to register at the SAML identity provider.
+         */
+        samlACSURL: string;
+    };
+
+    /**
+     * SSO providers list
+     */
+    export type SsoProviderList = {
+        /**
+         * Total number of providers that matched your query.
+         */
+        total: number;
+        /**
+         * List of providers.
+         */
+        providers: SsoProvider[];
+    };
+
+    /**
      * Domain
      */
     export type Domain = {
@@ -10855,6 +11096,14 @@ export namespace Models {
          * Transfer status for domains being transferred in. Null when the domain is not being transferred.
          */
         transferStatus?: DomainTransferStatusEnum | null;
+        /**
+         * Registrant email address that still has to be confirmed. Null when no verification is pending.
+         */
+        registrantVerificationEmail?: string | null;
+        /**
+         * Date by which the registrant must confirm their email address, in ISO 8601 format. The domain can be suspended once it passes. Null when no verification is pending.
+         */
+        registrantVerificationDeadline?: string | null;
         /**
          * Team ID.
          */
@@ -10905,6 +11154,16 @@ export namespace Models {
          * Why the domain was not priced for the requested registration type, for example a transfer of an unregistered domain. Empty otherwise.
          */
         reason?: string | null;
+    };
+
+    /**
+     * domainPrivacy
+     */
+    export type DomainPrivacy = {
+        /**
+         * Whether the registrant's contact details are hidden in WHOIS.
+         */
+        enabled: boolean;
     };
 
     /**
@@ -11667,6 +11926,32 @@ export namespace Models {
          * Whether the volume is mounted.
          */
         mounted: boolean;
+    };
+
+    /**
+     * UsageApp
+     */
+    export type UsageApp = {
+        /**
+         * Time range of the usage stats.
+         */
+        range: string;
+        /**
+         * Current number of teams that have the application installed.
+         */
+        installationsTotal: number;
+        /**
+         * Current number of users who have authorized the application.
+         */
+        usersTotal: number;
+        /**
+         * Number of installations at the end of each period.
+         */
+        installations: Metric[];
+        /**
+         * Number of authorized users at the end of each period.
+         */
+        users: Metric[];
     };
 
     /**
@@ -13053,5 +13338,33 @@ export namespace Models {
          * List of keys.
          */
         keys: AppKey[];
+    };
+
+    /**
+     * SSO sign-in providers list
+     */
+    export type SsoSignInProviderList = {
+        /**
+         * Total number of providers that matched your query.
+         */
+        total: number;
+        /**
+         * List of providers.
+         */
+        providers: SsoSignInProvider[];
+    };
+
+    /**
+     * SSOSignInProvider
+     */
+    export type SsoSignInProvider = {
+        /**
+         * Identity provider ID, passed to `account.createSSOSession`.
+         */
+        $id: string;
+        /**
+         * Name of the identity provider, shown on the sign-in page.
+         */
+        name: string;
     };
 }

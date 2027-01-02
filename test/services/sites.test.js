@@ -95,6 +95,19 @@ describe('Sites', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method listRuntimes()', async () => {
+        const data = {
+            total: 5,
+            runtimes: [],
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await sites.listRuntimes();
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method listSpecifications()', async () => {
         const data = {
             total: 5,

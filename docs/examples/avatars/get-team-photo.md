@@ -1,16 +1,18 @@
 ```javascript
 const sdk = require('node-appwrite');
-const { InputFile } = require('node-appwrite/file');
 
 const client = new sdk.Client()
     .setEndpoint('https://<REGION>.cloud.appwrite.io/v1') // Your API Endpoint
     .setProject('<YOUR_PROJECT_ID>') // Your project ID
     .setSession(''); // The user session to authenticate with
 
-const teams = new sdk.Teams(client);
+const avatars = new sdk.Avatars(client);
 
-const result = await teams.updatePhoto({
+const result = await avatars.getTeamPhoto({
     teamId: '<TEAM_ID>',
-    file: InputFile.fromPath('/path/to/file', 'filename'),
+    width: 0, // optional
+    height: 0, // optional
+    quality: 0, // optional
+    output: 'png', // optional
 });
 ```

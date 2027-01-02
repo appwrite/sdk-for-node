@@ -1,5 +1,23 @@
 # Change Log
 
+## 33.2.0
+
+* Added: team single sign-on management on `teams`: `createOidcSsoProvider`, `updateOidcSsoProvider`, `listSSOProviders`, `getSSOProvider` and `deleteSSOProvider`
+* Added: `teams.createSSODomain`, `listSSODomains`, `getSSODomain`, `updateSSODomainStatus` and `deleteSSODomain` verify the email domains a team signs in from
+* Added: `teams.updateSSORequired` makes single sign-on required for a team's members, with an optional `duration` for their sessions
+* Added: `account.listSSOProviders` lists the single sign-on providers for a user's email; `account.createSSOToken` starts the sign-in
+* Added: `users.deletePassword` removes a user's password and makes them set a new one
+* Added: `domains.getPrivacy` and `domains.updatePrivacy` read and change whether WHOIS hides the registrant's contact details
+* Added: `domains.createRegistrantVerification` resends the registrant email, with `registrantVerificationEmail` and `registrantVerificationDeadline` on `Domain`
+* Added: `sites.listRuntimes` lists the build runtimes for sites
+* Added: `avatars.getTeamPhoto`, `updateTeamPhoto` and `deleteTeamPhoto`
+* Added: `apps.getUsage` for the installs and authorized users of an OAuth2 app over time
+* Added: `project.updateOAuth2Bird`, `updateOAuth2Clerk` and `updateOAuth2Supabase` set up sign-in with Bird, Clerk and Supabase
+* Added: `emailEnabled` on `functions.create`
+* Added: `mutableContent` on `messaging.createPush` and `messaging.updatePush`, for iOS notification service extensions
+* Added: password challenges on `waf.createChallengeRule` and `waf.updateChallengeRule`, with `password`, `attempts` and `attemptsInterval`
+* Removed: `teams.getPhoto`, `updatePhoto` and `deletePhoto`. Their endpoint no longer exists, so every call failed; use the `avatars` methods above
+
 ## 33.1.1
 
 * Fixed: updated development dependencies to clear `cross-spawn`, `glob` and `minimatch` security advisories
