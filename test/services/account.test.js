@@ -1657,4 +1657,27 @@ describe('Account', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method listSSOProviders()', async () => {
+        const data = {
+            total: 5,
+            providers: [],
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await account.listSSOProviders('email@example.com');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method createSSOToken()', async () => {
+        const data = 'https://example.com/';
+        mockedFetch.mockImplementation(() => Response.redirect(data));
+        const response = await account.createSSOToken('<PROVIDER_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
 });

@@ -6,9 +6,9 @@ const client = new sdk.Client()
     .setProject('<YOUR_PROJECT_ID>') // Your project ID
     .setSession(''); // The user session to authenticate with
 
-const teams = new sdk.Teams(client);
+const avatars = new sdk.Avatars(client);
 
-const result = await teams.getPhoto({
+const result = await avatars.getTeamPhoto({
     teamId: '<TEAM_ID>',
     width: 0, // optional
     height: 0, // optional

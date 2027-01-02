@@ -528,6 +528,9 @@ export class Waf {
      * @param {number} params.difficulty - Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
      * @param {number} params.ttl - How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
      * @param {object | null} params.schedule - When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
+     * @param {string | null} params.password - Password visitors enter to pass the challenge, 8 to 256 characters. Required when `challengeType` is `password`, and only accepted then. Only a hash is stored.
+     * @param {number | null} params.attempts - How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges; defaults to 10.
+     * @param {number | null} params.attemptsInterval - The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges; defaults to 300.
      * @throws {AppwriteException}
      * @returns {Promise<Models.WafRuleChallenge>}
      */
@@ -544,6 +547,9 @@ export class Waf {
         difficulty?: number;
         ttl?: number;
         schedule?: object | null;
+        password?: string | null;
+        attempts?: number | null;
+        attemptsInterval?: number | null;
     }): Promise<Models.WafRuleChallenge>;
     /**
      * Create a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to tune the client-side proof-of-work cost, and `ttl` to control how long, in seconds, a visitor stays cleared after passing the challenge before being challenged again. Conditions can match request attributes including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and `state` require the premium Geo DB addon.
@@ -561,6 +567,9 @@ export class Waf {
      * @param {number} difficulty - Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
      * @param {number} ttl - How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
      * @param {object | null} schedule - When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
+     * @param {string | null} password - Password visitors enter to pass the challenge, 8 to 256 characters. Required when `challengeType` is `password`, and only accepted then. Only a hash is stored.
+     * @param {number | null} attempts - How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges; defaults to 10.
+     * @param {number | null} attemptsInterval - The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges; defaults to 300.
      * @throws {AppwriteException}
      * @returns {Promise<Models.WafRuleChallenge>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -578,6 +587,9 @@ export class Waf {
         difficulty?: number,
         ttl?: number,
         schedule?: object | null,
+        password?: string | null,
+        attempts?: number | null,
+        attemptsInterval?: number | null,
     ): Promise<Models.WafRuleChallenge>;
     createChallengeRule(
         paramsOrFirst:
@@ -594,6 +606,9 @@ export class Waf {
                   difficulty?: number;
                   ttl?: number;
                   schedule?: object | null;
+                  password?: string | null;
+                  attempts?: number | null;
+                  attemptsInterval?: number | null;
               }
             | string,
         ...rest: [
@@ -608,6 +623,9 @@ export class Waf {
             number?,
             number?,
             (object | null)?,
+            (string | null)?,
+            (number | null)?,
+            (number | null)?,
         ]
     ): Promise<Models.WafRuleChallenge> {
         let params: {
@@ -623,6 +641,9 @@ export class Waf {
             difficulty?: number;
             ttl?: number;
             schedule?: object | null;
+            password?: string | null;
+            attempts?: number | null;
+            attemptsInterval?: number | null;
         };
 
         if (
@@ -643,6 +664,9 @@ export class Waf {
                 difficulty?: number;
                 ttl?: number;
                 schedule?: object | null;
+                password?: string | null;
+                attempts?: number | null;
+                attemptsInterval?: number | null;
             };
         } else {
             params = {
@@ -658,6 +682,9 @@ export class Waf {
                 difficulty: rest[8] as number,
                 ttl: rest[9] as number,
                 schedule: rest[10] as object | null,
+                password: rest[11] as string | null,
+                attempts: rest[12] as number | null,
+                attemptsInterval: rest[13] as number | null,
             };
         }
 
@@ -673,6 +700,9 @@ export class Waf {
         const difficulty = params.difficulty;
         const ttl = params.ttl;
         const schedule = params.schedule;
+        const password = params.password;
+        const attempts = params.attempts;
+        const attemptsInterval = params.attemptsInterval;
         if (typeof ruleId === 'undefined') {
             throw new AppwriteException('Missing required parameter: "ruleId"');
         }
@@ -721,6 +751,15 @@ export class Waf {
         }
         if (typeof schedule !== 'undefined') {
             apiPayload['schedule'] = schedule;
+        }
+        if (typeof password !== 'undefined') {
+            apiPayload['password'] = password;
+        }
+        if (typeof attempts !== 'undefined') {
+            apiPayload['attempts'] = attempts;
+        }
+        if (typeof attemptsInterval !== 'undefined') {
+            apiPayload['attemptsInterval'] = attemptsInterval;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -776,6 +815,9 @@ export class Waf {
      * @param {number | null} params.difficulty - Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
      * @param {number | null} params.ttl - How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
      * @param {object | null} params.schedule - When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
+     * @param {string | null} params.password - Password visitors enter to pass the challenge, 8 to 256 characters. Only accepted for password challenges. Leave out to keep the current password; required when switching to `password`. Only a hash is stored.
+     * @param {number | null} params.attempts - How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 10.
+     * @param {number | null} params.attemptsInterval - The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 300.
      * @throws {AppwriteException}
      * @returns {Promise<Models.WafRuleChallenge>}
      */
@@ -792,6 +834,9 @@ export class Waf {
         difficulty?: number | null;
         ttl?: number | null;
         schedule?: object | null;
+        password?: string | null;
+        attempts?: number | null;
+        attemptsInterval?: number | null;
     }): Promise<Models.WafRuleChallenge>;
     /**
      * Update a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to tune the client-side proof-of-work cost, and `ttl` to control how long, in seconds, a visitor stays cleared after passing the challenge before being challenged again. Conditions can match request attributes including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and `state` require the premium Geo DB addon.
@@ -809,6 +854,9 @@ export class Waf {
      * @param {number | null} difficulty - Challenge difficulty from 1 (easiest) to 5 (hardest). Higher values demand more client-side proof-of-work.
      * @param {number | null} ttl - How long, in seconds, a visitor stays cleared after passing the challenge before being challenged again.
      * @param {object | null} schedule - When the rule is active: mode, days, interval, anchor, startTime and endTime (HH:MM), and an optional IANA timezone (UTC by default). Leave out for always on; on update, leave out to keep the current schedule and pass an empty object to remove it.
+     * @param {string | null} password - Password visitors enter to pass the challenge, 8 to 256 characters. Only accepted for password challenges. Leave out to keep the current password; required when switching to `password`. Only a hash is stored.
+     * @param {number | null} attempts - How many wrong passwords one visitor (per IP) may try before waiting, from 1 to 100. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 10.
+     * @param {number | null} attemptsInterval - The window, in seconds, those attempts are counted over, from 60 to 86400. Only accepted for password challenges. Leave out to keep the current value; switching to `password` without it uses 300.
      * @throws {AppwriteException}
      * @returns {Promise<Models.WafRuleChallenge>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -826,6 +874,9 @@ export class Waf {
         difficulty?: number | null,
         ttl?: number | null,
         schedule?: object | null,
+        password?: string | null,
+        attempts?: number | null,
+        attemptsInterval?: number | null,
     ): Promise<Models.WafRuleChallenge>;
     updateChallengeRule(
         paramsOrFirst:
@@ -842,6 +893,9 @@ export class Waf {
                   difficulty?: number | null;
                   ttl?: number | null;
                   schedule?: object | null;
+                  password?: string | null;
+                  attempts?: number | null;
+                  attemptsInterval?: number | null;
               }
             | string,
         ...rest: [
@@ -856,6 +910,9 @@ export class Waf {
             (number | null)?,
             (number | null)?,
             (object | null)?,
+            (string | null)?,
+            (number | null)?,
+            (number | null)?,
         ]
     ): Promise<Models.WafRuleChallenge> {
         let params: {
@@ -871,6 +928,9 @@ export class Waf {
             difficulty?: number | null;
             ttl?: number | null;
             schedule?: object | null;
+            password?: string | null;
+            attempts?: number | null;
+            attemptsInterval?: number | null;
         };
 
         if (
@@ -891,6 +951,9 @@ export class Waf {
                 difficulty?: number | null;
                 ttl?: number | null;
                 schedule?: object | null;
+                password?: string | null;
+                attempts?: number | null;
+                attemptsInterval?: number | null;
             };
         } else {
             params = {
@@ -906,6 +969,9 @@ export class Waf {
                 difficulty: rest[8] as number | null,
                 ttl: rest[9] as number | null,
                 schedule: rest[10] as object | null,
+                password: rest[11] as string | null,
+                attempts: rest[12] as number | null,
+                attemptsInterval: rest[13] as number | null,
             };
         }
 
@@ -921,6 +987,9 @@ export class Waf {
         const difficulty = params.difficulty;
         const ttl = params.ttl;
         const schedule = params.schedule;
+        const password = params.password;
+        const attempts = params.attempts;
+        const attemptsInterval = params.attemptsInterval;
         if (typeof ruleId === 'undefined' || ruleId === '') {
             throw new AppwriteException('Missing required parameter: "ruleId"');
         }
@@ -961,6 +1030,15 @@ export class Waf {
         }
         if (typeof schedule !== 'undefined') {
             apiPayload['schedule'] = schedule;
+        }
+        if (typeof password !== 'undefined') {
+            apiPayload['password'] = password;
+        }
+        if (typeof attempts !== 'undefined') {
+            apiPayload['attempts'] = attempts;
+        }
+        if (typeof attemptsInterval !== 'undefined') {
+            apiPayload['attemptsInterval'] = attemptsInterval;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 

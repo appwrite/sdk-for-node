@@ -21,5 +21,8 @@ const result = await waf.createChallengeRule({
     difficulty: 1, // optional
     ttl: 900, // optional
     schedule: {}, // optional
+    password: 'password', // optional
+    attempts: 1, // optional
+    attemptsInterval: 60, // optional
 });
 ```

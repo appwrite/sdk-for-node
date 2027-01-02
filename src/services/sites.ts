@@ -773,6 +773,88 @@ export class Sites {
     }
 
     /**
+     * Get a list of all build runtimes that are currently active for sites on your instance, with each version's lifecycle stage.
+     *
+     * @param {boolean} params.total - When set to false, the total count returned will be 0 and will not be calculated.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.RuntimeList>}
+     */
+    listRuntimes(params?: { total?: boolean }): Promise<Models.RuntimeList>;
+    /**
+     * Get a list of all build runtimes that are currently active for sites on your instance, with each version's lifecycle stage.
+     *
+     * @param {boolean} total - When set to false, the total count returned will be 0 and will not be calculated.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.RuntimeList>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    listRuntimes(total?: boolean): Promise<Models.RuntimeList>;
+    listRuntimes(
+        paramsOrFirst?: { total?: boolean } | boolean,
+    ): Promise<Models.RuntimeList> {
+        let params: { total?: boolean };
+
+        if (
+            typeof paramsOrFirst === 'undefined' ||
+            (paramsOrFirst &&
+                typeof paramsOrFirst === 'object' &&
+                !Array.isArray(paramsOrFirst))
+        ) {
+            params = (paramsOrFirst || {}) as { total?: boolean };
+        } else {
+            params = {
+                total: paramsOrFirst as boolean,
+            };
+        }
+
+        const total = params.total;
+        const apiPath = '/sites/runtimes';
+        const apiPayload: Payload = {};
+        if (typeof total !== 'undefined') {
+            apiPayload['total'] = total;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('get', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'runtimeList',
+            models: {
+                runtimeList: {
+                    defaults: {
+                        total: 0,
+                        runtimes: [],
+                    },
+                    properties: {
+                        runtimes: {
+                            items: 'runtime',
+                        },
+                    },
+                },
+                runtime: {
+                    defaults: {
+                        $id: '',
+                        key: '',
+                        name: '',
+                        version: '',
+                        base: '',
+                        image: '',
+                        logo: '',
+                        supports: [],
+                        stage: 'supported',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
      * List allowed site specifications for this instance.
      *
      * @param {string} params.type - Specification type to list. Can be one of: runtimes, builds. Defaults to runtimes.

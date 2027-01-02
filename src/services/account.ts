@@ -5708,7 +5708,7 @@ export class Account {
      *
      * A user is limited to 10 active sessions at a time by default. [Learn more about session limits](https://appwrite.io/docs/authentication-security#limits).
      *
-     * @param {OAuthProvider} params.provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bitbucket, bitly, box, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
+     * @param {OAuthProvider} params.provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bird, bitbucket, bitly, box, clerk, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, supabase, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
      * @param {string} params.success - URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string} params.failure - URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string[]} params.scopes - A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes. Maximum of 100 scopes are allowed, each 4096 characters long.
@@ -5732,7 +5732,7 @@ export class Account {
      *
      * A user is limited to 10 active sessions at a time by default. [Learn more about session limits](https://appwrite.io/docs/authentication-security#limits).
      *
-     * @param {OAuthProvider} provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bitbucket, bitly, box, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
+     * @param {OAuthProvider} provider - OAuth2 Provider. Currently, supported providers are: amazon, apple, appwrite, atlassian, auth0, authentik, autodesk, bird, bitbucket, bitly, box, clerk, cloudflare, dailymotion, discord, disqus, dropbox, etsy, facebook, figma, fusionauth, github, gitlab, google, huggingface, instagram, kakao, keycloak, kick, line, linear, linkedin, microsoft, naver, netlify, notion, oidc, okta, patreon, paypal, paypalSandbox, podio, railway, reddit, resend, roblox, salesforce, slack, spotify, strava, stripe, supabase, tiktok, tradeshift, tradeshiftBox, twitch, vercel, vipps, vippsSandbox, vk, webflow, wordpress, workos, x, yahoo, yammer, yandex, zoho, zoom.
      * @param {string} success - URL to redirect back to your app after a successful login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string} failure - URL to redirect back to your app after a failed login attempt.  Only URLs from hostnames in your project's platform list are allowed. This requirement helps to prevent an [open redirect](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) attack against your project API.
      * @param {string[]} scopes - A list of custom OAuth2 scopes. Check each provider internal docs for a list of supported scopes. Maximum of 100 scopes are allowed, each 4096 characters long.
@@ -6683,5 +6683,188 @@ export class Account {
         };
 
         return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * List the identity providers the user can sign in through, from their email: the enabled identity providers of the team that verified the email's domain. Pass the chosen identity provider's ID to `createSSOToken`, or to `createSSOSession` in an app that runs in the browser.
+     *
+     * @param {string} params.email - Email of the person signing in. Its domain picks the organization.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.SsoSignInProviderList>}
+     */
+    listSSOProviders(params: {
+        email: string;
+    }): Promise<Models.SsoSignInProviderList>;
+    /**
+     * List the identity providers the user can sign in through, from their email: the enabled identity providers of the team that verified the email's domain. Pass the chosen identity provider's ID to `createSSOToken`, or to `createSSOSession` in an app that runs in the browser.
+     *
+     * @param {string} email - Email of the person signing in. Its domain picks the organization.
+     * @throws {AppwriteException}
+     * @returns {Promise<Models.SsoSignInProviderList>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    listSSOProviders(email: string): Promise<Models.SsoSignInProviderList>;
+    listSSOProviders(
+        paramsOrFirst: { email: string } | string,
+    ): Promise<Models.SsoSignInProviderList> {
+        let params: { email: string };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as { email: string };
+        } else {
+            params = {
+                email: paramsOrFirst as string,
+            };
+        }
+
+        const email = params.email;
+        if (typeof email === 'undefined') {
+            throw new AppwriteException('Missing required parameter: "email"');
+        }
+        const apiPath = '/account/sessions/sso/providers';
+        const apiPayload: Payload = {};
+        if (typeof email !== 'undefined') {
+            apiPayload['email'] = email;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            accept: 'application/json',
+        };
+
+        const request = this.client.call('get', uri, apiHeaders, apiPayload);
+        const defaults = {
+            root: 'ssoSignInProviderList',
+            models: {
+                ssoSignInProviderList: {
+                    defaults: {
+                        total: 0,
+                        providers: [],
+                    },
+                    properties: {
+                        providers: {
+                            items: 'ssoSignInProvider',
+                        },
+                    },
+                },
+                ssoSignInProvider: {
+                    defaults: {
+                        $id: '',
+                        name: '',
+                    },
+                },
+            },
+        };
+
+        return request.then((response) => applyDefaults(response, defaults));
+    }
+
+    /**
+     * Sign in through one of a team's identity providers, as listed by `listSSOProviders` for the user's email, from an app that keeps the session itself, such as one rendered on a server. The user is redirected to the identity provider and back to the success URL with the `tokenId` and `secret` query parameters, which you pass to `createSession` to get the session, as with an OAuth2 token. The user joins the team with the identity provider's roles. In the Console the team is an organization.
+     *
+     * @param {string} params.providerId - ID of the identity provider to sign in through, from `listSSOProviders`.
+     * @param {string} params.success - URL to redirect back to after a successful sign-in. The `tokenId` and `secret` query parameters are added to it.
+     * @param {string} params.failure - URL to redirect back to after a failed sign-in.
+     * @param {string} params.state - An opaque value your app generates and keeps, for example in a cookie. It is returned unchanged as the `state` query parameter on the success and failure URLs, so your app can check that the sign-in it receives is one it started. Printable ASCII only. Max length: 256 chars.
+     * @throws {AppwriteException}
+     * @returns {Promise<string>}
+     */
+    createSSOToken(params: {
+        providerId: string;
+        success?: string;
+        failure?: string;
+        state?: string;
+    }): Promise<string>;
+    /**
+     * Sign in through one of a team's identity providers, as listed by `listSSOProviders` for the user's email, from an app that keeps the session itself, such as one rendered on a server. The user is redirected to the identity provider and back to the success URL with the `tokenId` and `secret` query parameters, which you pass to `createSession` to get the session, as with an OAuth2 token. The user joins the team with the identity provider's roles. In the Console the team is an organization.
+     *
+     * @param {string} providerId - ID of the identity provider to sign in through, from `listSSOProviders`.
+     * @param {string} success - URL to redirect back to after a successful sign-in. The `tokenId` and `secret` query parameters are added to it.
+     * @param {string} failure - URL to redirect back to after a failed sign-in.
+     * @param {string} state - An opaque value your app generates and keeps, for example in a cookie. It is returned unchanged as the `state` query parameter on the success and failure URLs, so your app can check that the sign-in it receives is one it started. Printable ASCII only. Max length: 256 chars.
+     * @throws {AppwriteException}
+     * @returns {Promise<string>}
+     * @deprecated Use the object parameter style method for a better developer experience.
+     */
+    createSSOToken(
+        providerId: string,
+        success?: string,
+        failure?: string,
+        state?: string,
+    ): Promise<string>;
+    createSSOToken(
+        paramsOrFirst:
+            | {
+                  providerId: string;
+                  success?: string;
+                  failure?: string;
+                  state?: string;
+              }
+            | string,
+        ...rest: [string?, string?, string?]
+    ): Promise<string> {
+        let params: {
+            providerId: string;
+            success?: string;
+            failure?: string;
+            state?: string;
+        };
+
+        if (
+            paramsOrFirst &&
+            typeof paramsOrFirst === 'object' &&
+            !Array.isArray(paramsOrFirst)
+        ) {
+            params = (paramsOrFirst || {}) as {
+                providerId: string;
+                success?: string;
+                failure?: string;
+                state?: string;
+            };
+        } else {
+            params = {
+                providerId: paramsOrFirst as string,
+                success: rest[0] as string,
+                failure: rest[1] as string,
+                state: rest[2] as string,
+            };
+        }
+
+        const providerId = params.providerId;
+        const success = params.success;
+        const failure = params.failure;
+        const state = params.state;
+        if (typeof providerId === 'undefined') {
+            throw new AppwriteException(
+                'Missing required parameter: "providerId"',
+            );
+        }
+        const apiPath = '/account/tokens/sso';
+        const apiPayload: Payload = {};
+        if (typeof providerId !== 'undefined') {
+            apiPayload['providerId'] = providerId;
+        }
+        if (typeof success !== 'undefined') {
+            apiPayload['success'] = success;
+        }
+        if (typeof failure !== 'undefined') {
+            apiPayload['failure'] = failure;
+        }
+        if (typeof state !== 'undefined') {
+            apiPayload['state'] = state;
+        }
+        const uri = new URL(this.client.config.endpoint + apiPath);
+
+        const apiHeaders: { [header: string]: string } = {
+            'X-Appwrite-Project': this.client.config.project,
+            accept: 'text/html',
+        };
+
+        return this.client.redirect('get', uri, apiHeaders, apiPayload);
     }
 }

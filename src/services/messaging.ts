@@ -708,6 +708,7 @@ export class Messaging {
      * @param {boolean} params.critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority} params.priority - Set the notification priority. "normal" will consider device state and may not deliver notifications immediately. "high" will always attempt to immediately deliver the notification.
      * @param {string} params.channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Available only for Android Platform.
+     * @param {boolean} params.mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      */
@@ -732,6 +733,7 @@ export class Messaging {
         critical?: boolean;
         priority?: MessagePriority;
         channelId?: string;
+        mutableContent?: boolean;
     }): Promise<Models.Message>;
     /**
      * Create a new push notification.
@@ -756,6 +758,7 @@ export class Messaging {
      * @param {boolean} critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority} priority - Set the notification priority. "normal" will consider device state and may not deliver notifications immediately. "high" will always attempt to immediately deliver the notification.
      * @param {string} channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Available only for Android Platform.
+     * @param {boolean} mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -781,6 +784,7 @@ export class Messaging {
         critical?: boolean,
         priority?: MessagePriority,
         channelId?: string,
+        mutableContent?: boolean,
     ): Promise<Models.Message>;
     createPush(
         paramsOrFirst:
@@ -805,6 +809,7 @@ export class Messaging {
                   critical?: boolean;
                   priority?: MessagePriority;
                   channelId?: string;
+                  mutableContent?: boolean;
               }
             | string,
         ...rest: [
@@ -827,6 +832,7 @@ export class Messaging {
             boolean?,
             MessagePriority?,
             string?,
+            boolean?,
         ]
     ): Promise<Models.Message> {
         let params: {
@@ -850,6 +856,7 @@ export class Messaging {
             critical?: boolean;
             priority?: MessagePriority;
             channelId?: string;
+            mutableContent?: boolean;
         };
 
         if (
@@ -878,6 +885,7 @@ export class Messaging {
                 critical?: boolean;
                 priority?: MessagePriority;
                 channelId?: string;
+                mutableContent?: boolean;
             };
         } else {
             params = {
@@ -901,6 +909,7 @@ export class Messaging {
                 critical: rest[16] as boolean,
                 priority: rest[17] as MessagePriority,
                 channelId: rest[18] as string,
+                mutableContent: rest[19] as boolean,
             };
         }
 
@@ -924,6 +933,7 @@ export class Messaging {
         const critical = params.critical;
         const priority = params.priority;
         const channelId = params.channelId;
+        const mutableContent = params.mutableContent;
         if (typeof messageId === 'undefined') {
             throw new AppwriteException(
                 'Missing required parameter: "messageId"',
@@ -991,6 +1001,9 @@ export class Messaging {
         if (typeof channelId !== 'undefined') {
             apiPayload['channelId'] = channelId;
         }
+        if (typeof mutableContent !== 'undefined') {
+            apiPayload['mutableContent'] = mutableContent;
+        }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
         const apiHeaders: { [header: string]: string } = {
@@ -1047,6 +1060,7 @@ export class Messaging {
      * @param {boolean | null} params.critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority | null} params.priority - Set the notification priority. "normal" will consider device battery state and may send notifications later. "high" will always attempt to immediately deliver the notification.
      * @param {string | null} params.channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Pass an empty string to clear it. Available only for Android platforms.
+     * @param {boolean | null} params.mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      */
@@ -1071,6 +1085,7 @@ export class Messaging {
         critical?: boolean | null;
         priority?: MessagePriority | null;
         channelId?: string | null;
+        mutableContent?: boolean | null;
     }): Promise<Models.Message>;
     /**
      * Update a push notification by its unique ID. This endpoint only works on messages that are in draft status. Messages that are already processing, sent, or failed cannot be updated.
@@ -1096,6 +1111,7 @@ export class Messaging {
      * @param {boolean | null} critical - If set to true, the notification will be marked as critical. This requires the app to have the critical notification entitlement. Available only for iOS Platform.
      * @param {MessagePriority | null} priority - Set the notification priority. "normal" will consider device battery state and may send notifications later. "high" will always attempt to immediately deliver the notification.
      * @param {string | null} channelId - ID of the notification channel to deliver the notification on. The app must have already created a channel with this ID, otherwise the channel from the app manifest is used. Pass an empty string to clear it. Available only for Android platforms.
+     * @param {boolean | null} mutableContent - If set to true, iOS runs the app's notification service extension before showing the notification, so it can change the content. Pushes with an image always set it. Available only for iOS Platform.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Message>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -1121,6 +1137,7 @@ export class Messaging {
         critical?: boolean | null,
         priority?: MessagePriority | null,
         channelId?: string | null,
+        mutableContent?: boolean | null,
     ): Promise<Models.Message>;
     updatePush(
         paramsOrFirst:
@@ -1145,6 +1162,7 @@ export class Messaging {
                   critical?: boolean | null;
                   priority?: MessagePriority | null;
                   channelId?: string | null;
+                  mutableContent?: boolean | null;
               }
             | string,
         ...rest: [
@@ -1167,6 +1185,7 @@ export class Messaging {
             (boolean | null)?,
             (MessagePriority | null)?,
             (string | null)?,
+            (boolean | null)?,
         ]
     ): Promise<Models.Message> {
         let params: {
@@ -1190,6 +1209,7 @@ export class Messaging {
             critical?: boolean | null;
             priority?: MessagePriority | null;
             channelId?: string | null;
+            mutableContent?: boolean | null;
         };
 
         if (
@@ -1218,6 +1238,7 @@ export class Messaging {
                 critical?: boolean | null;
                 priority?: MessagePriority | null;
                 channelId?: string | null;
+                mutableContent?: boolean | null;
             };
         } else {
             params = {
@@ -1241,6 +1262,7 @@ export class Messaging {
                 critical: rest[16] as boolean | null,
                 priority: rest[17] as MessagePriority | null,
                 channelId: rest[18] as string | null,
+                mutableContent: rest[19] as boolean | null,
             };
         }
 
@@ -1264,6 +1286,7 @@ export class Messaging {
         const critical = params.critical;
         const priority = params.priority;
         const channelId = params.channelId;
+        const mutableContent = params.mutableContent;
         if (typeof messageId === 'undefined' || messageId === '') {
             throw new AppwriteException(
                 'Missing required parameter: "messageId"',
@@ -1330,6 +1353,9 @@ export class Messaging {
         }
         if (typeof channelId !== 'undefined') {
             apiPayload['channelId'] = channelId;
+        }
+        if (typeof mutableContent !== 'undefined') {
+            apiPayload['mutableContent'] = mutableContent;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 

@@ -313,6 +313,30 @@ describe('Domains', () => {
 
         expect(response).toEqual(data);
     });
+    test('test method getPrivacy()', async () => {
+        const data = {
+            enabled: true,
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await domains.getPrivacy('<DOMAIN_ID>');
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method updatePrivacy()', async () => {
+        const data = {
+            enabled: true,
+        };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response = await domains.updatePrivacy('<DOMAIN_ID>', true);
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
     test('test method listRecords()', async () => {
         const data = {
             total: 5,
@@ -933,6 +957,17 @@ describe('Domains', () => {
             '<DOMAIN_ID>',
             '<RECORD_ID>',
         );
+
+        // Remove custom toString method on the objects to allow for clean data comparison.
+        delete response.toString;
+
+        expect(response).toEqual(data);
+    });
+    test('test method createRegistrantVerification()', async () => {
+        const data = { message: '' };
+        mockedFetch.mockImplementation(() => Response.json(data));
+        const response =
+            await domains.createRegistrantVerification('<DOMAIN_ID>');
 
         // Remove custom toString method on the objects to allow for clean data comparison.
         delete response.toString;

@@ -208,6 +208,7 @@ export class Functions {
      * @param {boolean} params.providerComments - Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
      * @param {boolean} params.providerDeployments - Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
      * @param {boolean} params.providerStatuses - Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
+     * @param {boolean} params.emailEnabled - Enable inbound email triggering for this function. When false, SMTP recipients are rejected. Opt-in; default is off.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Function>}
      */
@@ -239,6 +240,7 @@ export class Functions {
         providerComments?: boolean;
         providerDeployments?: boolean;
         providerStatuses?: boolean;
+        emailEnabled?: boolean;
     }): Promise<Models.Function>;
     /**
      * Create a new function. You can pass a list of [permissions](https://appwrite.io/docs/permissions) to allow different project users or team with access to execute the function using the client API.
@@ -270,6 +272,7 @@ export class Functions {
      * @param {boolean} providerComments - Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode.
      * @param {boolean} providerDeployments - Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually.
      * @param {boolean} providerStatuses - Report the build status on each commit for the repo linked to the function. Ignored in silent mode.
+     * @param {boolean} emailEnabled - Enable inbound email triggering for this function. When false, SMTP recipients are rejected. Opt-in; default is off.
      * @throws {AppwriteException}
      * @returns {Promise<Models.Function>}
      * @deprecated Use the object parameter style method for a better developer experience.
@@ -302,6 +305,7 @@ export class Functions {
         providerComments?: boolean,
         providerDeployments?: boolean,
         providerStatuses?: boolean,
+        emailEnabled?: boolean,
     ): Promise<Models.Function>;
     create(
         paramsOrFirst:
@@ -333,6 +337,7 @@ export class Functions {
                   providerComments?: boolean;
                   providerDeployments?: boolean;
                   providerStatuses?: boolean;
+                  emailEnabled?: boolean;
               }
             | string,
         ...rest: [
@@ -359,6 +364,7 @@ export class Functions {
             number?,
             number?,
             string?,
+            boolean?,
             boolean?,
             boolean?,
             boolean?,
@@ -392,6 +398,7 @@ export class Functions {
             providerComments?: boolean;
             providerDeployments?: boolean;
             providerStatuses?: boolean;
+            emailEnabled?: boolean;
         };
 
         if (
@@ -427,6 +434,7 @@ export class Functions {
                 providerComments?: boolean;
                 providerDeployments?: boolean;
                 providerStatuses?: boolean;
+                emailEnabled?: boolean;
             };
         } else {
             params = {
@@ -457,6 +465,7 @@ export class Functions {
                 providerComments: rest[23] as boolean,
                 providerDeployments: rest[24] as boolean,
                 providerStatuses: rest[25] as boolean,
+                emailEnabled: rest[26] as boolean,
             };
         }
 
@@ -487,6 +496,7 @@ export class Functions {
         const providerComments = params.providerComments;
         const providerDeployments = params.providerDeployments;
         const providerStatuses = params.providerStatuses;
+        const emailEnabled = params.emailEnabled;
         if (typeof functionId === 'undefined') {
             throw new AppwriteException(
                 'Missing required parameter: "functionId"',
@@ -582,6 +592,9 @@ export class Functions {
         }
         if (typeof providerStatuses !== 'undefined') {
             apiPayload['providerStatuses'] = providerStatuses;
+        }
+        if (typeof emailEnabled !== 'undefined') {
+            apiPayload['emailEnabled'] = emailEnabled;
         }
         const uri = new URL(this.client.config.endpoint + apiPath);
 
@@ -733,6 +746,7 @@ export class Functions {
                         image: '',
                         logo: '',
                         supports: [],
+                        stage: 'supported',
                     },
                 },
             },
